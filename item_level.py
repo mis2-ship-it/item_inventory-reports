@@ -1834,7 +1834,6 @@ EMAIL_USER = os.environ["EMAIL_USER"]
 EMAIL_PASSWORD = os.environ["EMAIL_PASSWORD"]
 
 to_mails = [
-    "vivek@frozenbottle.in",
     "faraz@frozenbottle.in",
     "mis3@frozenbottle.in",
 ]
