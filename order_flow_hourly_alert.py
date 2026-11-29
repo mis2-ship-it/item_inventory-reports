@@ -2379,11 +2379,10 @@ def send_mail(
         "tm.chennai@frozenbottle.in",
         "mis3@frozenbottle.in",
         "mis2@frozenbottle.in",
-        "faraz@frozenbottle.in",
     ]
     
     cc = [
-        "vivek@frozenbottle.in",
+        "faraz@frozenbottle.in",
     ]
 
     if not to and not cc:
