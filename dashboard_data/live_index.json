@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-30T12:30:27.101741+05:30",
+  "updated_at": "2026-11-30T14:30:28.875617+05:30",
   "business_date": "2026-11-30",
-  "rows": 301,
+  "rows": 1003,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,6 +43,7 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
@@ -52,6 +53,7 @@
     "Celebration Cakes",
     "Cold Coffees",
     "Festival Specials",
+    "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae",
     "Hot Chocolate",
     "Ice Cream Cones",
@@ -64,6 +66,7 @@
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
+    "Savoury Menu",
     "Thickshakes"
   ],
   "category_names": [
@@ -73,12 +76,16 @@
     "Belgian Hot Chocolate by Frozen Bottle",
     "Belgian Hot Chocolates",
     "Belgian Waffles",
+    "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Classic Bubble Teas",
     "Cold Coffees",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
+    "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
     "Ice Cream Sodas",
@@ -91,12 +98,16 @@
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
     "Oatmeal - All Day Breakfast",
+    "Others",
+    "Overnight Oatmeals",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Refreshing Coolers",
+    "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
   ],
