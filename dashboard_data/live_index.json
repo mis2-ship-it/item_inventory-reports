@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-30T22:30:42.397544+05:30",
+  "updated_at": "2026-12-01T00:30:47.993792+05:30",
   "business_date": "2026-11-30",
-  "rows": 6795,
+  "rows": 8024,
   "columns": [
     "Business Date",
     "branchCode",
@@ -64,6 +64,7 @@
     "Monster Sundaes",
     "Others",
     "Party Combos",
+    "Pastry",
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
@@ -113,6 +114,7 @@
     "Others-Lubov",
     "Overnight Oatmeals",
     "Party Combos",
+    "Pastry",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
