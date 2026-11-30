@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-30T20:30:48.194141+05:30",
+  "updated_at": "2026-11-30T22:30:42.397544+05:30",
   "business_date": "2026-11-30",
-  "rows": 5315,
+  "rows": 6795,
   "columns": [
     "Business Date",
     "branchCode",
@@ -87,6 +87,8 @@
     "Chocolate Crack Bubble Tea",
     "Classic Bubble Teas",
     "Cold Coffees",
+    "Cupcakes",
+    "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
     "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
@@ -98,6 +100,7 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Macarons",
     "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
