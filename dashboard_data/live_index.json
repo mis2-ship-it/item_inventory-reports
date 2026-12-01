@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-01T18:30:31.972141+05:30",
+  "updated_at": "2026-12-01T20:30:40.154361+05:30",
   "business_date": "2026-12-01",
-  "rows": 2547,
+  "rows": 3330,
   "columns": [
     "Business Date",
     "branchCode",
@@ -103,8 +103,10 @@
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
+    "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
+    "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
     "Overnight Oatmeals",
