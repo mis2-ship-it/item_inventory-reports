@@ -91,7 +91,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB126,All Day Food,Classic Maggi,Swiggy,1,97.0,25.78,169.0,72.0,26.6,42.6
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB126,All Day Food,Classic Maggi,Swiggy,2,297.0,77.34,437.0,140.0,26.0,32.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Ownly,1,79.0,26.78,79.0,0.0,33.9,0.0
-2026-12-01,KA,BTM Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,4,306.0,107.12,676.0,370.0,35.0,54.7
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,8,612.0,214.24,1352.0,740.0,35.0,54.7
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB314,All Day Food,Triple Cheese Sandwich,Swiggy,1,99.0,66.7,218.0,119.0,67.4,54.6
 2026-12-01,KA,Banashankari,Frozen Bottle,FB126,All Day Food,Classic Maggi,Swiggy,5,633.0,180.46,1043.0,410.0,28.5,39.3
 2026-12-01,KA,Banashankari,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,2,138.0,53.56,338.0,200.0,38.8,59.2
@@ -104,7 +104,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Harlur Road,Frozen Bottle,FB314,All Day Food,Triple Cheese Sandwich,Swiggy,2,262.4,133.5,436.0,173.6,50.9,39.8
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB126,All Day Food,Classic Maggi,Swiggy,4,366.0,103.12,676.0,310.0,28.2,45.9
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Ownly,1,79.0,26.78,79.0,0.0,33.9,0.0
-2026-12-01,KA,Hsr Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,1,69.0,26.78,169.0,100.0,38.8,59.2
+2026-12-01,KA,Hsr Layout,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,2,267.0,80.34,437.0,170.0,30.1,38.9
 2026-12-01,KA,ITPL,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,3,237.0,80.34,507.0,270.0,33.9,53.3
 2026-12-01,KA,ITPL,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Zomato,1,183.99,53.56,268.0,84.01,29.1,31.3
 2026-12-01,KA,Indiranagar - CK,Frozen Bottle,FB127,All Day Food,Peri Peri Maggi,Swiggy,1,99.0,26.76,169.0,70.0,27.0,41.4
@@ -314,7 +314,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB132,Belgian Hot Chocolates,Hazelnut Hot Chocolate,Zomato,7,1250.0,302.72,1330.0,80.0,24.2,6.0
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB134,Belgian Hot Chocolates,Classic Belgian Hot Chocolate,Ownly,1,119.0,52.26,119.0,0.0,43.9,0.0
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB134,Belgian Hot Chocolates,Classic Belgian Hot Chocolate,Swiggy,1,190.0,52.26,190.0,0.0,27.5,0.0
-2026-12-01,KA,Hsr Layout,Frozen Bottle,FB134,Belgian Hot Chocolates,Classic Belgian Hot Chocolate,Zomato,3,490.0,156.77,570.0,80.0,32.0,14.0
+2026-12-01,KA,Hsr Layout,Frozen Bottle,FB134,Belgian Hot Chocolates,Classic Belgian Hot Chocolate,Zomato,4,680.0,209.03,760.0,80.0,30.7,10.5
 2026-12-01,KA,ITPL,Frozen Bottle,FB132,Belgian Hot Chocolates,Hazelnut Hot Chocolate,Zomato,1,190.0,43.3,190.0,0.0,22.8,0.0
 2026-12-01,KA,ITPL,Frozen Bottle,FB134,Belgian Hot Chocolates,Classic Belgian Hot Chocolate,Zomato,1,190.0,52.31,190.0,0.0,27.5,0.0
 2026-12-01,KA,Indiranagar - CK,Frozen Bottle,FB132,Belgian Hot Chocolates,Hazelnut Hot Chocolate,Ownly,1,119.0,43.21,119.0,0.0,36.3,0.0
@@ -474,14 +474,17 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB411,Belgian Waffles,Nutty Fudge Brownie Waffle Sandwich,Zomato,1,110.0,37.74,208.0,98.0,34.3,47.1
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB413,Belgian Waffles,Red velvet Brownie Waffle Sandwich,Zomato,1,155.28,32.2,208.0,52.72,20.7,25.3
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB227,Belgian Waffles,Berries and Cream Waffle Sandwich,Swiggy,1,130.0,38.39,238.0,108.0,29.5,45.4
-2026-12-01,KA,BTM Layout,Frozen Bottle,FB228,Belgian Waffles,Hazelnut Banana Caramel Waffle Sandwich,Swiggy,1,90.0,35.12,198.0,108.0,39.0,54.5
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB228,Belgian Waffles,Hazelnut Banana Caramel Waffle Sandwich,Swiggy,2,209.0,73.31,436.0,227.0,35.1,52.1
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB228,Belgian Waffles,Hazelnut Banana Caramel Waffle Sandwich,Zomato,2,288.0,70.24,416.0,128.0,24.4,30.8
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB229,Belgian Waffles,Ferrero Rocher Waffle Sandwich,Ownly,1,119.0,48.19,119.0,0.0,40.5,0.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB229,Belgian Waffles,Ferrero Rocher Waffle Sandwich,Swiggy,3,328.0,153.41,674.0,346.0,46.8,51.3
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB230,Belgian Waffles,Choco Brownie Overload Waffle Sandwich,Swiggy,11,1027.0,438.62,2298.0,1271.0,42.7,55.3
-2026-12-01,KA,BTM Layout,Frozen Bottle,FB230,Belgian Waffles,Choco Brownie Overload Waffle Sandwich,Zomato,5,720.0,192.55,1040.0,320.0,26.7,30.8
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB230,Belgian Waffles,Choco Brownie Overload Waffle Sandwich,Zomato,6,888.5,231.06,1248.0,359.5,26.0,28.8
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB231,Belgian Waffles,Belgian Chocolate Waffle Sandwich,Swiggy,2,180.0,52.7,396.0,216.0,29.3,54.5
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB231,Belgian Waffles,Belgian Chocolate Waffle Sandwich,Zomato,1,104.5,26.35,208.0,103.5,25.2,49.8
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB232,Belgian Waffles,Kit Kat Oreo Waffle Sandwich,Swiggy,1,90.0,39.39,198.0,108.0,43.8,54.5
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB232,Belgian Waffles,Kit Kat Oreo Waffle Sandwich,Zomato,2,271.86,78.78,416.0,144.14,29.0,34.6
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB355,Belgian Waffles,Choco Vanilla Waffle,Ownly,1,119.0,0.0,119.0,0.0,0.0,0.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB409,Belgian Waffles,Death by Chocolate Waffle Sandwich,Zomato,8,1403.0,416.7,1803.0,400.0,29.7,22.2
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB411,Belgian Waffles,Nutty Fudge Brownie Waffle Sandwich,Zomato,1,144.0,37.73,208.0,64.0,26.2,30.8
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB413,Belgian Waffles,Red velvet Brownie Waffle Sandwich,Swiggy,1,198.0,32.42,198.0,0.0,16.4,0.0
@@ -664,7 +667,10 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB400,"Bubble Teas, Boba Mocktails & Boba Sundaes",Taro Bubble Tea,Swiggy,1,190.0,65.76,309.0,119.0,34.6,38.5
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB79,"Bubble Teas, Boba Mocktails & Boba Sundaes",Choco Hazelnut Bubble tea,Zomato,1,239.0,68.61,309.0,70.0,28.7,22.7
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB81,"Bubble Teas, Boba Mocktails & Boba Sundaes",Mocha Latte Bubble Tea,Swiggy,1,275.63,66.41,321.0,45.37,24.1,14.1
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB32A,"Bubble Teas, Boba Mocktails & Boba Sundaes",Lemon Mango Delight,Swiggy,1,129.0,33.59,208.0,79.0,26.0,38.0
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB32B,"Bubble Teas, Boba Mocktails & Boba Sundaes",Lemon Mango Delight,Ownly,1,162.0,47.4,162.0,0.0,29.3,0.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB70A,"Bubble Teas, Boba Mocktails & Boba Sundaes",Mango Blast,Swiggy,1,99.0,33.37,208.0,109.0,33.7,52.4
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB70B,"Bubble Teas, Boba Mocktails & Boba Sundaes",Mango Blast,Swiggy,1,152.0,46.3,261.0,109.0,30.5,41.8
 2026-12-01,KA,Banashankari,Frozen Bottle,FB275,"Bubble Teas, Boba Mocktails & Boba Sundaes",Thai Milk Bubble Tea,In Store,1,229.0,67.5,229.0,0.0,29.5,0.0
 2026-12-01,KA,Banashankari,Frozen Bottle,FB351,"Bubble Teas, Boba Mocktails & Boba Sundaes",Rich Chocolate Bubble Tea,Swiggy,1,259.0,62.69,359.0,100.0,24.2,27.9
 2026-12-01,KA,Banashankari,Frozen Bottle,FB352,"Bubble Teas, Boba Mocktails & Boba Sundaes",Strawberry Bubble Tea,In Store,1,229.0,49.88,229.0,0.0,21.8,0.0
@@ -938,7 +944,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Ownly,3,327.0,127.95,327.0,0.0,39.1,0.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Swiggy,10,1200.0,452.28,2499.0,1299.0,37.7,52.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Zomato,2,346.77,85.3,480.0,133.23,24.6,27.8
-2026-12-01,KA,BTM Layout,Frozen Bottle,FB108,Cold Coffees,Chocolate Cold Coffee,Swiggy,6,774.0,242.72,1440.0,666.0,31.4,46.2
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB108,Cold Coffees,Chocolate Cold Coffee,Swiggy,7,943.0,288.43,1720.0,777.0,30.6,45.2
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB108,Cold Coffees,Chocolate Cold Coffee,Zomato,1,199.23,45.71,280.0,80.77,22.9,28.8
 2026-12-01,KA,Banashankari,Frozen Bottle,FB104,Cold Coffees,Classic Cold Coffee,In Store,1,169.0,36.47,169.0,0.0,21.6,0.0
 2026-12-01,KA,Banashankari,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,In Store,3,507.0,127.95,507.0,0.0,25.2,0.0
@@ -977,7 +983,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB104,Cold Coffees,Classic Cold Coffee,Zomato,1,240.0,36.47,240.0,0.0,15.2,0.0
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,In Store,1,169.0,42.65,169.0,0.0,25.2,0.0
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Ownly,4,436.0,170.6,436.0,0.0,39.1,0.0
-2026-12-01,KA,Hsr Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Swiggy,10,1138.0,426.5,2400.0,1262.0,37.5,52.6
+2026-12-01,KA,Hsr Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Swiggy,11,1259.0,469.15,2640.0,1381.0,37.3,52.3
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB105,Cold Coffees,Choco Hazelnut Cold Coffee,Zomato,2,352.0,85.3,480.0,128.0,24.2,26.7
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB108,Cold Coffees,Chocolate Cold Coffee,Ownly,2,218.0,80.92,218.0,0.0,37.1,0.0
 2026-12-01,KA,Hsr Layout,Frozen Bottle,FB108,Cold Coffees,Chocolate Cold Coffee,Swiggy,2,357.0,107.68,579.0,222.0,30.2,38.3
@@ -1280,7 +1286,8 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Ownly,1,159.0,52.58,159.0,0.0,33.1,0.0
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Zomato,3,479.63,157.74,657.0,177.37,32.9,27.0
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB453,Frozen Bottle X Hersheys Range,Choco Brownie Waffle,Swiggy,3,241.8,145.98,597.0,355.2,60.4,59.5
-2026-12-01,KA,BTM Layout,Frozen Bottle,FB453,Frozen Bottle X Hersheys Range,Choco Brownie Waffle,Swiggy,3,241.8,145.41,597.0,355.2,60.1,59.5
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB453,Frozen Bottle X Hersheys Range,Choco Brownie Waffle,Swiggy,4,322.4,193.88,796.0,473.6,60.1,59.5
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB454,Frozen Bottle X Hersheys Range,Almond Crunch Waffle,Swiggy,1,80.6,47.26,199.0,118.4,58.6,59.5
 2026-12-01,KA,Banashankari,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Swiggy,1,100.0,52.69,219.0,119.0,52.7,54.3
 2026-12-01,KA,Banashankari,Frozen Bottle,FB452,Frozen Bottle X Hersheys Range,Crunchy Cocoa Royale - Gudbud,Zomato,1,389.0,137.77,389.0,0.0,35.4,0.0
 2026-12-01,KA,Basaveshwarnagar,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,In Store,1,179.0,51.91,179.0,0.0,29.0,0.0
@@ -1374,7 +1381,6 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,TN,Race Course Road,Frozen Bottle,FB448,Frozen Bottle X Hersheys Range,Almond Cocoa Crush Milkshake,In Store,1,229.0,58.35,229.0,0.0,25.5,0.0
 2026-12-01,TN,Race Course Road,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Swiggy,1,75.0,52.14,219.0,144.0,69.5,65.8
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB447,Frozen Bottle X Hersheys Range,Triple Choco Melt Milkshake,Swiggy,1,199.0,75.39,289.0,90.0,37.9,31.1
-2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB449,Frozen Bottle X Hersheys Range,Fudge Brownie Blitz Milkshake,Swiggy,1,229.61,74.49,289.0,59.39,32.4,20.6
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Swiggy,1,75.0,52.29,219.0,144.0,69.7,65.8
 2026-12-01,TN,Velachery,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Swiggy,1,100.0,51.85,219.0,119.0,51.8,54.3
 2026-12-01,TN,Velachery,Frozen Bottle,FB450,Frozen Bottle X Hersheys Range,Classic Choco Indulgence - Premium Sundae,Zomato,1,163.49,51.85,219.0,55.51,31.7,25.3
@@ -1550,6 +1556,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB263A,Ice Cream Sundae Jars,Death by Chocolate Sundae,Swiggy,2,297.0,131.82,560.0,263.0,44.4,47.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB263A,Ice Cream Sundae Jars,Death by Chocolate Sundae,Zomato,2,408.56,131.82,560.0,151.44,32.3,27.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB264B,Ice Cream Sundae Jars,The Rainbow Sundae,Zomato,1,206.0,81.14,331.0,125.0,39.4,37.8
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB265A,Ice Cream Sundae Jars,Red Velvet and Berries Sundae,Zomato,1,199.0,46.36,280.0,81.0,23.3,28.9
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB268A,Ice Cream Sundae Jars,Red Velvet and Blueberry Popping Boba Sundae,Swiggy,1,172.0,46.77,291.0,119.0,27.2,40.9
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB269A,Ice Cream Sundae Jars,Berry Delight Popping Boba Sundae,Swiggy,1,199.0,42.13,291.0,92.0,21.2,31.6
 2026-12-01,KA,Banashankari,Frozen Bottle,FB256A,Ice Cream Sundae Jars,Dark Temptation Sundae,Swiggy,1,199.0,52.71,281.0,82.0,26.5,29.2
@@ -2277,7 +2284,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB258B,Ice Cream Sundae Jars,Belgian Dark Chocolate Brownie Sundae,Swiggy,2,435.0,149.82,680.0,245.0,34.4,36.0
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB258B,Ice Cream Sundae Jars,Belgian Dark Chocolate Brownie Sundae,Zomato,1,306.0,74.91,340.0,34.0,24.5,10.0
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB259A,Ice Cream Sundae Jars,Chocolate Overload Sundae,Zomato,1,191.0,54.76,291.0,100.0,28.7,34.4
-2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB260A,Ice Cream Sundae Jars,Hazelnut Brownie Sundae,Swiggy,4,862.4,258.32,1160.0,297.6,30.0,25.7
+2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB260A,Ice Cream Sundae Jars,Hazelnut Brownie Sundae,Swiggy,3,632.0,193.74,870.0,238.0,30.7,27.4
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB261A,Ice Cream Sundae Jars,Nutty Chocolate Fudge Sundae,Swiggy,3,513.0,192.84,870.0,357.0,37.6,41.0
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB268A,Ice Cream Sundae Jars,Red Velvet and Blueberry Popping Boba Sundae,Swiggy,1,229.16,47.18,291.0,61.84,20.6,21.3
 2026-12-01,TN,Valsarvakkam,Frozen Bottle,FB269A,Ice Cream Sundae Jars,Berry Delight Popping Boba Sundae,Swiggy,1,172.0,42.05,291.0,119.0,24.4,40.9
@@ -2817,6 +2824,8 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB33A,Refreshing Coolers,Watermelon Mojito,In Store,1,99.0,25.44,99.0,0.0,25.7,0.0
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB34A,Refreshing Coolers,Lemon Mojito,Zomato,1,90.5,25.44,181.0,90.5,28.1,50.0
 2026-12-01,KA,Ananth Nagar,Frozen Bottle,FB34B,Refreshing Coolers,Lemon Mojito,Swiggy,1,139.0,38.51,221.0,82.0,27.7,37.1
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB33A,Refreshing Coolers,Watermelon Mojito,Swiggy,1,129.0,26.26,181.0,52.0,20.4,28.7
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB38B,Refreshing Coolers,Strawberry Mojito,Swiggy,1,102.0,40.99,221.0,119.0,40.2,53.8
 2026-12-01,KA,Banashankari,Frozen Bottle,FB33A,Refreshing Coolers,Watermelon Mojito,Swiggy,1,118.0,26.28,181.0,63.0,22.3,34.8
 2026-12-01,KA,Basaveshwarnagar,Frozen Bottle,FB33B,Refreshing Coolers,Watermelon Mojito,Ownly,1,129.0,40.54,129.0,0.0,31.4,0.0
 2026-12-01,KA,Basaveshwarnagar,Frozen Bottle,FB34A,Refreshing Coolers,Lemon Mojito,In Store,1,99.0,26.29,99.0,0.0,26.6,0.0
@@ -3056,6 +3065,8 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB22B,Thickshakes,Kitkat Oreo Milkshake,Zomato,1,262.65,81.77,370.0,107.35,31.1,29.0
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB25A,Thickshakes,Belgian Dark Chocolate Milkshake,Swiggy,1,179.0,64.01,340.0,161.0,35.8,47.4
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB26A,Thickshakes,Chocolate Hazelnut Brownie Milkshake,Swiggy,2,422.0,105.4,660.0,238.0,25.0,36.1
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB6A,Thickshakes,Kesar Badam Milkshake,Ownly,1,139.0,47.43,139.0,0.0,34.1,0.0
+2026-12-01,KA,BTM Layout,Frozen Bottle,FB6A,Thickshakes,Kesar Badam Milkshake,Zomato,1,159.0,47.43,260.0,101.0,29.8,38.8
 2026-12-01,KA,BTM Layout,Frozen Bottle,FB6B,Thickshakes,Kesar Badam Milkshake,Zomato,1,144.0,73.91,320.0,176.0,51.3,55.0
 2026-12-01,KA,Banashankari,Frozen Bottle,FB10A,Thickshakes,Butterscotch Milkshake,In Store,1,129.0,46.16,129.0,0.0,35.8,0.0
 2026-12-01,KA,Banashankari,Frozen Bottle,FB10A,Thickshakes,Butterscotch Milkshake,Swiggy,1,141.0,46.16,260.0,119.0,32.7,45.8
@@ -4491,6 +4502,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,AECS Layout,Madno,MAD176,Pistachio Specials,Dubai Pistachio Chocolate Gudbud,Ownly,1,239.0,115.91,239.0,0.0,48.5,0.0
 2026-12-01,KA,Ananth Nagar,Madno,MAD173,Pistachio Specials,Pistachio Milkshake,Swiggy,1,126.0,56.38,259.0,133.0,44.7,51.4
 2026-12-01,KA,BTM Layout,Madno,MAD174,Pistachio Specials,Pista Berry Premium Sundae,Swiggy,6,636.0,265.98,1434.0,798.0,41.8,55.6
+2026-12-01,KA,BTM Layout,Madno,MAD177,Pistachio Specials,Nutty Pistachio Waffle,Ownly,1,109.0,39.48,109.0,0.0,36.2,0.0
 2026-12-01,KA,Banashankari,Madno,MAD174,Pistachio Specials,Pista Berry Premium Sundae,Ownly,1,149.0,45.07,149.0,0.0,30.2,0.0
 2026-12-01,KA,Banashankari,Madno,MAD176,Pistachio Specials,Dubai Pistachio Chocolate Gudbud,Swiggy,1,196.0,115.95,329.0,133.0,59.2,40.4
 2026-12-01,KA,Bel Road,Madno,MAD174,Pistachio Specials,Pista Berry Premium Sundae,Swiggy,1,106.0,44.65,239.0,133.0,42.1,55.6
@@ -4854,7 +4866,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,BTM Layout,Madno,MAD100,Waffles,Choco Brownie Overload Waffle Sandwich,Zomato,1,122.17,39.31,199.0,76.83,32.2,38.6
 2026-12-01,KA,BTM Layout,Madno,MAD101,Waffles,Belgian Chocolate Waffle Sandwich,Swiggy,1,238.0,33.33,238.0,0.0,14.0,0.0
 2026-12-01,KA,BTM Layout,Madno,MAD102,Waffles,Kit Kat Oreo Waffle Sandwich,Ownly,1,99.0,40.19,99.0,0.0,40.6,0.0
-2026-12-01,KA,BTM Layout,Madno,MAD178,Waffles,Death by Chocolate Waffle,Ownly,1,99.0,46.3,99.0,0.0,46.8,0.0
+2026-12-01,KA,BTM Layout,Madno,MAD178,Waffles,Death by Chocolate Waffle,Ownly,2,198.0,92.6,198.0,0.0,46.8,0.0
 2026-12-01,KA,BTM Layout,Madno,MAD178,Waffles,Death by Chocolate Waffle,Zomato,3,393.0,138.9,597.0,204.0,35.3,34.2
 2026-12-01,KA,BTM Layout,Madno,MAD180,Waffles,Nutty Fudge Brownie Waffle,Zomato,1,129.0,39.03,199.0,70.0,30.3,35.2
 2026-12-01,KA,BTM Layout,Madno,MAD183,Waffles,Triple Chocolate Brownie Waffle,Ownly,1,99.0,44.6,99.0,0.0,45.1,0.0
@@ -4917,7 +4929,7 @@ Date,Region,Store Name,Business Brand,SKU Code,Category Name,Item Name,Order Sou
 2026-12-01,KA,Koramangala,Madno,MAD182,Waffles,Red velvet Brownie Waffle,Ownly,1,99.0,29.82,99.0,0.0,30.1,0.0
 2026-12-01,KA,Koramangala,Madno,MAD182,Waffles,Red velvet Brownie Waffle,Zomato,1,129.0,29.82,199.0,70.0,23.1,35.2
 2026-12-01,KA,Koramangala,Madno,MAD183,Waffles,Triple Chocolate Brownie Waffle,Ownly,2,198.0,89.24,198.0,0.0,45.1,0.0
-2026-12-01,KA,Koramangala,Madno,MAD183,Waffles,Triple Chocolate Brownie Waffle,Zomato,1,298.0,71.4,298.0,0.0,24.0,0.0
+2026-12-01,KA,Koramangala,Madno,MAD183,Waffles,Triple Chocolate Brownie Waffle,Zomato,2,399.0,116.02,497.0,98.0,29.1,19.7
 2026-12-01,KA,Koramangala,Madno,MAD98,Waffles,Hazelnut Banana Caramel Waffle Sandwich,Swiggy,1,90.0,35.94,198.0,108.0,39.9,54.5
 2026-12-01,KA,Koramangala,Madno,MAD99,Waffles,Ferrero Rocher Waffle Sandwich,Swiggy,1,90.0,49.02,198.0,108.0,54.5,54.5
 2026-12-01,KA,Manipal,Madno,MAD182,Waffles,Red velvet Brownie Waffle,Swiggy,1,131.5,30.0,198.0,66.5,22.8,33.6
