@@ -66,18 +66,18 @@ def main():
         df["d"] = df["Business Date"].astype(str).str.strip().str.slice(0, 10)
         df = df[df["d"].str.len() == 10]
 
-        df["b"] = df.get("brandName", "Frozen Bottle").fillna("Frozen Bottle").astype(str).str.strip()
-        df["st"] = df.get("Ownership", "COCO").fillna("COCO").astype(str).str.strip()
-        df["r"] = df.get("Region", "Unknown").fillna("Unknown").astype(str).str.strip()
-        df["ses"] = df.get("sessionLabel", "All Day").fillna("All Day").astype(str).str.strip()
+        df["b"] = df["brandName"].fillna("Frozen Bottle").astype(str).str.strip() if "brandName" in df.columns else "Frozen Bottle"
+        df["st"] = df["Ownership"].fillna("COCO").astype(str).str.strip() if "Ownership" in df.columns else "COCO"
+        df["r"] = df["Region"].fillna("Unknown").astype(str).str.strip() if "Region" in df.columns else "Unknown"
+        df["ses"] = df["sessionLabel"].fillna("All Day").astype(str).str.strip() if "sessionLabel" in df.columns else "All Day"
         df["src"] = df.apply(resolve_source_group, axis=1)
-        df["cat"] = df.get("item_categoryName", "Uncategorized").fillna("Uncategorized").astype(str).str.strip()
-        df["itm"] = df.get("item_longName", "Unknown Item").fillna("Unknown Item").astype(str).str.strip()
-        df["inv"] = df.get("invoiceNumber", "").fillna("").astype(str).str.strip()
-        df["br"] = df.get("branchCode", "").fillna("").astype(str).str.strip()
+        df["cat"] = df["item_categoryName"].fillna("Uncategorized").astype(str).str.strip() if "item_categoryName" in df.columns else "Uncategorized"
+        df["itm"] = df["item_longName"].fillna("Unknown Item").astype(str).str.strip() if "item_longName" in df.columns else "Unknown Item"
+        df["inv"] = df["invoiceNumber"].fillna("").astype(str).str.strip() if "invoiceNumber" in df.columns else ""
+        df["br"] = df["branchCode"].fillna("").astype(str).str.strip() if "branchCode" in df.columns else ""
 
         for col in ["item_quantity", "item_grossAmount", "item_netDiscountAmount", "item_netAmount", "chargeAmount", "item_itemCost"]:
-            df[col] = pd.to_numeric(df.get(col, 0), errors="coerce").fillna(0.0)
+            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0) if col in df.columns else 0.0
 
         df["g"] = df["item_grossAmount"]
         df["dsc"] = df["item_netDiscountAmount"].abs()
@@ -85,10 +85,10 @@ def main():
         df["fc"] = df["item_itemCost"]
         df["q"] = df["item_quantity"]
 
-        # Unique invoice key per branch + date + invoiceNumber
+        # Unique invoice key per date + branch + invoiceNumber
         df["inv_uid"] = df["d"] + "|" + df["br"] + "|" + df["inv"]
 
-        # Classify each invoice: Alacart (total qty == 1) vs Clubbed (total qty > 1)
+        # Classify invoice: Alacart = total items in invoice == 1, Clubbed = total items in invoice > 1
         inv_qty_map = df.groupby("inv_uid")["q"].sum()
         alacart_invs = set(inv_qty_map[inv_qty_map <= 1.0].index)
         df["is_alacart"] = df["inv_uid"].isin(alacart_invs)
@@ -104,7 +104,7 @@ def main():
         )
         time_frames.append(t_grp)
 
-        # 2. Existing Period Product Cube
+        # 2. Period Product Cube
         p_grp = df.groupby(["d", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
             g=("g", "sum"),
             n=("n", "sum"),
@@ -115,7 +115,7 @@ def main():
         )
         prod_frames.append(p_grp)
 
-        # 3. Daily Category & Product Performance + Alacart / Clubbed Cube (last 70 days for Yesterday, WoW & MTD)
+        # 3. Daily Category & Product Cube (with Alacart & Clubbed invoice counts)
         df["ala_inv"] = df["inv_uid"].where(df["is_alacart"], None)
         df["clb_inv"] = df["inv_uid"].where(~df["is_alacart"], None)
 
@@ -137,10 +137,6 @@ def main():
     max_date_str = full_time["d"].max()
     max_dt = datetime.strptime(max_date_str, "%Y-%m-%d")
     cutoff_str = (max_dt - timedelta(days=21)).strftime("%Y-%m-%d")
-
-    # Keep daily granularity for the latest 70 days in catProdDaily so Yesterday, WoW Same-Day, and MTD work across all months/dates
-    cp_cutoff_str = (max_dt - timedelta(days=70)).strftime("%Y-%m-%d")
-    full_cp_daily = full_cp_daily[full_cp_daily["d"] >= cp_cutoff_str].copy()
 
     def bucket_period(d_str):
         if d_str >= cutoff_str:
@@ -194,7 +190,7 @@ def main():
         json.dump(payload, f, separators=(",", ":"))
 
     size_kb = os.path.getsize(OUT_FILE) / 1024
-    print(f"✅ Saved {OUT_FILE} ({size_kb:.1f} KB) | Latest Date: {max_date_str}")
+    print(f"✅ Saved {OUT_FILE} ({size_kb:.1f} KB) | Latest Date: {max_date_str} | catProdDaily rows: {len(full_cp_daily):,}")
 
 
 if __name__ == "__main__":
