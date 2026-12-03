@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 DATA_DIR = "historical_data"
 OUT_FILE = os.path.join(DATA_DIR, "dashboard_cube.json")
 
+
 def resolve_source_group(row):
     tags = str(row.get("tags", "") or "").lower()
     if "toing" in tags:
@@ -33,6 +34,7 @@ def resolve_source_group(row):
         return "HOGR"
     return "Others"
 
+
 def main():
     csv_files = sorted(glob.glob(os.path.join(DATA_DIR, "daily_item_level_history_*.csv")))
     if not csv_files:
@@ -41,9 +43,10 @@ def main():
 
     time_frames = []
     prod_frames = []
+    cat_prod_daily_frames = []
 
     use_cols = [
-        "Business Date", "Ownership", "Region", "brandName", "invoiceNumber",
+        "Business Date", "branchCode", "Ownership", "Region", "brandName", "invoiceNumber",
         "sessionLabel", "channel", "Source Group", "tags", "status",
         "item_longName", "item_categoryName", "item_quantity",
         "item_grossAmount", "item_netDiscountAmount", "item_netAmount",
@@ -71,44 +74,73 @@ def main():
         df["cat"] = df.get("item_categoryName", "Uncategorized").fillna("Uncategorized").astype(str).str.strip()
         df["itm"] = df.get("item_longName", "Unknown Item").fillna("Unknown Item").astype(str).str.strip()
         df["inv"] = df.get("invoiceNumber", "").fillna("").astype(str).str.strip()
+        df["br"] = df.get("branchCode", "").fillna("").astype(str).str.strip()
 
         for col in ["item_quantity", "item_grossAmount", "item_netDiscountAmount", "item_netAmount", "chargeAmount", "item_itemCost"]:
             df[col] = pd.to_numeric(df.get(col, 0), errors="coerce").fillna(0.0)
 
         df["g"] = df["item_grossAmount"]
         df["dsc"] = df["item_netDiscountAmount"].abs()
-        df["n"] = df["item_netAmount"] + df["chargeAmount"]  # Exact Net Sales formula
+        df["n"] = df["item_netAmount"] + df["chargeAmount"]
         df["fc"] = df["item_itemCost"]
         df["q"] = df["item_quantity"]
 
-        # Aggregate Time Cube for this month
+        # Unique invoice key per branch + date + invoiceNumber
+        df["inv_uid"] = df["d"] + "|" + df["br"] + "|" + df["inv"]
+
+        # Classify each invoice: Alacart (total qty == 1) vs Clubbed (total qty > 1)
+        inv_qty_map = df.groupby("inv_uid")["q"].sum()
+        alacart_invs = set(inv_qty_map[inv_qty_map <= 1.0].index)
+        df["is_alacart"] = df["inv_uid"].isin(alacart_invs)
+
+        # 1. Main Time Cube
         t_grp = df.groupby(["d", "b", "st", "r", "src", "ses"], as_index=False).agg(
             g=("g", "sum"),
             n=("n", "sum"),
             dsc=("dsc", "sum"),
             fc=("fc", "sum"),
             q=("q", "sum"),
-            ord=("inv", "nunique")
+            ord=("inv_uid", "nunique")
         )
         time_frames.append(t_grp)
 
-        # Aggregate Daily Product Cube for this month
+        # 2. Existing Period Product Cube
         p_grp = df.groupby(["d", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
             g=("g", "sum"),
             n=("n", "sum"),
             dsc=("dsc", "sum"),
             fc=("fc", "sum"),
             q=("q", "sum"),
-            ord=("inv", "nunique")
+            ord=("inv_uid", "nunique")
         )
         prod_frames.append(p_grp)
 
+        # 3. Daily Category & Product Performance + Alacart / Clubbed Cube (last 70 days for Yesterday, WoW & MTD)
+        df["ala_inv"] = df["inv_uid"].where(df["is_alacart"], None)
+        df["clb_inv"] = df["inv_uid"].where(~df["is_alacart"], None)
+
+        cp_grp = df.groupby(["d", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
+            g=("g", "sum"),
+            n=("n", "sum"),
+            dsc=("dsc", "sum"),
+            q=("q", "sum"),
+            ord=("inv_uid", "nunique"),
+            ala=("ala_inv", "nunique"),
+            clb=("clb_inv", "nunique")
+        )
+        cat_prod_daily_frames.append(cp_grp)
+
     full_time = pd.concat(time_frames, ignore_index=True)
     full_prod = pd.concat(prod_frames, ignore_index=True)
+    full_cp_daily = pd.concat(cat_prod_daily_frames, ignore_index=True)
 
     max_date_str = full_time["d"].max()
     max_dt = datetime.strptime(max_date_str, "%Y-%m-%d")
     cutoff_str = (max_dt - timedelta(days=21)).strftime("%Y-%m-%d")
+
+    # Keep daily granularity for the latest 70 days in catProdDaily so Yesterday, WoW Same-Day, and MTD work across all months/dates
+    cp_cutoff_str = (max_dt - timedelta(days=70)).strftime("%Y-%m-%d")
+    full_cp_daily = full_cp_daily[full_cp_daily["d"] >= cp_cutoff_str].copy()
 
     def bucket_period(d_str):
         if d_str >= cutoff_str:
@@ -132,6 +164,8 @@ def main():
     for col in ["g", "n", "dsc", "fc", "q"]:
         full_time[col] = full_time[col].round(2)
         merged_prod[col] = merged_prod[col].round(2)
+    for col in ["g", "n", "dsc", "q"]:
+        full_cp_daily[col] = full_cp_daily[col].round(2)
 
     session_order = ["Breakfast", "Lunch", "Snacks", "Dinner", "Post Dinner (Closing / Late Night)", "Late Night", "All Day"]
     sessions = sorted(
@@ -139,30 +173,29 @@ def main():
         key=lambda x: (session_order.index(x) if x in session_order else 999, x)
     )
 
-    apr_rows = full_time[full_time["d"].str.startswith("2026-04")]
-    apr_net = round(apr_rows["n"].sum())
-    apr_min = apr_rows["d"].min() if not apr_rows.empty else ""
-    apr_max = apr_rows["d"].max() if not apr_rows.empty else ""
-
     payload = {
         "records": full_time.to_dict(orient="records"),
         "products": merged_prod.to_dict(orient="records"),
+        "catProdDaily": full_cp_daily.to_dict(orient="records"),
+        "maxDate": max_date_str,
         "filters": {
             "brands": sorted(full_time["b"].unique().tolist()),
             "storeTypes": sorted(full_time["st"].unique().tolist()),
             "regions": sorted(full_time["r"].unique().tolist()),
             "sources": sorted(full_time["src"].unique().tolist()),
             "sessions": sessions,
+            "categories": sorted(full_cp_daily["cat"].unique().tolist()),
             "months": sorted(full_time["d"].str.slice(0, 7).unique().tolist(), reverse=True)
         },
-        "lastUpdated": f"Apr: {apr_min}..{apr_max} (Net ₹{apr_net:,})"
+        "lastUpdated": f"Data through {max_date_str}"
     }
 
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"))
 
     size_kb = os.path.getsize(OUT_FILE) / 1024
-    print(f"Saved {OUT_FILE} ({size_kb:.1f} KB) | {payload['lastUpdated']}")
+    print(f"✅ Saved {OUT_FILE} ({size_kb:.1f} KB) | Latest Date: {max_date_str}")
+
 
 if __name__ == "__main__":
     main()
