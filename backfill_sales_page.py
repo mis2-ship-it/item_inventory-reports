@@ -12,8 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # =========================================================
 # CONFIGURATION
 # =========================================================
-RISTA_API_KEY = os.environ["RISTA_API_KEY"]
-RISTA_SECRET_KEY = os.environ["RISTA_SECRET_KEY"]
+RISTA_API_KEY = os.environ["API_KEY"]
+RISTA_SECRET_KEY = os.environ["SECRET_KEY"]
 GSHEET_KEY = "1PhVeFoPERJODrGPW68ORAO0kJjToB5ZYMY-yOkGTWDk"
 
 BASE_URL = "https://api.ristaapps.com/v1"
