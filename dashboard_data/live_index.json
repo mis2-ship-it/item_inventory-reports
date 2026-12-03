@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-03T20:30:46.626198+05:30",
+  "updated_at": "2026-12-03T22:30:53.599037+05:30",
   "business_date": "2026-12-03",
-  "rows": 3460,
+  "rows": 5025,
   "columns": [
     "Business Date",
     "branchCode",
@@ -72,6 +72,7 @@
     "Waffle Sundaes"
   ],
   "category_names": [
+    "90s Birthday Cake",
     "All Day Food",
     "All day Foods",
     "Bakery & Desserts",
@@ -104,11 +105,13 @@
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
+    "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Popping Boba Sundae",
+    "Pull me up special",
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
