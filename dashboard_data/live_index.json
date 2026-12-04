@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-04T15:27:16.479131+05:30",
+  "updated_at": "2026-12-04T16:31:07.104591+05:30",
   "business_date": "2026-12-04",
-  "rows": 1509,
+  "rows": 2025,
   "columns": [
     "Business Date",
     "branchCode",
@@ -80,6 +80,7 @@
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
     "Frozen Bottle X Activ Hippy Energy Coolers",
