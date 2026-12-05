@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-05T18:31:28.330819+05:30",
+  "updated_at": "2026-12-05T20:31:43.827119+05:30",
   "business_date": "2026-12-05",
-  "rows": 4035,
+  "rows": 5432,
   "columns": [
     "Business Date",
     "branchCode",
@@ -103,6 +103,7 @@
     "Ice Creams",
     "Ice cream Cones",
     "Macarons",
+    "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
