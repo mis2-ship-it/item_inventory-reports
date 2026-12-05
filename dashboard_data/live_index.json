@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-05T16:31:41.891813+05:30",
+  "updated_at": "2026-12-05T18:31:28.330819+05:30",
   "business_date": "2026-12-05",
-  "rows": 2855,
+  "rows": 4035,
   "columns": [
     "Business Date",
     "branchCode",
@@ -73,6 +73,7 @@
     "Waffle Sundaes"
   ],
   "category_names": [
+    "90s Birthday Cake",
     "All Day Food",
     "All day Foods",
     "Bakery & Desserts",
@@ -86,6 +87,7 @@
     "Celebration Loaf Cake",
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Chocolate Crack Bubble Tea",
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
@@ -100,6 +102,7 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Macarons",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
