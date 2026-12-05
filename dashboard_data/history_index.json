@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T08:16:25.166415+05:30",
+  "updated_at": "2026-12-05T11:37:23.218533+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
@@ -17,6 +17,7 @@
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
+    "Boba Ice Cream",
     "Boba Sundaes",
     "Boba Teas",
     "Brownies",
@@ -35,6 +36,7 @@
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Cream Tubs (100ml)",
+    "Mini Cake",
     "Monster Milkshake",
     "Monster Sundaes",
     "Others",
@@ -57,6 +59,7 @@
     "Belgian Hot Chocolates",
     "Belgian Waffle",
     "Belgian Waffles",
+    "Boba Ice Creams",
     "Boba Ice cream Sundaes",
     "Brownies",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
@@ -71,8 +74,12 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
+    "Doughnut Sundaes",
+    "Doughnuts",
     "Doughnuts By Krispy Kreme",
+    "Father's Day Specials",
     "Festive Specials",
+    "Firstclub Cafe",
     "Friendship Day Specials",
     "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
     "Frozen Bottle X Activ Hippy",
@@ -91,11 +98,13 @@
     "Ice cream Cones",
     "Macarons",
     "Mango Specials - Summer Edition",
+    "Match Day Combos",
     "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Milkshake",
     "Monster Sundaes",
+    "Mother's Day Specials",
     "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
@@ -123,12 +132,116 @@
   ],
   "files": [
     {
+      "file": "item_level_week_2026-03-30.csv",
+      "path": "history/item_level_week_2026-03-30.csv",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-05",
+      "rows": 42579,
+      "size_bytes": 13943924
+    },
+    {
+      "file": "item_level_week_2026-04-06.csv",
+      "path": "history/item_level_week_2026-04-06.csv",
+      "start_date": "2026-04-06",
+      "end_date": "2026-04-12",
+      "rows": 57045,
+      "size_bytes": 18618906
+    },
+    {
+      "file": "item_level_week_2026-04-13.csv",
+      "path": "history/item_level_week_2026-04-13.csv",
+      "start_date": "2026-04-13",
+      "end_date": "2026-04-19",
+      "rows": 77516,
+      "size_bytes": 25372866
+    },
+    {
+      "file": "item_level_week_2026-04-20.csv",
+      "path": "history/item_level_week_2026-04-20.csv",
+      "start_date": "2026-04-20",
+      "end_date": "2026-04-26",
+      "rows": 60673,
+      "size_bytes": 19916409
+    },
+    {
+      "file": "item_level_week_2026-04-27.csv",
+      "path": "history/item_level_week_2026-04-27.csv",
+      "start_date": "2026-04-27",
+      "end_date": "2026-05-03",
+      "rows": 60903,
+      "size_bytes": 20179527
+    },
+    {
+      "file": "item_level_week_2026-05-04.csv",
+      "path": "history/item_level_week_2026-05-04.csv",
+      "start_date": "2026-05-04",
+      "end_date": "2026-05-10",
+      "rows": 56914,
+      "size_bytes": 18873153
+    },
+    {
+      "file": "item_level_week_2026-05-11.csv",
+      "path": "history/item_level_week_2026-05-11.csv",
+      "start_date": "2026-05-11",
+      "end_date": "2026-05-17",
+      "rows": 69782,
+      "size_bytes": 23180872
+    },
+    {
+      "file": "item_level_week_2026-05-18.csv",
+      "path": "history/item_level_week_2026-05-18.csv",
+      "start_date": "2026-05-18",
+      "end_date": "2026-05-24",
+      "rows": 61604,
+      "size_bytes": 20627395
+    },
+    {
+      "file": "item_level_week_2026-05-25.csv",
+      "path": "history/item_level_week_2026-05-25.csv",
+      "start_date": "2026-05-25",
+      "end_date": "2026-05-31",
+      "rows": 60984,
+      "size_bytes": 20211906
+    },
+    {
+      "file": "item_level_week_2026-06-01.csv",
+      "path": "history/item_level_week_2026-06-01.csv",
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-07",
+      "rows": 51264,
+      "size_bytes": 17027066
+    },
+    {
+      "file": "item_level_week_2026-06-08.csv",
+      "path": "history/item_level_week_2026-06-08.csv",
+      "start_date": "2026-06-08",
+      "end_date": "2026-06-14",
+      "rows": 52091,
+      "size_bytes": 17230896
+    },
+    {
+      "file": "item_level_week_2026-06-15.csv",
+      "path": "history/item_level_week_2026-06-15.csv",
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-21",
+      "rows": 59225,
+      "size_bytes": 19332149
+    },
+    {
+      "file": "item_level_week_2026-06-22.csv",
+      "path": "history/item_level_week_2026-06-22.csv",
+      "start_date": "2026-06-22",
+      "end_date": "2026-06-28",
+      "rows": 69381,
+      "size_bytes": 24460694
+    },
+    {
       "file": "item_level_week_2026-06-29.csv",
       "path": "history/item_level_week_2026-06-29.csv",
-      "start_date": "2026-07-01",
+      "start_date": "2026-06-29",
       "end_date": "2026-07-05",
-      "rows": 40271,
-      "size_bytes": 13479201
+      "rows": 55329,
+      "size_bytes": 18715329
     },
     {
       "file": "item_level_week_2026-07-06.csv",
