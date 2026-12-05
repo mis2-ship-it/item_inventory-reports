@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-14T12:03:29.267886+05:30",
+  "updated_at": "2026-12-05T08:16:25.166415+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
@@ -99,8 +99,10 @@
     "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
+    "Oatmeal - All Day Breakfast",
     "Others",
     "Others-Lubov",
+    "Overnight Oatmeals",
     "Party Combos",
     "Pastry",
     "Pistachio Specials",
@@ -279,6 +281,22 @@
       "end_date": "2026-11-13",
       "rows": 34931,
       "size_bytes": 11511663
+    },
+    {
+      "file": "item_level_week_2026-11-23.csv",
+      "path": "history/item_level_week_2026-11-23.csv",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-29",
+      "rows": 45914,
+      "size_bytes": 15037310
+    },
+    {
+      "file": "item_level_week_2026-11-30.csv",
+      "path": "history/item_level_week_2026-11-30.csv",
+      "start_date": "2026-11-30",
+      "end_date": "2026-11-30",
+      "rows": 8594,
+      "size_bytes": 2742832
     }
   ]
 }
