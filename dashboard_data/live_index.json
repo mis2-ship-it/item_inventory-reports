@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-06T15:46:14.875433+05:30",
+  "updated_at": "2026-12-06T16:31:22.272980+05:30",
   "business_date": "2026-12-06",
-  "rows": 2734,
+  "rows": 3367,
   "columns": [
     "Business Date",
     "branchCode",
@@ -82,6 +82,7 @@
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Chocolate Crack Bubble Tea",
     "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
@@ -99,7 +100,9 @@
     "Ice cream Cones",
     "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
+    "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
