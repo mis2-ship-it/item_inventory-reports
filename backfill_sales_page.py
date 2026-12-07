@@ -32,13 +32,6 @@ session.mount("https://", adapter)
 _TOKEN_LOCK = threading.Lock()
 _TOKEN_CACHE = {"token": "", "exp": 0}
 _RATE_LIMIT_UNTIL = 0.0
-_STATS_LOCK = threading.Lock()
-_HTTP_ERRORS = {}
-
-
-def record_http_error(code):
-    with _STATS_LOCK:
-        _HTTP_ERRORS[code] = _HTTP_ERRORS.get(code, 0) + 1
 
 
 def get_headers(force_refresh=False):
@@ -60,7 +53,6 @@ def get_headers(force_refresh=False):
 
 
 def wait_if_rate_limited():
-    global _RATE_LIMIT_UNTIL
     now = time.time()
     if now < _RATE_LIMIT_UNTIL:
         time.sleep(_RATE_LIMIT_UNTIL - now)
@@ -168,7 +160,6 @@ def fetch_branch_day(branch_code, store_info, date_str, channel_map):
         success = False
         data = None
 
-        # Up to 5 resilient retries with rate-limit backoff and token refresh
         for attempt in range(5):
             wait_if_rate_limited()
             try:
@@ -183,21 +174,16 @@ def fetch_branch_day(branch_code, store_info, date_str, channel_map):
                     success = True
                     break
                 elif res.status_code == 429:
-                    record_http_error(429)
                     trigger_rate_limit_pause(15 + attempt * 5)
                     time.sleep(2 + attempt * 2)
                 elif res.status_code in (401, 403):
-                    record_http_error(res.status_code)
                     get_headers(force_refresh=True)
                     time.sleep(1 + attempt)
                 elif res.status_code >= 500:
-                    record_http_error(res.status_code)
                     time.sleep(2 + attempt * 2)
                 else:
-                    record_http_error(res.status_code)
                     break
             except Exception:
-                record_http_error("TIMEOUT")
                 time.sleep(2 + attempt * 2)
 
         if not success or data is None:
@@ -268,131 +254,70 @@ def fetch_branch_day(branch_code, store_info, date_str, channel_map):
     return rows, True
 
 
-def expand_range(start_str, end_str):
-    start_dt = datetime.strptime(start_str, "%Y-%m-%d")
-    end_dt = datetime.strptime(end_str, "%Y-%m-%d")
-    return [(start_dt + timedelta(days=i)).strftime("%Y-%m-%d") for i in range((end_dt - start_dt).days + 1)]
-
-
-def resolve_date_list():
-    mode = os.environ.get("BACKFILL_MODE", "").strip().upper()
-    target_date = os.environ.get("TARGET_DATE", "").strip()
-    start_str = os.environ.get("START_DATE", "").strip()
-    end_str = os.environ.get("END_DATE", "").strip()
-
-    yesterday_ist = (datetime.utcnow() + timedelta(hours=5, minutes=30) - timedelta(days=1)).strftime("%Y-%m-%d")
-
-    if mode == "SINGLE_DATE" and target_date:
-        return [target_date]
-    if mode == "MISSING_MONTHS":
-        # Targets only Jun, Jul, Aug, Nov, Dec 2026
-        dates = []
-        dates.extend(expand_range("2026-06-01", "2026-08-31"))
-        dates.extend(expand_range("2026-11-01", yesterday_ist))
-        return dates
-    if mode == "JAN_TO_MAR_2026":
-        return expand_range("2026-01-01", "2026-03-31")
-    if mode == "APR_2026_TO_DATE":
-        return expand_range("2026-04-01", end_str or yesterday_ist)
-    if mode == "FROM_NOV_26_TO_DATE":
-        return expand_range(target_date or "2026-11-26", end_str or yesterday_ist)
-
-    if start_str and end_str:
-        return expand_range(start_str, end_str)
-
-    # Default: recover missing Jun-Aug & Nov-Dec 2026
-    dates = []
-    dates.extend(expand_range("2026-06-01", "2026-08-31"))
-    dates.extend(expand_range("2026-11-01", yesterday_ist))
-    return dates
-
-
 def main():
     t0 = time.time()
-    date_list = resolve_date_list()
-    if not date_list:
-        print("⚠️ Empty date range.")
-        return
+    yesterday_ist = (datetime.utcnow() + timedelta(hours=5, minutes=30) - timedelta(days=1)).strftime("%Y-%m-%d")
+    target_date = os.environ.get("TARGET_DATE", "").strip() or yesterday_ist
 
-    print(f"🚀 Running Rate-Safe Backfill for {len(date_list)} days ({date_list[0]} .. {date_list[-1]})")
+    print(f"📅 Running Daily Sales Sync for Business Date: {target_date}")
     stores, channel_map = load_stores_and_mappings()
 
-    month_groups = {}
-    for d_str in date_list:
-        m_tag = datetime.strptime(d_str, "%Y-%m-%d").strftime("%b-%Y")
-        month_groups.setdefault(m_tag, []).append(d_str)
+    tasks = [(b_code, s_info, target_date) for b_code, s_info in stores.items()]
+    day_rows = []
+    failed_tasks = []
+    succeeded_branches = set()
 
-    for month_tag, m_dates in month_groups.items():
-        m_start = time.time()
-        _HTTP_ERRORS.clear()
-        tasks = [(b_code, s_info, d_str) for d_str in m_dates for b_code, s_info in stores.items()]
-        print(f"\n📅 Processing {month_tag} ({len(m_dates)} days, {len(tasks):,} branch-days)...")
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        futures = {executor.submit(fetch_branch_day, b, s, d, channel_map): (b, s, d) for b, s, d in tasks}
+        for future in as_completed(futures):
+            b, s, d = futures[future]
+            res_rows, ok = future.result()
+            if ok:
+                succeeded_branches.add(b)
+                if res_rows:
+                    day_rows.extend(res_rows)
+            else:
+                failed_tasks.append((b, s, d))
 
-        month_rows = []
-        failed_tasks = []
-        succeeded_pairs = set()
-
-        with ThreadPoolExecutor(max_workers=10) as executor:
-            futures = {executor.submit(fetch_branch_day, b, s, d, channel_map): (b, s, d) for b, s, d in tasks}
-            done_count = 0
+    if failed_tasks:
+        print(f"🔁 Retrying {len(failed_tasks)} rate-limited branches after 15s cooldown...")
+        time.sleep(15)
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            futures = {executor.submit(fetch_branch_day, b, s, d, channel_map): (b, s, d) for b, s, d in failed_tasks}
             for future in as_completed(futures):
-                done_count += 1
                 b, s, d = futures[future]
                 res_rows, ok = future.result()
                 if ok:
-                    succeeded_pairs.add((b, d))
+                    succeeded_branches.add(b)
                     if res_rows:
-                        month_rows.extend(res_rows)
-                else:
-                    failed_tasks.append((b, s, d))
+                        day_rows.extend(res_rows)
 
-                if done_count % 500 == 0 or done_count == len(tasks):
-                    err_str = f" | Errors: {dict(_HTTP_ERRORS)}" if _HTTP_ERRORS else ""
-                    print(f"   [{month_tag}] {done_count:,}/{len(tasks):,} | Rows: {len(month_rows):,} ({time.time() - m_start:.1f}s){err_str}")
+    if not day_rows:
+        print(f"⚠️ No records returned for {target_date}. Existing CSV untouched.")
+        return
 
-        # Second pass for any branch-days that failed rate limits
-        if failed_tasks:
-            print(f"🔁 Retrying {len(failed_tasks)} rate-limited branch-days for {month_tag} after 15s cooldown...")
-            time.sleep(15)
-            with ThreadPoolExecutor(max_workers=5) as executor:
-                futures = {executor.submit(fetch_branch_day, b, s, d, channel_map): (b, s, d) for b, s, d in failed_tasks}
-                for future in as_completed(futures):
-                    b, s, d = futures[future]
-                    res_rows, ok = future.result()
-                    if ok:
-                        succeeded_pairs.add((b, d))
-                        if res_rows:
-                            month_rows.extend(res_rows)
+    month_tag = datetime.strptime(target_date, "%Y-%m-%d").strftime("%b-%Y")
+    csv_path = os.path.join(DATA_DIR, f"daily_item_level_history_{month_tag}.csv")
+    new_df = pd.DataFrame(day_rows)
 
-        if not month_rows:
-            print(f"⚠️ No records returned for {month_tag}. Keeping existing CSV untouched.")
-            continue
+    if os.path.exists(csv_path):
+        existing_df = pd.read_csv(csv_path, low_memory=False)
+        # Deduplicate only for (branchCode, target_date) pairs that succeeded
+        is_target_day = existing_df["Business Date"].astype(str).str.slice(0, 10) == target_date
+        is_ok_branch = existing_df["branchCode"].astype(str).str.strip().isin(succeeded_branches)
+        existing_df = existing_df[~(is_target_day & is_ok_branch)]
+        combined_df = pd.concat([existing_df, new_df], ignore_index=True)
+    else:
+        combined_df = new_df
 
-        new_df = pd.DataFrame(month_rows)
-        csv_path = os.path.join(DATA_DIR, f"daily_item_level_history_{month_tag}.csv")
-
-        if os.path.exists(csv_path):
-            existing_df = pd.read_csv(csv_path, low_memory=False)
-            # Only replace rows for (branchCode, Business Date) pairs that actually succeeded
-            existing_df["_key"] = existing_df["branchCode"].astype(str).str.strip() + "|" + existing_df["Business Date"].astype(str).str.slice(0, 10)
-            ok_keys = {f"{b}|{d}" for (b, d) in succeeded_pairs}
-            existing_df = existing_df[~existing_df["_key"].isin(ok_keys)].drop(columns=["_key"])
-            combined_df = pd.concat([existing_df, new_df], ignore_index=True)
-        else:
-            combined_df = new_df
-
-        combined_df = combined_df.sort_values(["Business Date", "branchCode", "invoiceNumber"])
-        combined_df.to_csv(csv_path, index=False)
-        print(f"✅ Saved {csv_path} -> Total rows: {len(combined_df):,} (took {time.time() - m_start:.1f}s)")
-
-        # Cool down 10 seconds between months to prevent Rista rate-limit carryover
-        time.sleep(10)
+    combined_df = combined_df.sort_values(["Business Date", "branchCode", "invoiceNumber"])
+    combined_df.to_csv(csv_path, index=False)
 
     csv_files = sorted([f for f in os.listdir(DATA_DIR) if f.startswith("daily_item_level_history_") and f.endswith(".csv")])
     with open(os.path.join(DATA_DIR, "daily_history_index.json"), "w") as jf:
         json.dump({"updatedAt": datetime.utcnow().isoformat() + "Z", "files": csv_files}, jf, indent=2)
 
-    print(f"\n🎉 All done in {(time.time() - t0) / 60:.1f} minutes!")
+    print(f"✅ Synced {len(day_rows):,} rows for {target_date} into {csv_path} (Total: {len(combined_df):,}) in {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":
