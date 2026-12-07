@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T14:32:17.823948+05:30",
+  "updated_at": "2026-12-07T16:31:57.693185+05:30",
   "business_date": "2026-12-07",
-  "rows": 922,
+  "rows": 1700,
   "columns": [
     "Business Date",
     "branchCode",
@@ -59,6 +59,7 @@
     "Ice Cream Scoops",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
+    "Ice Cream Tubs (100ml)",
     "Monster Sundaes",
     "Others",
     "Party Combos",
@@ -67,7 +68,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "90s Birthday Cake",
@@ -81,6 +83,7 @@
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
@@ -94,6 +97,7 @@
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Party Combos",
