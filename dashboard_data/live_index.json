@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T22:33:01.853842+05:30",
+  "updated_at": "2026-12-08T00:32:50.686479+05:30",
   "business_date": "2026-12-07",
-  "rows": 4649,
+  "rows": 5820,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,6 +43,7 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
@@ -89,6 +90,7 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gifting Hampers",
