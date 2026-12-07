@@ -15,6 +15,8 @@ on:
         options:
           - DAILY_YESTERDAY
           - SINGLE_DATE
+          - JAN_TO_MAR_2026
+          - APR_2026_TO_DATE
           - FROM_NOV_26_TO_DATE
 
 permissions:
