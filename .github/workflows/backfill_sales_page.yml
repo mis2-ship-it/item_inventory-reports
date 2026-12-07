@@ -1,23 +1,15 @@
-name: Daily COCO Sales Page Sync
+name: Daily Sales Sync & Dashboard Cube Update
 
 on:
+  schedule:
+    # Runs automatically every day at 08:00 AM IST (02:30 UTC)
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       target_date:
-        description: 'Optional date (YYYY-MM-DD). Defaults to today minus 1 day.'
+        description: "Optional specific date (YYYY-MM-DD). Leave blank for yesterday (IST)."
         required: false
-        default: ''
-      backfill_mode:
-        description: 'Fetch mode'
-        required: false
-        default: 'DAILY_YESTERDAY'
-        type: choice
-        options:
-          - DAILY_YESTERDAY
-          - SINGLE_DATE
-          - JAN_TO_MAR_2026
-          - APR_2026_TO_DATE
-          - FROM_NOV_26_TO_DATE
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +17,7 @@ permissions:
 jobs:
   daily-sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -32,34 +25,31 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
+          python-version: "3.11"
+          cache: "pip"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install requests pandas pyjwt gspread google-auth
+          pip install requests urllib3 pandas gspread google-auth pyjwt
 
-      - name: Run COCO Sales Page Sync
+      - name: Sync Yesterday's Sales Data
         env:
           API_KEY: ${{ secrets.API_KEY }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-          BACKFILL_MODE: ${{ github.event.inputs.backfill_mode || 'DAILY_YESTERDAY' }}
-          TARGET_DATE: ${{ github.event.inputs.target_date || '' }}
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: |
-          if [ -n "${TARGET_DATE}" ] && [ "${BACKFILL_MODE}" = "SINGLE_DATE" ]; then
-            if [[ ! "${TARGET_DATE}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-              echo "TARGET_DATE must use YYYY-MM-DD format"
-              exit 1
-            fi
-          fi
-          python backfill_sales_page.py
+          python daily_sales_page_sync.py
 
-      - name: Commit and push updated sales data
+      - name: Rebuild Dashboard Cube JSON
+        run: |
+          python scripts/build_dashboard_cube.py
+
+      - name: Commit and push updated CSV & dashboard_cube.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +57,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: daily COCO sales sync ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git commit -m "chore: daily sales sync & dashboard_cube.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main
+            git push origin main
           fi
