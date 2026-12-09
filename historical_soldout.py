@@ -16,6 +16,8 @@ import gspread
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
+from google.auth.transport.requests import Request
+
 
 
 # ============================================================
@@ -66,19 +68,35 @@ logging.basicConfig(
 # ============================================================
 
 SCOPES = [
-    "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/drive"
+    "https://www.googleapis.com/auth/drive",
+    "https://www.googleapis.com/auth/spreadsheets"
 ]
 
-credentials_info = json.loads(GOOGLE_CREDENTIALS)
+# Load OAuth token from GitHub Secret
+token_info = json.loads(
+    os.environ["GOOGLE_TOKEN_JSON"]
+)
 
-credentials = Credentials.from_service_account_info(
-    credentials_info,
+credentials = Credentials.from_authorized_user_info(
+    token_info,
     scopes=SCOPES
 )
 
+# Refresh access token when required
+if credentials.expired:
+
+    if not credentials.refresh_token:
+        raise RuntimeError(
+            "OAuth refresh token missing. "
+            "Run authorize_google.py again."
+        )
+
+    credentials.refresh(Request())
+
+# Google Sheets
 gc = gspread.authorize(credentials)
 
+# Google Drive
 drive = build(
     "drive",
     "v3",
@@ -86,6 +104,7 @@ drive = build(
     cache_discovery=False
 )
 
+logging.info("Google OAuth authentication successful")
 
 # ============================================================
 # RISTA JWT AUTHENTICATION
