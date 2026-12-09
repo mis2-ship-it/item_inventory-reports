@@ -1,2 +1,3 @@
 credentials.json
 __pycache__/
+historical_data/dashboard_cube.json
