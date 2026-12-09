@@ -6,3 +6,4 @@ PyJWT
 numpy
 pytz
 openpyxl
+google-api-python-client
