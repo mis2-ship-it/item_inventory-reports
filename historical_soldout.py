@@ -1,23 +1,26 @@
 
 import os
-import json
-import csv
 import io
+import csv
+import json
 import time
 import hashlib
 import logging
-from datetime import date, datetime, timedelta
+
+from datetime import date, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import jwt
 import requests
 import gspread
 
-from google.oauth2.service_account import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
+# IMPORTANT: Import the USER OAuth Credentials class.
+# Do not import Credentials from google.oauth2.service_account.
+from google.oauth2.credentials import Credentials as OAuthCredentials
 from google.auth.transport.requests import Request
 
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
 
 
 # ============================================================
@@ -25,37 +28,74 @@ from google.auth.transport.requests import Request
 # ============================================================
 
 API_BASE = "https://api.ristaapps.com/v1"
-SOLDOUT_HISTORY_URL = f"{API_BASE}/items/soldout/history"
 
-SPREADSHEET_ID = "19z6KkVBFoLC33_wcNqVhDLyQEC2dDQ8YQE0gE38BhVg"
+SOLDOUT_HISTORY_URL = (
+    f"{API_BASE}/items/soldout/history"
+)
+
+SPREADSHEET_ID = (
+    "19z6KkVBFoLC33_wcNqVhDLyQEC2dDQ8YQE0gE38BhVg"
+)
+
 HELP_SHEET_NAME = "Help Sheet"
 
-DRIVE_FOLDER_ID = "14PS2S_0VXoyjbsR00jFh9-wNuD5a00WL"
+DRIVE_FOLDER_ID = (
+    "14PS2S_0VXoyjbsR00jFh9-wNuD5a00WL"
+)
 
 API_KEY = os.environ["API_KEY"]
 SECRET_KEY = os.environ["SECRET_KEY"]
 
+# OAuth token from GitHub repository secret
+GOOGLE_TOKEN_JSON = os.environ["GOOGLE_TOKEN_JSON"]
 
-# Default: six calendar months including the current month.
-# For December 2026, this means July 1 to December 8.
+MAX_WORKERS = int(os.getenv("MAX_WORKERS", "5"))
+
+REQUEST_TIMEOUT = 60
+
+SCOPES = [
+    "https://www.googleapis.com/auth/drive",
+    "https://www.googleapis.com/auth/spreadsheets"
+]
+
+
+# ============================================================
+# DATE RANGE
+# ============================================================
+
 TODAY = date.today()
 
+# Six calendar months including current month.
+# Example: December 2026 = July 1 to December 8.
+
+month_index = TODAY.year * 12 + TODAY.month - 1 - 5
+
 DEFAULT_START = date(
-    TODAY.year if TODAY.month > 6 else TODAY.year - 1,
-    ((TODAY.month - 6 - 1) % 12) + 1,
+    month_index // 12,
+    month_index % 12 + 1,
     1
 )
 
+DEFAULT_END = TODAY - timedelta(days=1)
+
 START_DATE = date.fromisoformat(
-    os.getenv("HISTORY_START_DATE", DEFAULT_START.isoformat())
+    os.getenv(
+        "HISTORY_START_DATE",
+        DEFAULT_START.isoformat()
+    )
 )
 
 END_DATE = date.fromisoformat(
-    os.getenv("HISTORY_END_DATE", (TODAY - timedelta(days=1)).isoformat())
+    os.getenv(
+        "HISTORY_END_DATE",
+        DEFAULT_END.isoformat()
+    )
 )
 
-MAX_WORKERS = int(os.getenv("MAX_WORKERS", "5"))
-REQUEST_TIMEOUT = 60
+
+# ============================================================
+# LOGGING
+# ============================================================
 
 logging.basicConfig(
     level=logging.INFO,
@@ -64,40 +104,52 @@ logging.basicConfig(
 
 
 # ============================================================
-# GOOGLE AUTHENTICATION
+# GOOGLE OAUTH AUTHENTICATION
 # ============================================================
 
-SCOPES = [
-    "https://www.googleapis.com/auth/drive",
-    "https://www.googleapis.com/auth/spreadsheets"
-]
+def google_authentication():
 
-# Load OAuth token from GitHub Secret
-GOOGLE_TOKEN_JSON = os.environ["GOOGLE_TOKEN_JSON"]
+    logging.info("Starting Google OAuth authentication")
 
-token_info = json.loads(GOOGLE_TOKEN_JSON)
+    token_info = json.loads(GOOGLE_TOKEN_JSON)
 
-credentials = Credentials.from_authorized_user_info(
-    token_info,
-    scopes=SCOPES
-)
+    # Correct OAuth Credentials class
+    credentials = OAuthCredentials.from_authorized_user_info(
+        token_info,
+        scopes=SCOPES
+    )
 
-if credentials.expired:
-    if not credentials.refresh_token:
-        raise RuntimeError("OAuth refresh token missing")
+    # Refresh expired access token
+    if not credentials.valid:
 
-    credentials.refresh(Request())
+        if credentials.expired and credentials.refresh_token:
 
-gc = gspread.authorize(credentials)
+            logging.info("Refreshing Google access token")
 
-drive = build(
-    "drive",
-    "v3",
-    credentials=credentials,
-    cache_discovery=False
-)
+            credentials.refresh(Request())
 
-logging.info("Google OAuth authentication successful")
+        else:
+
+            raise RuntimeError(
+                "Google OAuth credentials are invalid or missing "
+                "a refresh token. Generate a new token.json."
+            )
+
+    # Google Sheets connection
+    gc = gspread.authorize(credentials)
+
+    # Google Drive connection
+    drive = build(
+        "drive",
+        "v3",
+        credentials=credentials,
+        cache_discovery=False
+    )
+
+    logging.info("Google OAuth authentication successful")
+
+    return gc, drive
+
 
 # ============================================================
 # RISTA JWT AUTHENTICATION
@@ -124,13 +176,18 @@ def rista_headers():
 
 
 # ============================================================
-# LOAD COCO STORE MAPPING
+# LOAD COCO STORES FROM HELP SHEET
 # ============================================================
 
-def load_stores():
+def load_stores(gc):
+
+    logging.info("Loading store mapping")
 
     spreadsheet = gc.open_by_key(SPREADSHEET_ID)
-    worksheet = spreadsheet.worksheet(HELP_SHEET_NAME)
+
+    worksheet = spreadsheet.worksheet(
+        HELP_SHEET_NAME
+    )
 
     records = worksheet.get_all_records()
 
@@ -138,66 +195,103 @@ def load_stores():
 
     for row in records:
 
-        ownership = str(row.get("Ownership", "")).strip().upper()
+        ownership = str(
+            row.get("Ownership", "")
+        ).strip().upper()
 
-        branch_code = str(row.get("branchCode", "")).strip()
+        branch_code = str(
+            row.get("branchCode", "")
+        ).strip()
 
-        if ownership != "COCO" or not branch_code:
+        if ownership != "COCO":
+            continue
+
+        if not branch_code:
             continue
 
         stores.append({
+
             "branchCode": branch_code,
-            "Store Name": row.get("Store Name", ""),
+
+            "Store Name": row.get(
+                "Store Name", ""
+            ),
+
             "Ownership": ownership,
-            "AM Email": row.get("AM Email", ""),
-            "RM Email": row.get("RM Email", ""),
-            "AM Name": row.get("AM Name", ""),
-            "CC Mail": row.get("CC Mail", ""),
-            "Region": row.get("Region", "")
+
+            "AM Email": row.get(
+                "AM Email", ""
+            ),
+
+            "RM Email": row.get(
+                "RM Email", ""
+            ),
+
+            "AM Name": row.get(
+                "AM Name", ""
+            ),
+
+            "CC Mail": row.get(
+                "CC Mail", ""
+            ),
+
+            "Region": row.get(
+                "Region", ""
+            )
+
         })
 
-    logging.info("COCO stores loaded: %s", len(stores))
+    logging.info(
+        "COCO stores loaded: %s",
+        len(stores)
+    )
 
     return stores
 
 
 # ============================================================
-# API RESPONSE NORMALIZATION
+# NORMALIZE RISTA RESPONSE
 # ============================================================
 
-def extract_records(response_json):
+def extract_records(data):
 
-    if isinstance(response_json, list):
-        return response_json
+    if isinstance(data, list):
+        return data
 
-    if isinstance(response_json, dict):
+    if isinstance(data, dict):
 
-        for key in (
+        possible_keys = [
             "data",
             "history",
             "records",
             "soldOutHistory",
             "soldoutHistory",
             "items"
-        ):
+        ]
 
-            value = response_json.get(key)
+        for key in possible_keys:
+
+            value = data.get(key)
 
             if isinstance(value, list):
                 return value
 
-        # A single event record
+        # Single record response
         if any(
-            key in response_json
-            for key in ("itemName", "itemType", "eventDate")
+            key in data
+            for key in [
+                "itemName",
+                "itemType",
+                "eventDate"
+            ]
         ):
-            return [response_json]
+            return [data]
 
     return []
 
 
 # ============================================================
-# FETCH ONE STORE / ONE BUSINESS DAY
+# FETCH STORE / BUSINESS DAY
 # ============================================================
 
 def fetch_store_day(store, business_day):
@@ -219,14 +313,25 @@ def fetch_store_day(store, business_day):
             )
 
             if response.status_code == 429:
-                time.sleep(attempt * 5)
+
+                wait_time = attempt * 10
+
+                logging.warning(
+                    "Rate limit | Waiting %s seconds",
+                    wait_time
+                )
+
+                time.sleep(wait_time)
+
                 continue
 
             response.raise_for_status()
 
-            payload = response.json()
+            response_data = response.json()
 
-            records = extract_records(payload)
+            records = extract_records(
+                response_data
+            )
 
             output = []
 
@@ -237,7 +342,7 @@ def fetch_store_day(store, business_day):
 
                 row = dict(record)
 
-                # Add Help Sheet mapping
+                # Branch mapping
                 row["branchCode"] = (
                     row.get("branchCode")
                     or store["branchCode"]
@@ -248,20 +353,23 @@ def fetch_store_day(store, business_day):
                     or store["Store Name"]
                 )
 
+                # Help Sheet mapping
                 row["Store Name"] = store["Store Name"]
                 row["Ownership"] = store["Ownership"]
                 row["Region"] = store["Region"]
+
                 row["AM Name"] = store["AM Name"]
                 row["AM Email"] = store["AM Email"]
                 row["RM Email"] = store["RM Email"]
                 row["CC Mail"] = store["CC Mail"]
 
+                # Business date
                 row["eventBusinessDay"] = (
                     row.get("eventBusinessDay")
                     or business_day.isoformat()
                 )
 
-                # Preserve the complete original API record.
+                # Preserve original API record
                 row["Raw_JSON"] = json.dumps(
                     record,
                     ensure_ascii=False,
@@ -275,7 +383,7 @@ def fetch_store_day(store, business_day):
         except Exception as error:
 
             logging.warning(
-                "Retry %s | %s | %s | %s",
+                "Attempt %s failed | Store: %s | Date: %s | %s",
                 attempt,
                 store["Store Name"],
                 business_day,
@@ -285,16 +393,16 @@ def fetch_store_day(store, business_day):
             if attempt == 4:
                 raise
 
-            time.sleep(attempt * 3)
+            time.sleep(attempt * 5)
 
     return []
 
 
 # ============================================================
-# DRIVE FILE OPERATIONS
+# FIND MONTHLY FILE IN GOOGLE DRIVE
 # ============================================================
 
-def find_monthly_file(filename):
+def find_monthly_file(drive, filename):
 
     query = (
         f"name='{filename}' "
@@ -310,61 +418,101 @@ def find_monthly_file(filename):
 
     files = result.get("files", [])
 
-    return files[0] if files else None
+    if files:
+        return files[0]
+
+    return None
 
 
-def download_existing_csv(file_id):
+# ============================================================
+# DOWNLOAD EXISTING CSV
+# ============================================================
 
-    request = drive.files().get_media(fileId=file_id)
+def download_existing_csv(drive, file_id):
+
+    request = drive.files().get_media(
+        fileId=file_id
+    )
 
     buffer = io.BytesIO()
 
-    downloader = MediaIoBaseDownload(buffer, request)
+    downloader = MediaIoBaseDownload(
+        buffer,
+        request
+    )
 
     done = False
 
     while not done:
+
         _, done = downloader.next_chunk()
 
     buffer.seek(0)
 
-    text_data = buffer.getvalue().decode("utf-8-sig")
+    content = buffer.getvalue().decode(
+        "utf-8-sig"
+    )
 
-    return list(csv.DictReader(io.StringIO(text_data)))
+    return list(
+        csv.DictReader(
+            io.StringIO(content)
+        )
+    )
 
 
-def upload_monthly_csv(filename, rows):
+# ============================================================
+# UPLOAD / UPDATE MONTHLY CSV
+# ============================================================
 
-    if not rows:
-        logging.info("No records to upload: %s", filename)
-        return
+def upload_monthly_csv(drive, filename, new_rows):
 
-    existing_file = find_monthly_file(filename)
+    logging.info(
+        "Preparing monthly file: %s",
+        filename
+    )
+
+    existing_file = find_monthly_file(
+        drive,
+        filename
+    )
 
     existing_rows = []
 
     if existing_file:
 
-        logging.info("Existing monthly file found: %s", filename)
+        logging.info(
+            "Existing monthly file found: %s",
+            filename
+        )
 
         existing_rows = download_existing_csv(
+            drive,
             existing_file["id"]
         )
 
-    # Combine existing and newly fetched records.
-    combined = existing_rows + rows
+    # Merge old and new records
+    combined_rows = existing_rows + new_rows
 
-    # Dynamic column list to retain all API fields.
+    if not combined_rows:
+
+        logging.info(
+            "No records available: %s",
+            filename
+        )
+
+        return
+
+    # Preserve all API columns
     columns = sorted({
         key
-        for row in combined
+        for row in combined_rows
         for key in row.keys()
     })
 
-    # Deduplicate using the complete normalized row.
-    unique = {}
+    # Duplicate prevention
+    unique_records = {}
 
-    for row in combined:
+    for row in combined_rows:
 
         canonical = json.dumps(
             row,
@@ -376,10 +524,13 @@ def upload_monthly_csv(filename, rows):
             canonical.encode("utf-8")
         ).hexdigest()
 
-        unique[record_hash] = row
+        unique_records[record_hash] = row
 
-    final_rows = list(unique.values())
+    final_rows = list(
+        unique_records.values()
+    )
 
+    # Generate CSV
     output = io.StringIO()
 
     writer = csv.DictWriter(
@@ -389,16 +540,20 @@ def upload_monthly_csv(filename, rows):
     )
 
     writer.writeheader()
+
     writer.writerows(final_rows)
 
-    csv_bytes = output.getvalue().encode("utf-8-sig")
+    csv_content = output.getvalue().encode(
+        "utf-8-sig"
+    )
 
     media = MediaIoBaseUpload(
-        io.BytesIO(csv_bytes),
+        io.BytesIO(csv_content),
         mimetype="text/csv",
         resumable=True
     )
 
+    # Update existing file
     if existing_file:
 
         drive.files().update(
@@ -406,6 +561,9 @@ def upload_monthly_csv(filename, rows):
             media_body=media
         ).execute()
 
+        action = "UPDATED"
+
+    # Create new file
     else:
 
         drive.files().create(
@@ -418,12 +576,38 @@ def upload_monthly_csv(filename, rows):
             fields="id,name"
         ).execute()
 
+        action = "CREATED"
+
     logging.info(
-        "%s | Existing: %s | Fetched: %s | Final unique: %s",
+        "%s | %s | Existing: %s | Fetched: %s | Final: %s",
+        action,
         filename,
         len(existing_rows),
-        len(rows),
+        len(new_rows),
         len(final_rows)
+    )
+
+
+# ============================================================
+# VERIFY DRIVE FOLDER ACCESS
+# ============================================================
+
+def verify_drive_folder(drive):
+
+    folder = drive.files().get(
+        fileId=DRIVE_FOLDER_ID,
+        fields="id,name,mimeType"
+    ).execute()
+
+    if folder.get("mimeType") != "application/vnd.google-apps.folder":
+
+        raise RuntimeError(
+            "Configured Drive ID is not a folder"
+        )
+
+    logging.info(
+        "Drive folder access successful: %s",
+        folder.get("name")
     )
 
 
@@ -433,47 +617,94 @@ def upload_monthly_csv(filename, rows):
 
 def main():
 
+    logging.info("======================================")
     logging.info("HISTORICAL SOLDOUT BACKFILL STARTED")
+    logging.info("======================================")
 
-    logging.info("Start date: %s", START_DATE)
-    logging.info("End date: %s", END_DATE)
+    logging.info(
+        "Start date: %s",
+        START_DATE
+    )
+
+    logging.info(
+        "End date: %s",
+        END_DATE
+    )
 
     if START_DATE > END_DATE:
-        raise ValueError("Start date cannot be after end date")
 
-    stores = load_stores()
+        raise ValueError(
+            "Start date cannot be after end date"
+        )
+
+    # Step 1: Google authentication
+    gc, drive = google_authentication()
+
+    # Step 2: Verify folder before fetching
+    verify_drive_folder(drive)
+
+    # Step 3: Load COCO stores
+    stores = load_stores(gc)
 
     if not stores:
-        raise RuntimeError("No COCO stores found in Help Sheet")
 
+        raise RuntimeError(
+            "No COCO stores found in Help Sheet"
+        )
+
+    # Step 4: Prepare dates
     all_dates = []
 
     current_day = START_DATE
 
     while current_day <= END_DATE:
+
         all_dates.append(current_day)
+
         current_day += timedelta(days=1)
 
-    # Monthly grouping
-    monthly_records = {}
-
-    # Build all store/date jobs
+    # Step 5: Prepare API jobs
     jobs = [
         (store, business_day)
         for store in stores
         for business_day in all_dates
     ]
 
-    logging.info("Total API jobs: %s", len(jobs))
+    logging.info(
+        "Total stores: %s",
+        len(stores)
+    )
+
+    logging.info(
+        "Total days: %s",
+        len(all_dates)
+    )
+
+    logging.info(
+        "Total API jobs: %s",
+        len(jobs)
+    )
+
+    # Step 6: Collect monthly records
+    monthly_records = {}
 
     completed = 0
     failed = 0
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+    with ThreadPoolExecutor(
+        max_workers=MAX_WORKERS
+    ) as executor:
 
         futures = {
-            executor.submit(fetch_store_day, store, day): (store, day)
-            for store, day in jobs
+
+            executor.submit(
+                fetch_store_day,
+                store,
+                business_day
+            ): (store, business_day)
+
+            for store, business_day in jobs
+
         }
 
         for future in as_completed(futures):
@@ -484,7 +715,9 @@ def main():
 
                 records = future.result()
 
-                month_key = business_day.strftime("%Y_%m")
+                month_key = business_day.strftime(
+                    "%Y_%m"
+                )
 
                 monthly_records.setdefault(
                     month_key,
@@ -513,25 +746,40 @@ def main():
                     failed
                 )
 
-    # Upload monthly CSVs only after all API jobs finish.
-    for month_key, records in sorted(monthly_records.items()):
+    # Step 7: Do not upload incomplete backfill
+    if failed:
+
+        raise RuntimeError(
+            f"{failed} API jobs failed. "
+            "Review logs before uploading monthly files. "
+            "Rerun after resolving the errors."
+        )
+
+    # Step 8: Upload monthly CSV files
+    for month_key in sorted(monthly_records):
 
         filename = f"Soldout_{month_key}.csv"
 
-        upload_monthly_csv(filename, records)
+        records = monthly_records[month_key]
 
-    logging.info("--------------------------------")
-    logging.info("HISTORICAL BACKFILL COMPLETED")
-    logging.info("Total jobs: %s", len(jobs))
-    logging.info("Failed jobs: %s", failed)
-    logging.info("Months created/updated: %s", len(monthly_records))
-    logging.info("--------------------------------")
-
-    if failed:
-        raise RuntimeError(
-            f"{failed} API jobs failed. Review logs and rerun."
+        upload_monthly_csv(
+            drive,
+            filename,
+            records
         )
+
+    # Step 9: Final report
+    logging.info("======================================")
+    logging.info("HISTORICAL BACKFILL COMPLETED")
+    logging.info("Total API jobs: %s", len(jobs))
+    logging.info("Failed jobs: %s", failed)
+    logging.info(
+        "Monthly files: %s",
+        len(monthly_records)
+    )
+    logging.info("======================================")
 
 
 if __name__ == "__main__":
+
     main()
