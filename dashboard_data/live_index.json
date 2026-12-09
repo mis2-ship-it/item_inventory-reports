@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-09T22:33:08.482732+05:30",
+  "updated_at": "2026-12-10T02:33:02.018220+05:30",
   "business_date": "2026-12-09",
-  "rows": 4872,
+  "rows": 6681,
   "columns": [
     "Business Date",
     "branchCode",
@@ -87,6 +87,7 @@
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
+    "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
