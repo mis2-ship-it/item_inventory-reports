@@ -34,7 +34,7 @@ DRIVE_FOLDER_ID = "14PS2S_0VXoyjbsR00jFh9-wNuD5a00WL"
 
 API_KEY = os.environ["API_KEY"]
 SECRET_KEY = os.environ["SECRET_KEY"]
-GOOGLE_CREDENTIALS = os.environ["GOOGLE_CREDENTIALS"]
+
 
 # Default: six calendar months including the current month.
 # For December 2026, this means July 1 to December 8.
@@ -73,30 +73,23 @@ SCOPES = [
 ]
 
 # Load OAuth token from GitHub Secret
-token_info = json.loads(
-    os.environ["GOOGLE_TOKEN_JSON"]
-)
+GOOGLE_TOKEN_JSON = os.environ["GOOGLE_TOKEN_JSON"]
+
+token_info = json.loads(GOOGLE_TOKEN_JSON)
 
 credentials = Credentials.from_authorized_user_info(
     token_info,
     scopes=SCOPES
 )
 
-# Refresh access token when required
 if credentials.expired:
-
     if not credentials.refresh_token:
-        raise RuntimeError(
-            "OAuth refresh token missing. "
-            "Run authorize_google.py again."
-        )
+        raise RuntimeError("OAuth refresh token missing")
 
     credentials.refresh(Request())
 
-# Google Sheets
 gc = gspread.authorize(credentials)
 
-# Google Drive
 drive = build(
     "drive",
     "v3",
