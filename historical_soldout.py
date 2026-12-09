@@ -138,17 +138,21 @@ def google_authentication():
     # Google Sheets connection
     gc = gspread.authorize(credentials)
 
-    # Google Drive connection
+    # Create a fresh Drive connection after the long API fetch.
+    logging.info("Reconnecting to Google Drive before upload")
+    
     drive = build(
         "drive",
         "v3",
         credentials=credentials,
         cache_discovery=False
     )
+    
+    verify_drive_folder(drive)
+    
+    logging.info("Google Drive reconnected successfully")
 
-    logging.info("Google OAuth authentication successful")
-
-    return gc, drive
+    return gc, drive, credentials
 
 
 # ============================================================
@@ -402,7 +406,8 @@ def fetch_store_day(store, business_day):
 # FIND MONTHLY FILE IN GOOGLE DRIVE
 # ============================================================
 
-def find_monthly_file(drive, filename):
+
+def find_monthly_file(drive, filename, credentials):
 
     query = (
         f"name='{filename}' "
@@ -410,18 +415,44 @@ def find_monthly_file(drive, filename):
         "and trashed=false"
     )
 
-    result = drive.files().list(
-        q=query,
-        fields="files(id,name)",
-        pageSize=100
-    ).execute()
+    for attempt in range(1, 6):
 
-    files = result.get("files", [])
+        try:
 
-    if files:
-        return files[0]
+            result = drive.files().list(
+                q=query,
+                fields="files(id,name)",
+                pageSize=100
+            ).execute(num_retries=5)
+
+            files = result.get("files", [])
+
+            return files[0] if files else None
+
+        except (BrokenPipeError, ConnectionError, TimeoutError, OSError) as error:
+
+            logging.warning(
+                "Drive list retry %s/5 | %s | %s",
+                attempt,
+                filename,
+                error
+            )
+
+            if attempt == 5:
+                raise
+
+            time.sleep(attempt * 5)
+
+            # Rebuild the Drive connection
+            drive = build(
+                "drive",
+                "v3",
+                credentials=credentials,
+                cache_discovery=False
+            )
 
     return None
+
 
 
 # ============================================================
@@ -464,7 +495,7 @@ def download_existing_csv(drive, file_id):
 # UPLOAD / UPDATE MONTHLY CSV
 # ============================================================
 
-def upload_monthly_csv(drive, filename, new_rows):
+def upload_monthly_csv(drive, credentials, filename, new_rows):
 
     logging.info(
         "Preparing monthly file: %s",
@@ -473,7 +504,8 @@ def upload_monthly_csv(drive, filename, new_rows):
 
     existing_file = find_monthly_file(
         drive,
-        filename
+        filename,
+        credentials
     )
 
     existing_rows = []
@@ -559,7 +591,7 @@ def upload_monthly_csv(drive, filename, new_rows):
         drive.files().update(
             fileId=existing_file["id"],
             media_body=media
-        ).execute()
+        ).execute(num_retries=5)
 
         action = "UPDATED"
 
@@ -574,7 +606,7 @@ def upload_monthly_csv(drive, filename, new_rows):
             },
             media_body=media,
             fields="id,name"
-        ).execute()
+        ).execute(num_retries=5)
 
         action = "CREATED"
 
@@ -638,7 +670,7 @@ def main():
         )
 
     # Step 1: Google authentication
-    gc, drive = google_authentication()
+    gc, drive, credentials = google_authentication()
 
     # Step 2: Verify folder before fetching
     verify_drive_folder(drive)
@@ -764,6 +796,7 @@ def main():
 
         upload_monthly_csv(
             drive,
+            credentials,
             filename,
             records
         )
