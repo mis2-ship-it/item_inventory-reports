@@ -50,7 +50,7 @@ def main():
         "sessionLabel", "channel", "Source Group", "tags", "status",
         "item_longName", "item_categoryName", "item_quantity",
         "item_grossAmount", "item_netDiscountAmount", "item_netAmount",
-        "chargeAmount", "item_itemCost"
+        "chargeAmount", "item_itemCost", "order_type"
     ]
 
     for fp in csv_files:
@@ -85,15 +85,19 @@ def main():
         df["fc"] = df["item_itemCost"]
         df["q"] = df["item_quantity"]
 
-        # Unique invoice key per date + branch + invoiceNumber
         df["inv_uid"] = df["d"] + "|" + df["br"] + "|" + df["inv"]
 
-        # Classify invoice: Alacart = total items in invoice == 1, Clubbed = total items in invoice > 1
-        inv_qty_map = df.groupby("inv_uid")["q"].sum()
-        alacart_invs = set(inv_qty_map[inv_qty_map <= 1.0].index)
-        df["is_alacart"] = df["inv_uid"].isin(alacart_invs)
+        if "order_type" in df.columns:
+            is_alacart = df["order_type"].astype(str).str.strip().str.lower() == "alacart"
+        else:
+            inv_qty_map = df.groupby("inv_uid")["q"].sum()
+            alacart_invs = set(inv_qty_map[inv_qty_map <= 1.0].index)
+            is_alacart = df["inv_uid"].isin(alacart_invs)
 
-        # 1. Main Time Cube
+        df["ala_inv"] = df["inv_uid"].where(is_alacart, None)
+        df["clb_inv"] = df["inv_uid"].where(~is_alacart, None)
+
+        # 1. Main Time Cube (all dates)
         t_grp = df.groupby(["d", "b", "st", "r", "src", "ses"], as_index=False).agg(
             g=("g", "sum"),
             n=("n", "sum"),
@@ -104,25 +108,12 @@ def main():
         )
         time_frames.append(t_grp)
 
-        # 2. Period Product Cube
-        p_grp = df.groupby(["d", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
-            g=("g", "sum"),
-            n=("n", "sum"),
-            dsc=("dsc", "sum"),
-            fc=("fc", "sum"),
-            q=("q", "sum"),
-            ord=("inv_uid", "nunique")
-        )
-        prod_frames.append(p_grp)
-
-        # 3. Daily Category & Product Cube (with Alacart & Clubbed invoice counts)
-        df["ala_inv"] = df["inv_uid"].where(df["is_alacart"], None)
-        df["clb_inv"] = df["inv_uid"].where(~df["is_alacart"], None)
-
+        # 2. Category & Product Cube (daily for last 45 days, monthly for older months to stay < 5 MB)
         cp_grp = df.groupby(["d", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
             g=("g", "sum"),
             n=("n", "sum"),
             dsc=("dsc", "sum"),
+            fc=("fc", "sum"),
             q=("q", "sum"),
             ord=("inv_uid", "nunique"),
             ala=("ala_inv", "nunique"),
@@ -131,24 +122,38 @@ def main():
         cat_prod_daily_frames.append(cp_grp)
 
     full_time = pd.concat(time_frames, ignore_index=True)
-    full_prod = pd.concat(prod_frames, ignore_index=True)
-    full_cp_daily = pd.concat(cat_prod_daily_frames, ignore_index=True)
+    full_cp = pd.concat(cat_prod_daily_frames, ignore_index=True)
 
     max_date_str = full_time["d"].max()
     max_dt = datetime.strptime(max_date_str, "%Y-%m-%d")
-    cutoff_str = (max_dt - timedelta(days=21)).strftime("%Y-%m-%d")
+    daily_cutoff = (max_dt - timedelta(days=45)).strftime("%Y-%m-%d")
+    week_cutoff = (max_dt - timedelta(days=21)).strftime("%Y-%m-%d")
 
+    # Compact catProdDaily: keep exact daily rows for last 45 days (covers Yesterday, WoW & full current MTD),
+    # and roll older months to 1st of month (YYYY-MM-01) so historical month filters stay 100% accurate under ~4 MB
+    full_cp["d_bucket"] = full_cp["d"].where(full_cp["d"] >= daily_cutoff, full_cp["d"].str.slice(0, 7) + "-01")
+    compact_cp = full_cp.groupby(["d_bucket", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
+        g=("g", "sum"),
+        n=("n", "sum"),
+        dsc=("dsc", "sum"),
+        q=("q", "sum"),
+        ord=("ord", "sum"),
+        ala=("ala", "sum"),
+        clb=("clb", "sum")
+    ).rename(columns={"d_bucket": "d"})
+
+    # Build lightweight products array from compact_cp
     def bucket_period(d_str):
-        if d_str >= cutoff_str:
+        if d_str >= week_cutoff:
             return d_str
         dt = datetime.strptime(d_str, "%Y-%m-%d")
         monday = dt - timedelta(days=dt.weekday())
         return "Wk " + monday.strftime("%Y-%m-%d")
 
-    full_prod["p"] = full_prod["d"].apply(bucket_period)
-    full_prod["m"] = full_prod["d"].str.slice(0, 7)
-
-    merged_prod = full_prod.groupby(["p", "m", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
+    prod_df = full_cp.copy()
+    prod_df["p"] = prod_df["d"].apply(bucket_period)
+    prod_df["m"] = prod_df["d"].str.slice(0, 7)
+    merged_prod = prod_df.groupby(["p", "m", "b", "st", "r", "src", "cat", "itm"], as_index=False).agg(
         g=("g", "sum"),
         n=("n", "sum"),
         dsc=("dsc", "sum"),
@@ -161,7 +166,7 @@ def main():
         full_time[col] = full_time[col].round(2)
         merged_prod[col] = merged_prod[col].round(2)
     for col in ["g", "n", "dsc", "q"]:
-        full_cp_daily[col] = full_cp_daily[col].round(2)
+        compact_cp[col] = compact_cp[col].round(2)
 
     session_order = ["Breakfast", "Lunch", "Snacks", "Dinner", "Post Dinner (Closing / Late Night)", "Late Night", "All Day"]
     sessions = sorted(
@@ -172,7 +177,7 @@ def main():
     payload = {
         "records": full_time.to_dict(orient="records"),
         "products": merged_prod.to_dict(orient="records"),
-        "catProdDaily": full_cp_daily.to_dict(orient="records"),
+        "catProdDaily": compact_cp.to_dict(orient="records"),
         "maxDate": max_date_str,
         "filters": {
             "brands": sorted(full_time["b"].unique().tolist()),
@@ -180,7 +185,7 @@ def main():
             "regions": sorted(full_time["r"].unique().tolist()),
             "sources": sorted(full_time["src"].unique().tolist()),
             "sessions": sessions,
-            "categories": sorted(full_cp_daily["cat"].unique().tolist()),
+            "categories": sorted(compact_cp["cat"].unique().tolist()),
             "months": sorted(full_time["d"].str.slice(0, 7).unique().tolist(), reverse=True)
         },
         "lastUpdated": f"Data through {max_date_str}"
@@ -189,8 +194,8 @@ def main():
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"))
 
-    size_kb = os.path.getsize(OUT_FILE) / 1024
-    print(f"✅ Saved {OUT_FILE} ({size_kb:.1f} KB) | Latest Date: {max_date_str} | catProdDaily rows: {len(full_cp_daily):,}")
+    size_mb = os.path.getsize(OUT_FILE) / (1024 * 1024)
+    print(f"✅ Saved {OUT_FILE} ({size_mb:.2f} MB) | Latest Date: {max_date_str}")
 
 
 if __name__ == "__main__":
