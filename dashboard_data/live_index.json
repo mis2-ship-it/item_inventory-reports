@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T14:32:46.760752+05:30",
+  "updated_at": "2026-12-10T16:33:01.734751+05:30",
   "business_date": "2026-12-10",
-  "rows": 1157,
+  "rows": 2246,
   "columns": [
     "Business Date",
     "branchCode",
@@ -100,6 +100,7 @@
     "Ice Creams",
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
