@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T09:37:34.540926+05:30",
+  "updated_at": "2026-12-10T10:32:21.332303+05:30",
   "business_date": "2026-12-10",
-  "rows": 0,
+  "rows": 19,
   "columns": [
     "Business Date",
     "branchCode",
@@ -30,9 +30,44 @@
     "Discount",
     "Net Amount"
   ],
-  "brands": [],
-  "regions": [],
-  "categories": [],
-  "category_names": [],
+  "brands": [
+    "Boba Bar",
+    "Frozen Bottle",
+    "Lubov- Patisserie",
+    "Madno"
+  ],
+  "regions": [
+    "KA",
+    "TN"
+  ],
+  "categories": [
+    "All day Foods",
+    "Bakery & Desserts",
+    "Belgian Waffles",
+    "Bubble Teas",
+    "Cold Coffees",
+    "Hot Chocolate",
+    "Ice Cream Sundae Jars",
+    "Monster Sundaes",
+    "Others",
+    "Pastry",
+    "Refreshing Coolers"
+  ],
+  "category_names": [
+    "All Day Food",
+    "Bakery & Desserts",
+    "Belgian Hot Chocolate by Frozen Bottle",
+    "Belgian Hot Chocolates",
+    "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cold Coffees",
+    "Frozen Bottle X Hersheys Range",
+    "Gifting Hampers",
+    "Monster Sundaes",
+    "Oatmeals - All Day Breakfast",
+    "Pastry",
+    "Refreshing Coolers",
+    "Signature Ice cream Sundaes",
+    "Waffles"
+  ],
   "file": "live_item_level.csv"
 }
