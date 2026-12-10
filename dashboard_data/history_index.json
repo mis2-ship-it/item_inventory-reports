@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T11:37:23.218533+05:30",
+  "updated_at": "2026-12-10T06:10:41.306351+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
@@ -71,6 +71,7 @@
     "Children's Day Specials",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
+    "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
@@ -109,6 +110,7 @@
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeal - All Day Breakfast",
+    "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
     "Overnight Oatmeals",
@@ -407,9 +409,17 @@
       "file": "item_level_week_2026-11-30.csv",
       "path": "history/item_level_week_2026-11-30.csv",
       "start_date": "2026-11-30",
-      "end_date": "2026-11-30",
-      "rows": 8594,
-      "size_bytes": 2742832
+      "end_date": "2026-12-06",
+      "rows": 58632,
+      "size_bytes": 18953883
+    },
+    {
+      "file": "item_level_week_2026-12-07.csv",
+      "path": "history/item_level_week_2026-12-07.csv",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-09",
+      "rows": 19575,
+      "size_bytes": 6312670
     }
   ]
 }
