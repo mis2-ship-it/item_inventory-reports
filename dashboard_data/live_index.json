@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T18:32:41.086244+05:30",
+  "updated_at": "2026-12-12T20:32:22.425298+05:30",
   "business_date": "2026-12-12",
-  "rows": 4729,
+  "rows": 6621,
   "columns": [
     "Business Date",
     "branchCode",
@@ -80,10 +80,12 @@
     "Belgian Waffles",
     "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cake Dessert Jars",
     "Celebration Cakes",
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
+    "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
@@ -115,6 +117,7 @@
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
   ],
