@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T20:32:22.425298+05:30",
+  "updated_at": "2026-12-12T22:32:55.618846+05:30",
   "business_date": "2026-12-12",
-  "rows": 6621,
+  "rows": 9132,
   "columns": [
     "Business Date",
     "branchCode",
@@ -96,6 +96,7 @@
     "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
+    "Guilt Free Desserts",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Creams",
@@ -109,6 +110,7 @@
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
+    "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
@@ -117,6 +119,7 @@
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Signature Mousse Cakes",
     "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
