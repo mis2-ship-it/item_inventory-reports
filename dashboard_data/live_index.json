@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T09:39:32.556065+05:30",
+  "updated_at": "2026-12-12T10:32:36.572488+05:30",
   "business_date": "2026-12-12",
-  "rows": 1,
+  "rows": 27,
   "columns": [
     "Business Date",
     "branchCode",
@@ -31,16 +31,46 @@
     "Net Amount"
   ],
   "brands": [
-    "Frozen Bottle"
+    "Boba Bar",
+    "Frozen Bottle",
+    "Lubov- Patisserie",
+    "Madno"
   ],
   "regions": [
-    "KA"
+    "KA",
+    "Kerela",
+    "MH",
+    "TN"
   ],
   "categories": [
-    "Hot Chocolate"
+    "All day Foods",
+    "Bakery & Desserts",
+    "Belgian Waffles",
+    "Bubble Teas",
+    "Cold Coffees",
+    "Gudbud Sundae",
+    "Hot Chocolate",
+    "Ice Cream Scoops",
+    "Ice Cream Sundae Jars",
+    "Others",
+    "Thickshakes"
   ],
   "category_names": [
-    "Belgian Hot Chocolates"
+    "All day Foods",
+    "Bakery & Desserts",
+    "Belgian Hot Chocolate by Frozen Bottle",
+    "Belgian Hot Chocolates",
+    "Cold Coffees",
+    "Frozen Bottle X Hersheys Range",
+    "Gudbud Sundae Jars (Serves2)",
+    "Ice Cream Sundae Jars",
+    "Ice Creams",
+    "Milkshake and Bubble Teas",
+    "Mini Cakes",
+    "Oatmeals - All Day Breakfast",
+    "Pistachio Specials",
+    "Thickshakes",
+    "Waffles"
   ],
   "file": "live_item_level.csv"
 }
