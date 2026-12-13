@@ -1,0 +1,59 @@
+name: Build Executive Sales & Product Analytics Cubes
+
+on:
+  schedule:
+    # Runs daily at 08:30 AM IST (03:00 UTC)
+    - cron: "0 1 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "historical_data/item_level_*.csv"
+      - "historical_data/historical_sales*.csv"
+      - "scripts/build_analytics_cubes.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cubes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy pyarrow requests
+
+      - name: Build Sales & Product Parquet Cubes
+        env:
+          # Add GH_PAT secret if gsheet-automation is private
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          python scripts/build_analytics_cubes.py
+
+      - name: Commit and push updated cubes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical_data/sales_cube.parquet historical_data/product_cube.parquet historical_data/analytics_meta.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update sales & product analytics cubes ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main
+            git push origin main
+          fi
