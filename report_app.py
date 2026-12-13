@@ -1,6 +1,7 @@
 import os
 import io
 import re
+import json
 import requests
 import pandas as pd
 import numpy as np
@@ -27,7 +28,7 @@ def to_excel_bytes(df: pd.DataFrame, sheet_name: str = "Report") -> bytes:
 
 
 def get_auth_headers(github_token: str) -> dict:
-    tok = github_token.strip() or os.environ.get("GH_PAT", "") or os.environ.get("GITHUB_TOKEN", "")
+    tok = (github_token or "").strip() or os.environ.get("GH_PAT", "") or os.environ.get("GITHUB_TOKEN", "")
     return {"Authorization": f"Bearer {tok}"} if tok else {}
 
 
@@ -36,7 +37,6 @@ def fetch_meta(github_token: str = "") -> str:
     local_meta = os.path.join(LOCAL_DATA_DIR, "analytics_meta.json")
     if os.path.exists(local_meta):
         try:
-            import json
             with open(local_meta, "r", encoding="utf-8") as f:
                 return json.load(f).get("updatedAt", "")
         except Exception:
@@ -52,42 +52,65 @@ def fetch_meta(github_token: str = "") -> str:
 
 @st.cache_data(ttl=600, show_spinner="Loading Sales Parquet Cube...")
 def load_sales_cube(github_token: str = "") -> pd.DataFrame:
-    local_path = os.path.join(LOCAL_DATA_DIR, "sales_cube.parquet")
-    if os.path.exists(local_path):
-        df = pd.read_parquet(local_path)
-    else:
-        r = requests.get(f"{RAW_BASE_URL}/sales_cube.parquet", headers=get_auth_headers(github_token), timeout=30)
-        if r.status_code != 200:
-            return pd.DataFrame()
-        df = pd.read_parquet(io.BytesIO(r.content))
-
-    df.columns = [c.strip() for c in df.columns]
-    for col in ["Gross Sales", "Discount", "Net Sales", "Taxes", "Orders", "Quantity"]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
+    try:
+        local_path = os.path.join(LOCAL_DATA_DIR, "sales_cube.parquet")
+        if os.path.exists(local_path):
+            df = pd.read_parquet(local_path)
         else:
-            df[col] = 0.0
-    return df
+            r = requests.get(f"{RAW_BASE_URL}/sales_cube.parquet", headers=get_auth_headers(github_token), timeout=30)
+            if r.status_code != 200:
+                return pd.DataFrame()
+            df = pd.read_parquet(io.BytesIO(r.content))
+
+        if df is None or df.empty:
+            return pd.DataFrame()
+
+        df.columns = [str(c).strip() for c in df.columns]
+        for col in ["Gross Sales", "Discount", "Net Sales", "Taxes", "Orders", "Quantity"]:
+            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0) if col in df.columns else 0.0
+
+        for dim in ["Month", "Week", "Brand Name", "Store Type", "Region", "Branch", "Source", "Session", "AOV Bucket", "Discount Bucket"]:
+            if dim in df.columns:
+                df[dim] = df[dim].fillna("Unspecified").astype(str).str.strip().replace("", "Unspecified")
+
+        return df
+    except Exception as e:
+        st.error(f"Error loading sales cube: {e}")
+        return pd.DataFrame()
 
 
 @st.cache_data(ttl=600, show_spinner="Loading Product Parquet Cube...")
 def load_product_cube(github_token: str = "") -> pd.DataFrame:
-    local_path = os.path.join(LOCAL_DATA_DIR, "product_cube.parquet")
-    if os.path.exists(local_path):
-        df = pd.read_parquet(local_path)
-    else:
-        r = requests.get(f"{RAW_BASE_URL}/product_cube.parquet", headers=get_auth_headers(github_token), timeout=30)
-        if r.status_code != 200:
-            return pd.DataFrame()
-        df = pd.read_parquet(io.BytesIO(r.content))
-
-    df.columns = [c.strip() for c in df.columns]
-    for col in ["Gross Amount", "Discount", "Net Amount", "Qty", "Orders", "Alacart Orders", "Clubbed Orders"]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
+    try:
+        local_path = os.path.join(LOCAL_DATA_DIR, "product_cube.parquet")
+        if os.path.exists(local_path):
+            df = pd.read_parquet(local_path)
         else:
-            df[col] = 0.0
-    return df
+            r = requests.get(f"{RAW_BASE_URL}/product_cube.parquet", headers=get_auth_headers(github_token), timeout=30)
+            if r.status_code != 200:
+                return pd.DataFrame()
+            df = pd.read_parquet(io.BytesIO(r.content))
+
+        if df is None or df.empty:
+            return pd.DataFrame()
+
+        df.columns = [str(c).strip() for c in df.columns]
+        for col in ["Gross Amount", "Discount", "Net Amount", "Qty", "Orders", "Alacart Orders", "Clubbed Orders"]:
+            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0) if col in df.columns else 0.0
+
+        for dim in [
+            "Month", "Ownership", "Region", "Store Name", "branchCode",
+            "Source", "channel", "brandName", "Category Group", "Category Name",
+            "Product Mix", "Item Group Name", "Item Name", "Variant",
+            "Session", "Swiggy Code", "Zomato Code", "Discount Code", "Order Type"
+        ]:
+            if dim in df.columns:
+                df[dim] = df[dim].fillna("Unspecified").astype(str).str.strip().replace("", "Unspecified")
+
+        return df
+    except Exception as e:
+        st.error(f"Error loading product cube: {e}")
+        return pd.DataFrame()
 
 
 # =========================================================
@@ -97,6 +120,7 @@ def aggregate_sales(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame()
 
+    valid_cols = [c for c in (group_cols or []) if c in df.columns]
     agg_spec = {
         "Gross Sales": ("Gross Sales", "sum"),
         "Discount": ("Discount", "sum"),
@@ -106,8 +130,8 @@ def aggregate_sales(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
         "Quantity": ("Quantity", "sum"),
     }
 
-    if group_cols:
-        res = df.groupby(group_cols, as_index=False).agg(**agg_spec)
+    if valid_cols:
+        res = df.groupby(valid_cols, as_index=False, dropna=False).agg(**agg_spec)
     else:
         res = pd.DataFrame([{k: getattr(df[v[0]], v[1])() for k, v in agg_spec.items()}])
 
@@ -127,6 +151,7 @@ def aggregate_products(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame()
 
+    valid_cols = [c for c in (group_cols or []) if c in df.columns]
     agg_spec = {
         "Gross Amount": ("Gross Amount", "sum"),
         "Discount": ("Discount", "sum"),
@@ -137,8 +162,8 @@ def aggregate_products(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
         "Clubbed Orders": ("Clubbed Orders", "sum"),
     }
 
-    if group_cols:
-        res = df.groupby(group_cols, as_index=False).agg(**agg_spec)
+    if valid_cols:
+        res = df.groupby(valid_cols, as_index=False, dropna=False).agg(**agg_spec)
     else:
         res = pd.DataFrame([{k: getattr(df[v[0]], v[1])() for k, v in agg_spec.items()}])
 
@@ -176,11 +201,11 @@ def run_sales_rca(df: pd.DataFrame, curr_m: str, prev_m: str, dims: list):
 
     tables = {}
     highlights = []
-    for dim in dims:
+    for dim in (dims or []):
         if dim not in df.columns:
             continue
-        cg = c_df.groupby(dim, as_index=False).agg(Curr_Net=("Net Sales", "sum"), Curr_Orders=("Orders", "sum"))
-        pg = p_df.groupby(dim, as_index=False).agg(Prev_Net=("Net Sales", "sum"), Prev_Orders=("Orders", "sum"))
+        cg = c_df.groupby(dim, as_index=False, dropna=False).agg(Curr_Net=("Net Sales", "sum"), Curr_Orders=("Orders", "sum"))
+        pg = p_df.groupby(dim, as_index=False, dropna=False).agg(Prev_Net=("Net Sales", "sum"), Prev_Orders=("Orders", "sum"))
         m = pd.merge(cg, pg, on=dim, how="outer").fillna(0.0)
         m["Variance (₹)"] = (m["Curr_Net"] - m["Prev_Net"]).round(2)
         m["Variance %"] = np.where(m["Prev_Net"] > 0, ((m["Curr_Net"] - m["Prev_Net"]) / m["Prev_Net"]) * 100, 100.0).round(1)
@@ -218,11 +243,11 @@ def run_product_rca(df: pd.DataFrame, curr_m: str, prev_m: str, dims: list):
 
     tables = {}
     highlights = []
-    for dim in dims:
+    for dim in (dims or []):
         if dim not in df.columns:
             continue
-        cg = c_df.groupby(dim, as_index=False).agg(Curr_Net=("Net Amount", "sum"), Curr_Qty=("Qty", "sum"))
-        pg = p_df.groupby(dim, as_index=False).agg(Prev_Net=("Net Amount", "sum"), Prev_Qty=("Qty", "sum"))
+        cg = c_df.groupby(dim, as_index=False, dropna=False).agg(Curr_Net=("Net Amount", "sum"), Curr_Qty=("Qty", "sum"))
+        pg = p_df.groupby(dim, as_index=False, dropna=False).agg(Prev_Net=("Net Amount", "sum"), Prev_Qty=("Qty", "sum"))
         m = pd.merge(cg, pg, on=dim, how="outer").fillna(0.0)
         m["Variance (₹)"] = (m["Curr_Net"] - m["Prev_Net"]).round(2)
         m["Variance %"] = np.where(m["Prev_Net"] > 0, ((m["Curr_Net"] - m["Prev_Net"]) / m["Prev_Net"]) * 100, 100.0).round(1)
@@ -242,12 +267,12 @@ def run_product_rca(df: pd.DataFrame, curr_m: str, prev_m: str, dims: list):
 
 
 # =========================================================
-# NATURAL-LANGUAGE Q&A ENGINE (WORKS OFFLINE OR WITH GEMINI)
+# NATURAL-LANGUAGE Q&A ENGINE
 # =========================================================
 def run_nl_query(question: str, df: pd.DataFrame, selected_cols: list, mode: str, gemini_key: str = ""):
     q_lower = question.lower().strip()
 
-    if gemini_key.strip():
+    if (gemini_key or "").strip():
         try:
             import google.generativeai as genai
             genai.configure(api_key=gemini_key.strip())
@@ -270,22 +295,22 @@ def run_nl_query(question: str, df: pd.DataFrame, selected_cols: list, mode: str
     type_col = "Store Type" if "Store Type" in work.columns else ("Ownership" if "Ownership" in work.columns else None)
     if type_col:
         if "coco" in q_lower:
-            work = work[work[type_col].str.upper() == "COCO"]
+            work = work[work[type_col].astype(str).str.upper() == "COCO"]
         elif "fofo" in q_lower:
-            work = work[work[type_col].str.upper() == "FOFO"]
+            work = work[work[type_col].astype(str).str.upper() == "FOFO"]
 
     if "Source" in work.columns:
         for src in ["Swiggy", "Zomato", "In Store", "Ownly", "Magicpin", "Website", "HOGR", "Toing"]:
             if src.lower() in q_lower:
-                work = work[work["Source"].str.lower() == src.lower()]
+                work = work[work["Source"].astype(str).str.lower() == src.lower()]
 
     if "Order Type" in work.columns:
         if "alacart" in q_lower or "a la carte" in q_lower:
-            work = work[work["Order Type"] == "Alacart"]
+            work = work[work["Order Type"].astype(str) == "Alacart"]
         elif "clubbed" in q_lower:
-            work = work[work["Order Type"] == "Clubbed"]
+            work = work[work["Order Type"].astype(str) == "Clubbed"]
 
-    grp = [c for c in selected_cols if c in work.columns]
+    grp = [c for c in (selected_cols or []) if c in work.columns]
     if not grp:
         kw_map = {
             "month": "Month",
@@ -318,7 +343,7 @@ def run_nl_query(question: str, df: pd.DataFrame, selected_cols: list, mode: str
                 grp.append(col)
 
     if not grp:
-        grp = ["Month", "Source"] if "Source" in work.columns else [work.columns[0]]
+        grp = ["Month", "Source"] if ("Month" in work.columns and "Source" in work.columns) else [work.columns[0]]
 
     res_df = aggregate_sales(work, grp) if mode == "sales" else aggregate_products(work, grp)
     val_col = "Net Sales" if mode == "sales" else "Net Amount"
@@ -327,7 +352,7 @@ def run_nl_query(question: str, df: pd.DataFrame, selected_cols: list, mode: str
     if top_m:
         res_df = res_df.head(int(top_m.group(1)))
 
-    tot_val = res_df[val_col].sum()
+    tot_val = res_df[val_col].sum() if not res_df.empty else 0.0
     leader = res_df.iloc[0] if not res_df.empty else None
     if leader is not None:
         lbl = " | ".join(str(leader[c]) for c in grp)
@@ -347,10 +372,11 @@ def run_nl_query(question: str, df: pd.DataFrame, selected_cols: list, mode: str
 # =========================================================
 with st.sidebar:
     st.title("⚙️ Cube Sync & AI Settings")
-    gh_token = st.text_input("GitHub Token (If repo is private)", type="password")
+    secret_pat = st.secrets.get("GH_PAT", "") if hasattr(st, "secrets") else ""
+    gh_token = st.text_input("GitHub Token (If repo is private)", value=secret_pat, type="password")
     gemini_key = st.text_input("Optional: Gemini API Key", type="password")
 
-    if st.button("🔄 Refresh Cubes from GitHub", use_container_width=True):
+    if st.button("🔄 Refresh Cubes from GitHub", width="stretch"):
         st.cache_data.clear()
         st.rerun()
 
@@ -372,27 +398,30 @@ tab_sales, tab_product = st.tabs(["💰 Sales Analysis", "🍨 Product Analysis"
 with tab_sales:
     sales_df = load_sales_cube(gh_token)
     if sales_df.empty:
-        st.warning("Could not load `historical_data/sales_cube.parquet`. Ensure the GitHub Action `Build Executive Sales & Product Analytics Cubes` has run or enter your GitHub Token in the sidebar.")
+        st.warning("Could not load `historical_data/sales_cube.parquet`. Verify the cube build workflow ran and add `GH_PAT` in App Settings → Secrets if private.")
     else:
         f1, f2, f3, f4 = st.columns(4)
-        s_months = sorted(sales_df["Month"].unique().tolist(), reverse=True)
+        s_months = sorted(sales_df["Month"].unique().tolist(), reverse=True) if "Month" in sales_df.columns else []
         sel_s_months = f1.multiselect("Month", s_months, default=s_months, key="s_m")
 
-        s_types = sorted(sales_df["Store Type"].unique().tolist())
+        s_types = sorted(sales_df["Store Type"].unique().tolist()) if "Store Type" in sales_df.columns else []
         sel_s_types = f2.multiselect("Store Type", s_types, default=s_types, key="s_st")
 
-        s_regions = sorted(sales_df["Region"].unique().tolist())
+        s_regions = sorted(sales_df["Region"].unique().tolist()) if "Region" in sales_df.columns else []
         sel_s_regions = f3.multiselect("Region", s_regions, default=s_regions, key="s_reg")
 
-        s_sources = sorted(sales_df["Source"].unique().tolist())
+        s_sources = sorted(sales_df["Source"].unique().tolist()) if "Source" in sales_df.columns else []
         sel_s_sources = f4.multiselect("Source", s_sources, default=s_sources, key="s_src")
 
-        s_filt = sales_df[
-            sales_df["Month"].isin(sel_s_months) &
-            sales_df["Store Type"].isin(sel_s_types) &
-            sales_df["Region"].isin(sel_s_regions) &
-            sales_df["Source"].isin(sel_s_sources)
-        ].copy()
+        s_filt = sales_df.copy()
+        if s_months and sel_s_months:
+            s_filt = s_filt[s_filt["Month"].isin(sel_s_months)]
+        if s_types and sel_s_types:
+            s_filt = s_filt[s_filt["Store Type"].isin(sel_s_types)]
+        if s_regions and sel_s_regions:
+            s_filt = s_filt[s_filt["Region"].isin(sel_s_regions)]
+        if s_sources and sel_s_sources:
+            s_filt = s_filt[s_filt["Source"].isin(sel_s_sources)]
 
         t_net = s_filt["Net Sales"].sum()
         t_gross = s_filt["Gross Sales"].sum()
@@ -416,7 +445,7 @@ with tab_sales:
 
         sc1, sc2 = st.columns([1.1, 1.9])
         with sc1:
-            sel_s_cols = st.multiselect("Select Sales Columns to Group By:", sales_dims, default=["Month", "Source"], key="s_cols")
+            sel_s_cols = st.multiselect("Select Sales Columns to Group By:", sales_dims, default=[c for c in ["Month", "Source"] if c in sales_dims], key="s_cols")
             s_question = st.text_input("Ask a Sales Question:", placeholder="e.g., COCO Net Sales by Source and Region", key="s_q")
 
         with sc2:
@@ -427,10 +456,10 @@ with tab_sales:
                 s_rep_df = aggregate_sales(s_filt, sel_s_cols)
                 st.success(f"Sales Report grouped by **{', '.join(sel_s_cols) or 'Total'}** ({len(s_rep_df):,} rows)")
 
-            st.dataframe(s_rep_df, use_container_width=True, height=320, hide_index=True)
+            st.dataframe(s_rep_df, width="stretch", height=320, hide_index=True)
             d1, d2 = st.columns(2)
-            d1.download_button("⬇️ Download Sales Report (CSV)", s_rep_df.to_csv(index=False).encode("utf-8"), "sales_report.csv", "text/csv", use_container_width=True)
-            d2.download_button("⬇️ Download Sales Report (Excel)", to_excel_bytes(s_rep_df, "Sales_Report"), "sales_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
+            d1.download_button("⬇️ Download Sales Report (CSV)", s_rep_df.to_csv(index=False).encode("utf-8"), "sales_report.csv", "text/csv", width="stretch")
+            d2.download_button("⬇️ Download Sales Report (Excel)", to_excel_bytes(s_rep_df, "Sales_Report"), "sales_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
 
         st.divider()
         st.subheader("🔍 Sales Root-Cause Analysis (MoM Variance & Driver Decomposition)")
@@ -438,7 +467,7 @@ with tab_sales:
             rc1, rc2, rc3 = st.columns([1, 1, 2])
             s_curr = rc1.selectbox("Target Month", s_months, index=0, key="s_rca_c")
             s_prev = rc2.selectbox("Baseline Month", s_months, index=1, key="s_rca_p")
-            s_rca_dims = rc3.multiselect("RCA Dimensions", sales_dims, default=["Store Type", "Region", "Source", "Branch"], key="s_rca_d")
+            s_rca_dims = rc3.multiselect("RCA Dimensions", sales_dims, default=[c for c in ["Store Type", "Region", "Source", "Branch"] if c in sales_dims], key="s_rca_d")
 
             s_sum, s_tbls = run_sales_rca(sales_df, s_curr, s_prev, s_rca_dims)
             m1, m2, m3, m4 = st.columns(4)
@@ -454,7 +483,7 @@ with tab_sales:
                 st_tabs = st.tabs(list(s_tbls.keys()))
                 for t, (dim_n, t_df) in zip(st_tabs, s_tbls.items()):
                     with t:
-                        st.dataframe(t_df, use_container_width=True, height=280, hide_index=True)
+                        st.dataframe(t_df, width="stretch", height=280, hide_index=True)
 
 
 # =========================================================
@@ -463,31 +492,35 @@ with tab_sales:
 with tab_product:
     prod_df = load_product_cube(gh_token)
     if prod_df.empty:
-        st.warning("Could not load `historical_data/product_cube.parquet`. Ensure the GitHub Action `Build Executive Sales & Product Analytics Cubes` has run or enter your GitHub Token in the sidebar.")
+        st.warning("Could not load `historical_data/product_cube.parquet`. Verify the cube build workflow ran and add `GH_PAT` in App Settings → Secrets if private.")
     else:
         pf1, pf2, pf3, pf4, pf5 = st.columns(5)
-        p_months = sorted(prod_df["Month"].unique().tolist(), reverse=True)
-        sel_p_months = pf1.multiselect("Month", p_months, default=p_months[:1], key="p_m")
+        p_months = sorted(prod_df["Month"].unique().tolist(), reverse=True) if "Month" in prod_df.columns else []
+        sel_p_months = pf1.multiselect("Month", p_months, default=p_months[:2], key="p_m")
 
-        p_own = sorted(prod_df["Ownership"].unique().tolist())
+        p_own = sorted(prod_df["Ownership"].unique().tolist()) if "Ownership" in prod_df.columns else []
         sel_p_own = pf2.multiselect("Ownership", p_own, default=p_own, key="p_own")
 
-        p_src = sorted(prod_df["Source"].unique().tolist())
+        p_src = sorted(prod_df["Source"].unique().tolist()) if "Source" in prod_df.columns else []
         sel_p_src = pf3.multiselect("Source", p_src, default=p_src, key="p_src")
 
-        p_cat = sorted(prod_df["Category Name"].unique().tolist())
+        p_cat = sorted(prod_df["Category Name"].unique().tolist()) if "Category Name" in prod_df.columns else []
         sel_p_cat = pf4.multiselect("Category Name", p_cat, default=[], placeholder="All Categories", key="p_cat")
 
-        p_otype = sorted(prod_df["Order Type"].unique().tolist())
+        p_otype = sorted(prod_df["Order Type"].unique().tolist()) if "Order Type" in prod_df.columns else []
         sel_p_otype = pf5.multiselect("Order Type", p_otype, default=p_otype, key="p_ot")
 
-        p_filt = prod_df[
-            prod_df["Month"].isin(sel_p_months) &
-            prod_df["Ownership"].isin(sel_p_own) &
-            prod_df["Source"].isin(sel_p_src) &
-            (prod_df["Category Name"].isin(sel_p_cat) if sel_p_cat else True) &
-            prod_df["Order Type"].isin(sel_p_otype)
-        ].copy()
+        p_filt = prod_df.copy()
+        if p_months and sel_p_months:
+            p_filt = p_filt[p_filt["Month"].isin(sel_p_months)]
+        if p_own and sel_p_own:
+            p_filt = p_filt[p_filt["Ownership"].isin(sel_p_own)]
+        if p_src and sel_p_src:
+            p_filt = p_filt[p_filt["Source"].isin(sel_p_src)]
+        if sel_p_cat:
+            p_filt = p_filt[p_filt["Category Name"].isin(sel_p_cat)]
+        if p_otype and sel_p_otype:
+            p_filt = p_filt[p_filt["Order Type"].isin(sel_p_otype)]
 
         pt_net = p_filt["Net Amount"].sum()
         pt_qty = int(p_filt["Qty"].sum())
@@ -524,7 +557,7 @@ with tab_product:
             sel_p_cols = st.multiselect(
                 "Select Product Columns to Group By:",
                 options=all_product_dims,
-                default=["Category Name", "Item Name"],
+                default=[c for c in ["Category Name", "Item Name"] if c in all_product_dims],
                 key="p_cols"
             )
             p_question = st.text_input(
@@ -541,10 +574,10 @@ with tab_product:
                 p_rep_df = aggregate_products(p_filt, sel_p_cols)
                 st.success(f"Product Report grouped by **{', '.join(sel_p_cols) or 'Total'}** ({len(p_rep_df):,} rows)")
 
-            st.dataframe(p_rep_df, use_container_width=True, height=340, hide_index=True)
+            st.dataframe(p_rep_df, width="stretch", height=340, hide_index=True)
             pd1, pd2 = st.columns(2)
-            pd1.download_button("⬇️ Download Product Report (CSV)", p_rep_df.to_csv(index=False).encode("utf-8"), "product_report.csv", "text/csv", use_container_width=True)
-            pd2.download_button("⬇️ Download Product Report (Excel)", to_excel_bytes(p_rep_df, "Product_Report"), "product_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
+            pd1.download_button("⬇️ Download Product Report (CSV)", p_rep_df.to_csv(index=False).encode("utf-8"), "product_report.csv", "text/csv", width="stretch")
+            pd2.download_button("⬇️ Download Product Report (Excel)", to_excel_bytes(p_rep_df, "Product_Report"), "product_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
 
         st.divider()
         st.subheader("🔍 Product Root-Cause Analysis (MoM Category, Item, Promo Code & Mix Drivers)")
@@ -573,6 +606,6 @@ with tab_product:
                 pt_tabs = st.tabs(list(p_tbls.keys()))
                 for t, (dim_n, t_df) in zip(pt_tabs, p_tbls.items()):
                     with t:
-                        st.dataframe(t_df, use_container_width=True, height=280, hide_index=True)
+                        st.dataframe(t_df, width="stretch", height=280, hide_index=True)
         else:
             st.info("Load at least 2 months in `product_cube.parquet` to view Product MoM RCA.")
