@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-13T14:32:43.818053+05:30",
+  "updated_at": "2026-12-13T16:32:53.707437+05:30",
   "business_date": "2026-12-13",
-  "rows": 2113,
+  "rows": 3787,
   "columns": [
     "Business Date",
     "branchCode",
@@ -87,6 +87,7 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Festive Specials",
+    "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
     "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
