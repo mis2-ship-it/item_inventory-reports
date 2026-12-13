@@ -1,8 +1,6 @@
 name: Food Cost Dashboard Automation
 
 on:
-  schedule:
-    - cron: '0 4 * * *'  # Daily at 09:30 AM IST
   workflow_dispatch:
 
 permissions:
