@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:10:41.306351+05:30",
+  "updated_at": "2026-12-13T17:30:34.593474+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
@@ -417,9 +417,9 @@
       "file": "item_level_week_2026-12-07.csv",
       "path": "history/item_level_week_2026-12-07.csv",
       "start_date": "2026-12-07",
-      "end_date": "2026-12-09",
-      "rows": 19575,
-      "size_bytes": 6312670
+      "end_date": "2026-12-12",
+      "rows": 49439,
+      "size_bytes": 15831163
     }
   ]
 }
