@@ -12,3 +12,5 @@ google-auth>=2.25.0
 streamlit
 pyarrow
 google-generativeai
+streamlit>=1.32.0
+streamlit>=1.32.0,<2
