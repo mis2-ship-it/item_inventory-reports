@@ -9,4 +9,6 @@ openpyxl
 google-api-python-client
 google-auth-oauthlib
 google-auth>=2.25.0
-
+streamlit
+pyarrow
+google-generativeai
