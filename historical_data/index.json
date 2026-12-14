@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-14T07:44:39.713835+05:30",
+  "updated_at": "2026-12-14T11:34:14.794020+05:30",
   "files": [
+    {
+      "month": "2026_01",
+      "file": "item_level_2026_01.csv",
+      "rows": 202972,
+      "columns": 26,
+      "size_bytes": 65077481
+    },
+    {
+      "month": "2026_02",
+      "file": "item_level_2026_02.csv",
+      "rows": 203241,
+      "columns": 26,
+      "size_bytes": 64610921
+    },
+    {
+      "month": "2026_03",
+      "file": "item_level_2026_03.csv",
+      "rows": 256522,
+      "columns": 26,
+      "size_bytes": 82602451
+    },
     {
       "month": "2026_04",
       "file": "item_level_2026_04.csv",

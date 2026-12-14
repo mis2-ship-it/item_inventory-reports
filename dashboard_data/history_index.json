@@ -1,10 +1,12 @@
 {
-  "updated_at": "2026-12-14T07:45:05.315063+05:30",
+  "updated_at": "2026-12-14T11:34:47.900278+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
     "Lubov- Patisserie",
-    "Madno"
+    "Madno",
+    "Madno - House of Sundaes",
+    "Madno ON"
   ],
   "regions": [
     "KA",
@@ -39,6 +41,7 @@
     "Mini Cake",
     "Monster Milkshake",
     "Monster Sundaes",
+    "Munchies",
     "Others",
     "Others-Lubov",
     "Party Combos",
@@ -75,10 +78,12 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
+    "Date Night Meal For Two",
     "Doughnut Sundaes",
     "Doughnuts",
     "Doughnuts By Krispy Kreme",
     "Father's Day Specials",
+    "Festive Delight @ 99",
     "Festive Specials",
     "Firstclub Cafe",
     "Friendship Day Specials",
@@ -93,10 +98,12 @@
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
     "Guilt Free Desserts",
+    "Holi Festive Special",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Independance Day Special",
     "Macarons",
     "Mango Specials - Summer Edition",
     "Match Day Combos",
@@ -107,6 +114,8 @@
     "Monster Sundaes",
     "Mother's Day Specials",
     "Muffins",
+    "Munchies",
+    "New Year Cakes",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeal - All Day Breakfast",
@@ -117,29 +126,144 @@
     "Party Combos",
     "Pastry",
     "Pistachio Specials",
+    "Plum Cake Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Popping Boba Sundae",
     "Popping Boba Tea",
+    "Protein Shakes",
     "Pull me up special",
     "Raksha Bandhan Specials",
+    "Ramadan Specials",
     "Refreshing Coolers",
+    "Sankranthi Specials",
+    "Season Special - Strawberry",
+    "Season\u2019s Special - Strawberry",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Signature Loaf Cakes",
     "Signature Mousse Cakes",
     "Stone Ice Cream Dessert Jars",
     "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
-    "Waffles"
+    "Valentines Day Special",
+    "Waffle Sundaes",
+    "Waffles",
+    "Winter Specials",
+    "Women's Day Specials"
   ],
   "files": [
     {
+      "file": "item_level_week_2025-12-29.csv",
+      "path": "history/item_level_week_2025-12-29.csv",
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-04",
+      "rows": 31562,
+      "size_bytes": 10350841
+    },
+    {
+      "file": "item_level_week_2026-01-05.csv",
+      "path": "history/item_level_week_2026-01-05.csv",
+      "start_date": "2026-01-05",
+      "end_date": "2026-01-11",
+      "rows": 41182,
+      "size_bytes": 13135405
+    },
+    {
+      "file": "item_level_week_2026-01-12.csv",
+      "path": "history/item_level_week_2026-01-12.csv",
+      "start_date": "2026-01-12",
+      "end_date": "2026-01-18",
+      "rows": 46637,
+      "size_bytes": 14917324
+    },
+    {
+      "file": "item_level_week_2026-01-19.csv",
+      "path": "history/item_level_week_2026-01-19.csv",
+      "start_date": "2026-01-19",
+      "end_date": "2026-01-25",
+      "rows": 42365,
+      "size_bytes": 13735919
+    },
+    {
+      "file": "item_level_week_2026-01-26.csv",
+      "path": "history/item_level_week_2026-01-26.csv",
+      "start_date": "2026-01-26",
+      "end_date": "2026-02-01",
+      "rows": 49507,
+      "size_bytes": 15994995
+    },
+    {
+      "file": "item_level_week_2026-02-02.csv",
+      "path": "history/item_level_week_2026-02-02.csv",
+      "start_date": "2026-02-02",
+      "end_date": "2026-02-08",
+      "rows": 48646,
+      "size_bytes": 15453351
+    },
+    {
+      "file": "item_level_week_2026-02-09.csv",
+      "path": "history/item_level_week_2026-02-09.csv",
+      "start_date": "2026-02-09",
+      "end_date": "2026-02-15",
+      "rows": 50934,
+      "size_bytes": 16091060
+    },
+    {
+      "file": "item_level_week_2026-02-16.csv",
+      "path": "history/item_level_week_2026-02-16.csv",
+      "start_date": "2026-02-16",
+      "end_date": "2026-02-22",
+      "rows": 50267,
+      "size_bytes": 16226320
+    },
+    {
+      "file": "item_level_week_2026-02-23.csv",
+      "path": "history/item_level_week_2026-02-23.csv",
+      "start_date": "2026-02-23",
+      "end_date": "2026-03-01",
+      "rows": 54652,
+      "size_bytes": 17678714
+    },
+    {
+      "file": "item_level_week_2026-03-02.csv",
+      "path": "history/item_level_week_2026-03-02.csv",
+      "start_date": "2026-03-02",
+      "end_date": "2026-03-08",
+      "rows": 50695,
+      "size_bytes": 16199644
+    },
+    {
+      "file": "item_level_week_2026-03-09.csv",
+      "path": "history/item_level_week_2026-03-09.csv",
+      "start_date": "2026-03-09",
+      "end_date": "2026-03-15",
+      "rows": 50064,
+      "size_bytes": 15923730
+    },
+    {
+      "file": "item_level_week_2026-03-16.csv",
+      "path": "history/item_level_week_2026-03-16.csv",
+      "start_date": "2026-03-16",
+      "end_date": "2026-03-22",
+      "rows": 73404,
+      "size_bytes": 24251813
+    },
+    {
+      "file": "item_level_week_2026-03-23.csv",
+      "path": "history/item_level_week_2026-03-23.csv",
+      "start_date": "2026-03-23",
+      "end_date": "2026-03-29",
+      "rows": 58249,
+      "size_bytes": 19050766
+    },
+    {
       "file": "item_level_week_2026-03-30.csv",
       "path": "history/item_level_week_2026-03-30.csv",
-      "start_date": "2026-04-01",
+      "start_date": "2026-03-30",
       "end_date": "2026-04-05",
-      "rows": 42579,
-      "size_bytes": 13943924
+      "rows": 57150,
+      "size_bytes": 18553215
     },
     {
       "file": "item_level_week_2026-04-06.csv",
