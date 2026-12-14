@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14T20:33:57.210283+05:30",
+  "updated_at": "2026-12-14T22:33:48.480909+05:30",
   "business_date": "2026-12-14",
-  "rows": 2948,
+  "rows": 4368,
   "columns": [
     "Business Date",
     "branchCode",
@@ -80,6 +80,7 @@
     "Belgian Waffles",
     "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cake Dessert Jars",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
@@ -101,6 +102,7 @@
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
+    "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
