@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T14:32:51.613480+05:30",
+  "updated_at": "2026-12-16T16:33:32.793401+05:30",
   "business_date": "2026-12-16",
-  "rows": 992,
+  "rows": 1879,
   "columns": [
     "Business Date",
     "branchCode",
@@ -62,6 +62,7 @@
     "Ice Cream Tubs (100ml)",
     "Monster Sundaes",
     "Others",
+    "Party Combos",
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
@@ -102,6 +103,7 @@
     "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
+    "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
