@@ -1,0 +1,5 @@
+{
+  "name": "dashboard-layout-tests",
+  "private": true,
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
