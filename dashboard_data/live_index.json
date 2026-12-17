@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T10:33:24.670162+05:30",
+  "updated_at": "2026-12-17T11:13:59.586304+05:30",
   "business_date": "2026-12-17",
-  "rows": 23,
+  "rows": 80,
   "columns": [
     "Business Date",
     "branchCode",
@@ -39,33 +39,51 @@
   "regions": [
     "KA",
     "Kerela",
+    "MH",
     "TN"
   ],
   "categories": [
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
+    "Boba Sundaes",
     "Bubble Teas",
     "Celebration Cakes",
     "Cold Coffees",
+    "Gudbud Sundae",
     "Hot Chocolate",
     "Ice Cream Cones",
+    "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
-    "Others"
+    "Others",
+    "Popping Boba Sundae",
+    "Popping Boba Tea",
+    "Refreshing Coolers",
+    "Thickshakes"
   ],
   "category_names": [
     "All Day Food",
+    "All day Foods",
     "Bakery & Desserts",
     "Belgian Hot Chocolate by Frozen Bottle",
+    "Belgian Hot Chocolates",
     "Belgian Waffles",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Celebration Cakes",
     "Cold Coffees",
+    "Fruity Bubble Teas",
+    "Gudbud Sundae Jars (Serves2)",
+    "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Monster Sundaes",
+    "Newly Launched Iced Coffees",
     "Oatmeals - All Day Breakfast",
+    "Pistachio Specials",
+    "Popping Boba Mocktail",
+    "Refreshing Coolers",
     "Signature Ice cream Sundaes",
+    "Thickshakes",
     "Waffles"
   ],
   "file": "live_item_level.csv"
