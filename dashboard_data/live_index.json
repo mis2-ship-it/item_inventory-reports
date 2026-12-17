@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T14:33:10.937854+05:30",
+  "updated_at": "2026-12-17T16:33:12.629720+05:30",
   "business_date": "2026-12-17",
-  "rows": 1105,
+  "rows": 2022,
   "columns": [
     "Business Date",
     "branchCode",
@@ -94,6 +94,7 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Macarons",
     "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
@@ -105,7 +106,9 @@
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
+    "Popping Boba Sundae",
     "Refreshing Coolers",
+    "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
     "Thickshakes",
     "Waffles"
