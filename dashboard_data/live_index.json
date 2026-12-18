@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T14:59:56.568373+05:30",
+  "updated_at": "2026-12-18T16:33:19.994416+05:30",
   "business_date": "2026-12-18",
-  "rows": 1175,
+  "rows": 1813,
   "columns": [
     "Business Date",
     "branchCode",
@@ -67,7 +67,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -76,6 +77,7 @@
     "Belgian Hot Chocolate by Frozen Bottle",
     "Belgian Hot Chocolates",
     "Belgian Waffles",
+    "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
@@ -99,6 +101,7 @@
     "Monster Sundaes",
     "Muffins",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
@@ -106,9 +109,11 @@
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
+    "Popping Boba Sundae",
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
   ],
