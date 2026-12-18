@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T16:33:19.994416+05:30",
+  "updated_at": "2026-12-18T18:34:18.146907+05:30",
   "business_date": "2026-12-18",
-  "rows": 1813,
+  "rows": 2524,
   "columns": [
     "Business Date",
     "branchCode",
@@ -50,6 +50,7 @@
     "Boba Sundaes",
     "Boba Teas",
     "Bubble Teas",
+    "Celebration Cakes",
     "Cold Coffees",
     "Festival Specials",
     "Frozen Bottle X Hersheys Range",
