@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T12:32:48.696865+05:30",
+  "updated_at": "2026-12-19T13:19:12.100015+05:30",
   "business_date": "2026-12-19",
-  "rows": 476,
+  "rows": 773,
   "columns": [
     "Business Date",
     "branchCode",
@@ -76,6 +76,7 @@
     "Belgian Hot Chocolates",
     "Belgian Waffles",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cake Dessert Jars",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Christmas Specials",
