@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T14:33:02.289145+05:30",
+  "updated_at": "2026-12-19T16:33:12.719014+05:30",
   "business_date": "2026-12-19",
-  "rows": 1453,
+  "rows": 2750,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,6 +43,7 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
@@ -81,9 +82,11 @@
     "Cake Dessert Jars",
     "Celebration Cakes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Chocolate Crack Bubble Tea",
     "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gifting Hampers",
@@ -94,6 +97,7 @@
     "Ice Creams",
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
