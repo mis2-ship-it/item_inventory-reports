@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T18:46:05.451065+05:30",
+  "updated_at": "2026-12-20T20:33:30.230154+05:30",
   "business_date": "2026-12-20",
-  "rows": 4280,
+  "rows": 5663,
   "columns": [
     "Business Date",
     "branchCode",
@@ -99,6 +99,7 @@
     "Ice Creams",
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
@@ -109,6 +110,7 @@
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
+    "Popping Boba Sundae",
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
