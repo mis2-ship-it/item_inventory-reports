@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T14:20:02.786626+05:30",
+  "updated_at": "2026-12-21T14:34:22.847860+05:30",
   "business_date": "2026-12-21",
-  "rows": 698,
+  "rows": 783,
   "columns": [
     "Business Date",
     "branchCode",
@@ -95,7 +95,9 @@
     "Others",
     "Party Combos",
     "Pistachio Specials",
+    "Popping Boba Mocktail",
     "Popping Boba Mocktails",
+    "Popping Boba Sundae",
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
