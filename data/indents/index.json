@@ -1,9 +1,12 @@
 {
-  "updated_at": "2026-12-21T16:49:27.858601+05:30",
+  "updated_at": "2026-12-21T17:22:01.282558+05:30",
   "months": [
+    "2026-09",
+    "2026-10",
+    "2026-11",
     "2026-12"
   ],
-  "locations_tracked": 85,
+  "locations_tracked": 84,
   "coco_stores": 79,
-  "warehouses": 6
+  "warehouses": 5
 }
