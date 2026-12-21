@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T19:17:44.348814+05:30",
+  "updated_at": "2026-12-21T21:38:10.921993+05:30",
   "business_date": "2026-12-21",
-  "rows": 2329,
+  "rows": 3469,
   "columns": [
     "Business Date",
     "branchCode",
@@ -67,7 +67,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -100,6 +101,7 @@
     "Monster Sundaes",
     "Muffins",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
