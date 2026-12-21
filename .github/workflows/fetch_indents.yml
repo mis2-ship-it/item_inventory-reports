@@ -34,16 +34,16 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python fetch_indents.py
 
-      - name: Commit and push updated indent CSVs
+      - name: Commit and push updated indent & activity CSVs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/indents/
+          git add data/indents/ data/inventory_activity/
           if git diff --staged --quiet; then
-            echo "No new indent data changes to commit."
+            echo "No new data changes to commit."
           else
             IST_DATE=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M')
-            git commit -m "Auto-update Rista inventory indents [${IST_DATE} IST]"
+            git commit -m "Auto-update Rista indents & inventory activity [${IST_DATE} IST]"
             git pull --rebase origin main
             git push origin main
           fi
