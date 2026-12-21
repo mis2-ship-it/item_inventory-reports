@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T13:26:28.017305+05:30",
+  "updated_at": "2026-12-21T14:20:02.786626+05:30",
   "business_date": "2026-12-21",
-  "rows": 408,
+  "rows": 698,
   "columns": [
     "Business Date",
     "branchCode",
@@ -55,6 +55,7 @@
     "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae",
     "Hot Chocolate",
+    "Ice Cream Cones",
     "Ice Cream Scoops",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
@@ -86,6 +87,7 @@
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Creams",
+    "Ice cream Cones",
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
