@@ -1,93 +1,127 @@
 import os
+import ast
 import json
 import time
-import uuid
+import random
+import threading
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 import jwt
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import pandas as pd
 
 # =========================================================
 # CONFIGURATION
 # =========================================================
-# Supports both API_KEY (from your GitHub Actions) and RISTA_API_KEY
-API_KEY = (os.getenv("API_KEY") or os.getenv("RISTA_API_KEY") or "YOUR_API_KEY").strip()
-SECRET_KEY = (os.getenv("SECRET_KEY") or os.getenv("RISTA_SECRET_KEY") or "YOUR_SECRET_KEY").strip()
+API_KEY = (os.getenv("API_KEY") or os.getenv("RISTA_API_KEY") or "").strip().strip('"').strip("'")
+SECRET_KEY = (os.getenv("SECRET_KEY") or os.getenv("RISTA_SECRET_KEY") or "").strip().strip('"').strip("'")
 BASE_URL = "https://api.ristaapps.com/v1"
 
-# Keywords to filter COCO outlets and Warehouses from /inventory/store/list
-# Adjust these keywords if your Rista store names use specific prefixes/tags
-STORE_FILTER_KEYWORDS = ["COCO", "WAREHOUSE", "WH-", "CENTRAL KITCHEN", "COMMISSARY"]
+WAREHOUSE_KEYWORDS = ["WAREHOUSE"]
+COCO_CODE_PREFIXES = ["FZB"]
+EXCLUDED_CODES = {"a", "..", "tes", "Test", "T3PLW", "DND", "DND1", "ROM"}
 
-# Or hardcode exact store codes here to bypass auto-discovery:
-# EXPLICIT_STORE_CODES = ["FZBBLR023", "WHBLR001"]
-EXPLICIT_STORE_CODES = []
-
-# Date range: Last 3 months (90 days) in IST
 IST = timezone(timedelta(hours=5, minutes=30))
-END_DATE = datetime.now(IST).date() - timedelta(days=1)   # Up to yesterday (closed day)
-START_DATE = END_DATE - timedelta(days=89)                # 90-day window
+YESTERDAY = datetime.now(IST).date() - timedelta(days=1)
 
-OUTPUT_DIR = "inventory_activity_3m"
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+START_DATE_STR = (os.getenv("START_DATE") or "2026-09-01").strip()
+END_DATE_STR = (os.getenv("END_DATE") or YESTERDAY.strftime("%Y-%m-%d")).strip()
+
+BASE_DATA_DIR = "inventory_activity_data"
+os.makedirs(BASE_DATA_DIR, exist_ok=True)
+
+MAX_WORKERS = 10
+
+METRIC_COLS = [
+    "Sale Qty", "Sale Cost",
+    "Transfer Out Qty", "Transfer Out Cost",
+    "Transfer In Qty", "Transfer In Cost",
+    "Variance Qty", "Variance Cost",
+    "Shrinkage Qty", "Shrinkage Cost",
+]
 
 # =========================================================
-# AUTHENTICATION & HTTP HELPER
+# PERSISTENT HTTP SESSION & JWT CACHE
 # =========================================================
-def get_auth_headers():
-    """Generates a fresh HS256 JWT per Rista API spec."""
-    iat = int(time.time())
-    payload = {
-        "iss": API_KEY,
-        "iat": iat
-    }
-    token = jwt.encode(
-        payload,
-        SECRET_KEY,
-        algorithm="HS256",
-        headers={"typ": "JWT", "alg": "HS256"}
+def build_session():
+    session = requests.Session()
+    retry_strategy = Retry(
+        total=4,
+        backoff_factor=0.6,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+        raise_on_status=False
     )
-    if isinstance(token, bytes):
-        token = token.decode("utf-8")
+    adapter = HTTPAdapter(
+        pool_connections=MAX_WORKERS + 4,
+        pool_maxsize=MAX_WORKERS + 4,
+        max_retries=retry_strategy
+    )
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+SESSION = build_session()
+_token_lock = threading.Lock()
+_cached_token = None
+_cached_token_iat = 0
+
+def get_auth_headers():
+    global _cached_token, _cached_token_iat
+    now = int(time.time())
+    with _token_lock:
+        if _cached_token is None or (now - _cached_token_iat) >= 25:
+            payload = {"iss": API_KEY, "iat": now}
+            tok = jwt.encode(payload, SECRET_KEY, algorithm="HS256")
+            if isinstance(tok, bytes):
+                tok = tok.decode("utf-8")
+            _cached_token = tok
+            _cached_token_iat = now
+        token = _cached_token
 
     return {
         "x-api-key": API_KEY,
         "x-api-token": token,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Connection": "keep-alive"
     }
 
-def rista_get(path, params=None, retries=3):
-    """GET wrapper with retry/backoff for rate limits (429) or transient 5xx."""
+def rista_get(path, params=None, retries=6):
     url = f"{BASE_URL}{path}"
     for attempt in range(1, retries + 1):
         try:
-            resp = requests.get(url, headers=get_auth_headers(), params=params, timeout=25)
+            resp = SESSION.get(url, headers=get_auth_headers(), params=params, timeout=(10, 30))
             if resp.status_code == 200:
                 return resp.json()
-            if resp.status_code == 429:
-                wait = 2 * attempt
-                print(f"  [Rate Limit 429] Sleeping {wait}s before retry...")
-                time.sleep(wait)
+            if resp.status_code == 401:
+                global _cached_token
+                with _token_lock:
+                    _cached_token = None
+                time.sleep(0.5)
                 continue
-            print(f"  [HTTP {resp.status_code}] {path} params={params} -> {resp.text[:200]}")
+            if resp.status_code == 429:
+                time.sleep((1.5 * attempt) + random.uniform(0.2, 0.8))
+                continue
+            print(f"  [HTTP {resp.status_code}] {path} params={params} -> {resp.text[:160]}")
             return None
         except requests.RequestException as exc:
-            print(f"  [Network Error] Attempt {attempt}/{retries}: {exc}")
-            time.sleep(2 * attempt)
+            if attempt == retries:
+                print(f"  [Failed after {retries} tries] {params}: {exc}")
+                return None
+            time.sleep(min(15.0, (1.2 ** attempt) + random.uniform(0.3, 1.0)))
     return None
 
 # =========================================================
 # STEP 1: DISCOVER COCO OUTLETS & WAREHOUSES
 # =========================================================
 def get_target_stores():
-    """Fetches all inventory stores and filters for COCO outlets & Warehouses."""
-    if EXPLICIT_STORE_CODES:
-        return [{"storeCode": code, "storeName": code} for code in EXPLICIT_STORE_CODES]
-
     print("Fetching store list from /inventory/store/list...")
     stores_resp = rista_get("/inventory/store/list")
     if not stores_resp:
-        raise RuntimeError("Failed to fetch store list. Verify API_KEY / SECRET_KEY.")
+        raise RuntimeError("Failed to fetch store list. Check API_KEY and SECRET_KEY.")
 
     store_list = stores_resp if isinstance(stores_resp, list) else stores_resp.get("stores", stores_resp.get("data", []))
     matched_stores = []
@@ -95,36 +129,58 @@ def get_target_stores():
     for store in store_list:
         code = str(store.get("storeCode") or store.get("code") or "").strip()
         name = str(store.get("storeName") or store.get("name") or "").strip()
-        store_type = str(store.get("storeType") or store.get("type") or "").strip()
-        searchable = f"{code} {name} {store_type}".upper()
 
-        if any(kw.upper() in searchable for kw in STORE_FILTER_KEYWORDS):
+        if not code or code in EXCLUDED_CODES:
+            continue
+
+        is_warehouse = any(kw in name.upper() for kw in WAREHOUSE_KEYWORDS)
+        is_coco = any(code.upper().startswith(pfx.upper()) for pfx in COCO_CODE_PREFIXES)
+
+        if is_warehouse or is_coco:
             matched_stores.append({
                 "storeCode": code,
                 "storeName": name,
-                "storeType": store_type
+                "category": "WAREHOUSE" if is_warehouse else "COCO"
             })
 
-    print(f"Found {len(matched_stores)} matching COCO / Warehouse stores out of {len(store_list)} total stores:")
-    for s in matched_stores:
-        print(f"  - {s['storeCode']} | {s['storeName']} ({s['storeType']})")
-
+    wh_count = sum(1 for s in matched_stores if s["category"] == "WAREHOUSE")
+    coco_count = sum(1 for s in matched_stores if s["category"] == "COCO")
+    print(f"Selected {len(matched_stores)} stores ({wh_count} Warehouses, {coco_count} COCO outlets).")
     return matched_stores
 
 # =========================================================
-# STEP 2: FETCH PAGINATED ITEM ACTIVITY FOR A STORE & DAY
+# STEP 2: FETCH SINGLE STORE-DAY & EXTRACT METRICS + STOCKOUTS
 # =========================================================
-def fetch_day_activity(store_code, store_name, day_str):
-    """Fetches all pages of /inventory/item/activity/page for a single store & date."""
+def parse_stockout_timings(raw_timings):
+    """Extracts stockout count and earliest HH:MM timestamp from Rista stockOutTimings."""
+    if not raw_timings:
+        return 0, ""
+    if isinstance(raw_timings, str):
+        if raw_timings.strip() in ("", "[]", "None", "nan"):
+            return 0, ""
+        try:
+            timings = ast.literal_eval(raw_timings)
+        except (ValueError, SyntaxError):
+            timings = [raw_timings]
+    elif isinstance(raw_timings, list):
+        timings = raw_timings
+    else:
+        return 0, ""
+
+    clean_ts = sorted([str(t).strip() for t in timings if t])
+    if not clean_ts:
+        return 0, ""
+
+    first_ts = clean_ts[0]
+    first_time = first_ts[11:16] if "T" in first_ts and len(first_ts) >= 16 else first_ts
+    return len(clean_ts), first_time
+
+def fetch_store_day(store_code, store_name, category, day_str):
     all_records = []
     last_key = None
-    page_num = 1
 
     while True:
-        params = {
-            "storeCode": store_code,
-            "date": day_str
-        }
+        params = {"branch": store_code, "day": day_str}
         if last_key:
             params["lastKey"] = last_key
 
@@ -132,7 +188,6 @@ def fetch_day_activity(store_code, store_name, day_str):
         if not data:
             break
 
-        # Extract items list from Rista ItemActivityPageResult schema
         if isinstance(data, list):
             items = data
             next_key = None
@@ -147,76 +202,331 @@ def fetch_day_activity(store_code, store_name, day_str):
             next_key = data.get("lastKey") or data.get("nextPageKey")
 
         for row in items:
+            sale_qty = sale_cost = 0.0
+            tout_qty = tout_cost = 0.0
+            tin_qty = tin_cost = 0.0
+            var_qty = var_cost = 0.0
+            shrink_qty = shrink_cost = 0.0
+
+            for act in (row.get("activities") or []):
+                if not isinstance(act, dict):
+                    continue
+                act_type = str(act.get("type", "")).strip().lower()
+                raw_qty = float(act.get("quantity") or 0.0)
+                raw_cost = float(act.get("cost") or 0.0)
+
+                if act_type == "sales":
+                    sale_qty += abs(raw_qty)
+                    sale_cost += abs(raw_cost)
+                elif act_type == "transfer out":
+                    tout_qty += abs(raw_qty)
+                    tout_cost += abs(raw_cost)
+                elif act_type in ("transfer in", "transferin"):
+                    tin_qty += abs(raw_qty)
+                    tin_cost += abs(raw_cost)
+                elif act_type in ("variance", "audit", "adjustment"):
+                    var_qty += raw_qty
+                    var_cost += raw_cost
+                elif act_type == "shrinkage":
+                    shrink_qty += abs(raw_qty)
+                    shrink_cost += abs(raw_cost)
+
+            so_count, first_so_time = parse_stockout_timings(row.get("stockOutTimings"))
+            closing_bal = float(row.get("closingBalance") or 0.0)
+            opening_bal = float(row.get("openingBalance") or 0.0)
+
+            # Stockout occurred if Rista logged stockOutTimings OR active item ended <= 0
+            is_stockout = 1 if (so_count > 0 or (closing_bal <= 0 and (opening_bal > 0 or sale_qty > 0))) else 0
+
+            row["Sale Qty"] = round(sale_qty, 4)
+            row["Sale Cost"] = round(sale_cost, 4)
+            row["Transfer Out Qty"] = round(tout_qty, 4)
+            row["Transfer Out Cost"] = round(tout_cost, 4)
+            row["Transfer In Qty"] = round(tin_qty, 4)
+            row["Transfer In Cost"] = round(tin_cost, 4)
+            row["Variance Qty"] = round(var_qty, 4)
+            row["Variance Cost"] = round(var_cost, 4)
+            row["Shrinkage Qty"] = round(shrink_qty, 4)
+            row["Shrinkage Cost"] = round(shrink_cost, 4)
+            row["isStockOut"] = is_stockout
+            row["stockOutCount"] = so_count
+            row["firstStockOutTime"] = first_so_time
+
             row["storeCode"] = store_code
             row["storeName"] = store_name
+            row["storeCategory"] = category
             row["businessDate"] = day_str
             all_records.append(row)
 
         if not next_key or next_key == last_key:
             break
-
         last_key = next_key
-        page_num += 1
-        time.sleep(0.1)
 
     return all_records
+
+# =========================================================
+# STEP 3: BUILD DASHBOARD JSON WITH STOCKOUT & RCA ANALYTICS
+# =========================================================
+def compute_max_streak(dates_sorted, so_flags):
+    max_s = cur_s = 0
+    prev_dt = None
+    for d_str, flag in zip(dates_sorted, so_flags):
+        dt = datetime.strptime(d_str, "%Y-%m-%d").date()
+        if flag == 1:
+            if prev_dt and (dt - prev_dt).days == 1:
+                cur_s += 1
+            else:
+                cur_s = 1
+            if cur_s > max_s:
+                max_s = cur_s
+        else:
+            cur_s = 0
+        prev_dt = dt
+    return max_s
+
+def build_dashboard_json(month_key, df_month):
+    num_cols = METRIC_COLS + ["openingBalance", "openingCost", "closingBalance", "closingCost", "isStockOut", "stockOutCount"]
+    for col in num_cols:
+        if col not in df_month.columns:
+            df_month[col] = 0.0
+        df_month[col] = pd.to_numeric(df_month[col], errors="coerce").fillna(0.0)
+
+    df_month["skuCode"] = df_month["skuCode"].astype(str)
+    df_month["itemName"] = df_month.get("itemName", "").fillna("").astype(str)
+    df_month["categoryName"] = df_month.get("categoryName", "Uncategorized").fillna("Uncategorized").astype(str)
+    df_month["measuringUnit"] = df_month.get("measuringUnit", "").fillna("").astype(str)
+    df_month["firstStockOutTime"] = df_month.get("firstStockOutTime", "").fillna("").astype(str)
+
+    min_date = df_month["businessDate"].min()
+    max_date = df_month["businessDate"].max()
+    total_days = df_month["businessDate"].nunique()
+
+    df_sorted = df_month.sort_values("businessDate")
+    first_day_df = df_sorted[df_sorted["businessDate"] == min_date].groupby(["storeCode", "skuCode"], as_index=False)[["openingBalance", "openingCost"]].first()
+    last_day_df = df_sorted[df_sorted["businessDate"] == max_date].groupby(["storeCode", "skuCode"], as_index=False)[["closingBalance", "closingCost"]].last()
+
+    # 1. Category-level Warehouse vs Store Closing Qty (Latest Day in Month)
+    latest_df = df_sorted[df_sorted["businessDate"] == max_date].copy()
+    wh_cat = latest_df[latest_df["storeCategory"] == "WAREHOUSE"].groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]].sum()
+    wh_cat.rename(columns={"closingBalance": "whClosingQty", "closingCost": "whClosingCost"}, inplace=True)
+
+    st_cat = latest_df[latest_df["storeCategory"] == "COCO"].groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]].sum()
+    st_cat.rename(columns={"closingBalance": "storeClosingQty", "closingCost": "storeClosingCost"}, inplace=True)
+
+    cat_so_days = df_month[df_month["storeCategory"] == "COCO"].groupby("categoryName", as_index=False)["isStockOut"].sum()
+    cat_so_days.rename(columns={"isStockOut": "storeStockOutSkuDays"}, inplace=True)
+
+    cat_balance_df = pd.merge(wh_cat, st_cat, on="categoryName", how="outer").merge(cat_so_days, on="categoryName", how="left").fillna(0.0)
+    for c in ["whClosingQty", "whClosingCost", "storeClosingQty", "storeClosingCost"]:
+        cat_balance_df[c] = cat_balance_df[c].round(2)
+
+    # Latest Warehouse Closing Qty per SKU (to detect "Warehouse has stock, Store is Stockout")
+    wh_sku_latest = latest_df[latest_df["storeCategory"] == "WAREHOUSE"].groupby("skuCode", as_index=False)["closingBalance"].sum()
+    wh_sku_map = dict(zip(wh_sku_latest["skuCode"], wh_sku_latest["closingBalance"]))
+
+    # 2. Store x SKU Aggregations + Streak Calculation
+    grp_cols = ["storeCategory", "storeCode", "storeName", "categoryName", "skuCode", "itemName", "measuringUnit"]
+    agg_df = df_month.groupby(grp_cols, as_index=False)[METRIC_COLS + ["isStockOut"]].sum()
+    agg_df.rename(columns={"isStockOut": "stockOutDays"}, inplace=True)
+    agg_df = agg_df.merge(first_day_df, on=["storeCode", "skuCode"], how="left")
+    agg_df = agg_df.merge(last_day_df, on=["storeCode", "skuCode"], how="left")
+    agg_df.fillna(0.0, inplace=True)
+
+    # Compute continuous stockout streaks per Store + SKU
+    streak_rows = []
+    for (s_code, sku), grp in df_sorted.groupby(["storeCode", "skuCode"]):
+        streak = compute_max_streak(grp["businessDate"].tolist(), grp["isStockOut"].astype(int).tolist())
+        so_times = [t for t in grp["firstStockOutTime"].tolist() if t]
+        avg_so_time = sorted(so_times)[len(so_times) // 2] if so_times else ""
+        streak_rows.append({"storeCode": s_code, "skuCode": sku, "maxConsecutiveSoDays": streak, "medianStockOutTime": avg_so_time})
+
+    if streak_rows:
+        agg_df = agg_df.merge(pd.DataFrame(streak_rows), on=["storeCode", "skuCode"], how="left")
+    else:
+        agg_df["maxConsecutiveSoDays"] = 0
+        agg_df["medianStockOutTime"] = ""
+
+    agg_df["whLatestClosingQty"] = agg_df["skuCode"].map(wh_sku_map).fillna(0.0).round(2)
+
+    # Keep rows with movement, balance, or stockouts
+    active_mask = (
+        (agg_df[METRIC_COLS].abs().sum(axis=1) > 0)
+        | (agg_df["openingBalance"] != 0)
+        | (agg_df["closingBalance"] != 0)
+        | (agg_df["stockOutDays"] > 0)
+    )
+    agg_df = agg_df[active_mask].copy()
+
+    for col in METRIC_COLS + ["openingBalance", "openingCost", "closingBalance", "closingCost"]:
+        agg_df[col] = agg_df[col].round(3)
+
+    # 3. Daily Trend (Sales, Transfer Out, and Daily Stockout Count)
+    daily_df = (
+        df_month.groupby(["businessDate", "storeCategory"], as_index=False)[METRIC_COLS + ["isStockOut"]]
+        .sum()
+        .sort_values("businessDate")
+    )
+    daily_df.rename(columns={"isStockOut": "stockOutSkuCount"}, inplace=True)
+    for col in METRIC_COLS:
+        daily_df[col] = daily_df[col].round(2)
+
+    # 4. Daily Store Impact Matrix (Which COCO stores have highest daily stockouts)
+    coco_daily = (
+        df_month[df_month["storeCategory"] == "COCO"]
+        .groupby(["businessDate", "storeCode", "storeName"], as_index=False)
+        .agg(
+            stockOutSkus=("isStockOut", "sum"),
+            totalTrackedSkus=("skuCode", "count"),
+            saleCost=("Sale Cost", "sum"),
+            transferInQty=("Transfer In Qty", "sum")
+        )
+        .sort_values(["businessDate", "stockOutSkus"], ascending=[True, False])
+    )
+    coco_daily["stockOutPct"] = ((coco_daily["stockOutSkus"] / coco_daily["totalTrackedSkus"].replace(0, 1)) * 100).round(1)
+    coco_daily["saleCost"] = coco_daily["saleCost"].round(2)
+
+    # 5. Continuous Stockout RCA Table (COCO items with >= 2 consecutive stockout days or >= 3 total stockout days)
+    coco_agg = agg_df[agg_df["storeCategory"] == "COCO"].copy()
+    sku_rca = (
+        coco_agg.groupby(["categoryName", "skuCode", "itemName", "measuringUnit"], as_index=False)
+        .agg(
+            affectedStores=("stockOutDays", lambda x: int((x > 0).sum())),
+            totalStoreStockOutDays=("stockOutDays", "sum"),
+            maxStreakDays=("maxConsecutiveSoDays", "max"),
+            avgDailySaleQty=("Sale Qty", lambda x: round(x.sum() / max(total_days, 1), 2)),
+            totalSaleCost=("Sale Cost", "sum"),
+            storeClosingQty=("closingBalance", "sum"),
+            whClosingQty=("whLatestClosingQty", "first")
+        )
+    )
+    sku_rca = sku_rca[(sku_rca["maxStreakDays"] >= 2) | (sku_rca["totalStoreStockOutDays"] >= 5)].copy()
+
+    def classify_rca(r):
+        if r["whClosingQty"] > 0 and r["storeClosingQty"] <= 0:
+            return "Dispatch / Indent Gap (WH Has Stock)"
+        if r["whClosingQty"] <= 0 and r["storeClosingQty"] <= 0:
+            return "Central WH Stockout (Vendor PO Needed)"
+        if r["storeClosingQty"] < 0:
+            return "Negative Stock / Recipe BOM Audit"
+        return "Intermittent Replenishment Delay"
+
+    sku_rca["rcaCategory"] = sku_rca.apply(classify_rca, axis=1)
+    sku_rca["estLostSalesCost"] = (sku_rca["avgDailySaleQty"] * (sku_rca["totalSaleCost"] / sku_rca["avgDailySaleQty"].replace(0, 1)) * 0.25).round(0)
+    sku_rca = sku_rca.sort_values(["totalStoreStockOutDays", "maxStreakDays"], ascending=False).head(250)
+
+    return {
+        "month": month_key,
+        "dateFrom": min_date,
+        "dateTo": max_date,
+        "totalDays": total_days,
+        "generatedAt": datetime.now(IST).isoformat(),
+        "categoryBalance": cat_balance_df.sort_values("whClosingCost", ascending=False).to_dict(orient="records"),
+        "dailyTrend": daily_df.to_dict(orient="records"),
+        "dailyStoreStockouts": coco_daily.to_dict(orient="records"),
+        "continuousStockoutRca": sku_rca.to_dict(orient="records"),
+        "storeSkuRows": agg_df.to_dict(orient="records")
+    }
+
+def save_month_partition(month_key, new_records):
+    month_dir = os.path.join(BASE_DATA_DIR, month_key)
+    os.makedirs(month_dir, exist_ok=True)
+
+    raw_gz_path = os.path.join(month_dir, f"raw_activity_{month_key}.csv.gz")
+    dash_json_path = os.path.join(month_dir, f"dashboard_agg_{month_key}.json")
+
+    df_new = pd.json_normalize(new_records)
+    fetched_dates = set(df_new["businessDate"].unique())
+
+    if os.path.exists(raw_gz_path):
+        df_old = pd.read_csv(raw_gz_path, compression="gzip", low_memory=False)
+        df_old = df_old[~df_old["businessDate"].isin(fetched_dates)]
+        df_combined = pd.concat([df_old, df_new], ignore_index=True)
+    else:
+        df_combined = df_new
+
+    priority_cols = [
+        "businessDate", "storeCategory", "storeCode", "storeName",
+        "skuCode", "itemName", "itemType", "measuringUnit", "categoryName",
+        "activity", "activities", *METRIC_COLS,
+        "isStockOut", "stockOutCount", "firstStockOutTime", "stockOutTimings",
+        "openingBalance", "openingCost", "closingBalance", "closingCost"
+    ]
+    ordered_cols = [c for c in priority_cols if c in df_combined.columns] + [
+        c for c in df_combined.columns if c not in priority_cols
+    ]
+    df_combined = df_combined[ordered_cols].sort_values(["businessDate", "storeCode", "skuCode"])
+    df_combined.to_csv(raw_gz_path, index=False, compression="gzip")
+
+    dash_payload = build_dashboard_json(month_key, df_combined)
+    with open(dash_json_path, "w", encoding="utf-8") as jf:
+        json.dump(dash_payload, jf, separators=(",", ":"))
+
+    print(
+        f"  [Saved {month_key}] Raw rows: {len(df_combined):,} | "
+        f"Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,} | "
+        f"RCA flagged SKUs: {len(dash_payload['continuousStockoutRca'])}"
+    )
+
+def update_manifest():
+    months = sorted([
+        d for d in os.listdir(BASE_DATA_DIR)
+        if os.path.isdir(os.path.join(BASE_DATA_DIR, d))
+        and os.path.exists(os.path.join(BASE_DATA_DIR, d, f"dashboard_agg_{d}.json"))
+    ])
+    manifest = {
+        "updatedAt": datetime.now(IST).isoformat(),
+        "availableMonths": months
+    }
+    with open(os.path.join(BASE_DATA_DIR, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+    print(f"Updated manifest.json with months: {months}")
 
 # =========================================================
 # MAIN EXECUTION
 # =========================================================
 def main():
-    stores = get_target_stores()
-    if not stores:
-        print("No stores matched STORE_FILTER_KEYWORDS. Update keywords or set EXPLICIT_STORE_CODES.")
-        return
+    if not API_KEY or not SECRET_KEY:
+        raise RuntimeError("API_KEY and SECRET_KEY environment variables are required.")
 
-    # Generate list of dates for the last 3 months
-    date_list = []
-    curr = START_DATE
-    while curr <= END_DATE:
-        date_list.append(curr.strftime("%Y-%m-%d"))
+    start_dt = datetime.strptime(START_DATE_STR, "%Y-%m-%d").date()
+    end_dt = datetime.strptime(END_DATE_STR, "%Y-%m-%d").date()
+    if start_dt > end_dt:
+        raise ValueError(f"START_DATE ({start_dt}) cannot be after END_DATE ({end_dt}).")
+
+    stores = get_target_stores()
+
+    dates_by_month = defaultdict(list)
+    curr = start_dt
+    while curr <= end_dt:
+        dates_by_month[curr.strftime("%Y_%m")].append(curr.strftime("%Y-%m-%d"))
         curr += timedelta(days=1)
 
-    print(f"\nFetching activity from {START_DATE} to {END_DATE} ({len(date_list)} days)...\n")
+    print(f"\nProcessing range {start_dt} to {end_dt} across {len(dates_by_month)} month(s)...\n")
 
-    master_records = []
+    for month_key in sorted(dates_by_month.keys()):
+        m_dates = dates_by_month[month_key]
+        print(f"=== Month {month_key}: {m_dates[0]} to {m_dates[-1]} ({len(m_dates)} days) ===")
+        t_m = time.time()
+        month_records = []
 
-    for store in stores:
-        s_code = store["storeCode"]
-        s_name = store["storeName"]
-        store_records = []
+        tasks = [(s["storeCode"], s["storeName"], s["category"], d) for s in stores for d in m_dates]
 
-        print(f"=== Processing Store: {s_code} ({s_name}) ===")
-        for day_str in date_list:
-            day_rows = fetch_day_activity(s_code, s_name, day_str)
-            if day_rows:
-                store_records.extend(day_rows)
-                print(f"  {day_str}: {len(day_rows)} activity rows")
-            time.sleep(0.12)  # Gentle pacing across 90 days
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            futures = [executor.submit(fetch_store_day, *t) for t in tasks]
+            completed = 0
+            for future in as_completed(futures):
+                completed += 1
+                rows = future.result()
+                if rows:
+                    month_records.extend(rows)
+                if completed % 500 == 0 or completed == len(futures):
+                    print(f"  Progress {month_key}: {completed}/{len(futures)} store-days ({len(month_records):,} rows)")
 
-        # Save per-store JSON & CSV
-        if store_records:
-            safe_code = s_code.replace("/", "_")
-            json_path = os.path.join(OUTPUT_DIR, f"item_activity_{safe_code}_3m.json")
-            with open(json_path, "w", encoding="utf-8") as jf:
-                json.dump(store_records, jf, indent=2)
+        if month_records:
+            save_month_partition(month_key, month_records)
+        print(f"  Month {month_key} completed in {(time.time() - t_m):.1f}s\n")
 
-            df_store = pd.json_normalize(store_records)
-            csv_path = os.path.join(OUTPUT_DIR, f"item_activity_{safe_code}_3m.csv")
-            df_store.to_csv(csv_path, index=False)
-            print(f"Saved {len(store_records)} total rows for {s_code} -> {csv_path}\n")
-            master_records.extend(store_records)
-        else:
-            print(f"No activity records returned for {s_code} in this 3-month window.\n")
-
-    # Save consolidated master CSV across all COCO + Warehouse stores
-    if master_records:
-        master_csv = os.path.join(
-            OUTPUT_DIR,
-            f"ALL_COCO_WAREHOUSE_item_activity_{START_DATE}_to_{END_DATE}.csv"
-        )
-        pd.json_normalize(master_records).to_csv(master_csv, index=False)
-        print(f"Done! Consolidated master file ({len(master_records)} rows) saved at:\n  {master_csv}")
+    update_manifest()
 
 if __name__ == "__main__":
     main()
