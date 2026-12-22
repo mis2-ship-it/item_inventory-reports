@@ -20,14 +20,19 @@ API_KEY = (os.getenv("API_KEY") or os.getenv("RISTA_API_KEY") or "").strip().str
 SECRET_KEY = (os.getenv("SECRET_KEY") or os.getenv("RISTA_SECRET_KEY") or "").strip().strip('"').strip("'")
 BASE_URL = "https://api.ristaapps.com/v1"
 
+HELP_SHEET_CSV_URL = (
+    "https://docs.google.com/spreadsheets/d/"
+    "1CVUS-BSBfDIoQI4Yk2GB4_Zp1CIJRF-9YRfpvCih-FM/export?format=csv&gid=1217602119"
+)
+
 WAREHOUSE_KEYWORDS = ["WAREHOUSE"]
-COCO_CODE_PREFIXES = ["FZB"]
+COCO_CODE_PREFIXES = ["FZB", "CFI"]
+EXTRA_COCO_CODES = {"610750_FB", "46094"}
 EXCLUDED_CODES = {"a", "..", "tes", "Test", "T3PLW", "DND", "DND1", "ROM"}
 
 IST = timezone(timedelta(hours=5, minutes=30))
 YESTERDAY_STR = (datetime.now(IST).date() - timedelta(days=1)).strftime("%Y-%m-%d")
 
-# Defaults to yesterday (IST) for day-level pushes
 START_DATE_STR = (os.getenv("START_DATE") or YESTERDAY_STR).strip()
 END_DATE_STR = (os.getenv("END_DATE") or START_DATE_STR).strip()
 
@@ -116,26 +121,48 @@ def rista_get(path, params=None, retries=3):
     return None
 
 # =========================================================
-# STEP 1: DISCOVER COCO OUTLETS & WAREHOUSES
+# STEP 1: DISCOVER HELP-SHEET COCO OUTLETS & WAREHOUSES
 # =========================================================
+def load_helpsheet_codes():
+    try:
+        hs_df = pd.read_csv(HELP_SHEET_CSV_URL)
+        col_map = {str(c).strip().lower(): c for c in hs_df.columns}
+        if "branchcode" in col_map:
+            codes = {
+                str(x).strip().upper()
+                for x in hs_df[col_map["branchcode"]].dropna()
+                if str(x).strip()
+            }
+            if codes:
+                print(f"Loaded {len(codes)} active branch codes from Help Sheet.", flush=True)
+                return codes
+    except Exception as exc:
+        print(f"Help Sheet CSV fallback to prefix list ({exc})", flush=True)
+    return set()
+
 def get_target_stores():
     print("Fetching store list from /inventory/store/list...", flush=True)
     stores_resp = rista_get("/inventory/store/list")
     if not stores_resp:
         raise RuntimeError("Failed to fetch store list. Check API_KEY and SECRET_KEY.")
 
+    hs_codes = load_helpsheet_codes()
     store_list = stores_resp if isinstance(stores_resp, list) else stores_resp.get("stores", stores_resp.get("data", []))
     matched_stores = []
 
     for store in store_list:
         code = str(store.get("storeCode") or store.get("code") or "").strip()
         name = str(store.get("storeName") or store.get("name") or "").strip()
+        code_up = code.upper()
 
         if not code or code in EXCLUDED_CODES:
             continue
 
         is_warehouse = any(kw in name.upper() for kw in WAREHOUSE_KEYWORDS)
-        is_coco = any(code.upper().startswith(pfx) for pfx in COCO_CODE_PREFIXES) or (code.upper() in EXTRA_COCO_CODES)
+        if hs_codes:
+            is_coco = code_up in hs_codes
+        else:
+            is_coco = any(code_up.startswith(pfx) for pfx in COCO_CODE_PREFIXES) or (code_up in EXTRA_COCO_CODES)
 
         if is_warehouse or is_coco:
             matched_stores.append({
@@ -296,6 +323,44 @@ def order_columns(df):
     ]
     return df[ordered].sort_values(["businessDate", "storeCode", "skuCode"])
 
+def get_sku_last_sale_dates(base_dir, current_month_key, df_current):
+    """Finds the latest COCO sale date per SKU across current + up to 3 prior months."""
+    last_sale = {}
+    sales_cur = df_current[(df_current["storeCategory"] == "COCO") & (df_current["Sale Qty"] > 0)]
+    if not sales_cur.empty:
+        for sku, dt in sales_cur.groupby("skuCode")["businessDate"].max().items():
+            last_sale[str(sku)] = str(dt)
+
+    prev_months = sorted([
+        d for d in os.listdir(base_dir)
+        if os.path.isdir(os.path.join(base_dir, d)) and d < current_month_key
+    ], reverse=True)[:3]
+
+    for m in prev_months:
+        gz_path = os.path.join(base_dir, m, f"raw_activity_{m}.csv.gz")
+        if not os.path.exists(gz_path):
+            continue
+        try:
+            prev_df = pd.read_csv(
+                gz_path,
+                compression="gzip",
+                usecols=lambda c: c in {"businessDate", "storeCategory", "skuCode", "Sale Qty"},
+                low_memory=False
+            )
+            prev_sales = prev_df[
+                (prev_df["storeCategory"] == "COCO")
+                & (pd.to_numeric(prev_df["Sale Qty"], errors="coerce") > 0)
+            ]
+            if not prev_sales.empty:
+                for sku, dt in prev_sales.groupby("skuCode")["businessDate"].max().items():
+                    s_key = str(sku)
+                    if s_key not in last_sale or str(dt) > last_sale[s_key]:
+                        last_sale[s_key] = str(dt)
+        except Exception:
+            continue
+
+    return last_sale
+
 def build_dashboard_json(month_key, df_month):
     num_cols = METRIC_COLS + [
         "openingBalance", "openingCost", "closingBalance", "closingCost",
@@ -314,7 +379,11 @@ def build_dashboard_json(month_key, df_month):
 
     min_date = df_month["businessDate"].min()
     max_date = df_month["businessDate"].max()
+    max_dt_obj = datetime.strptime(max_date, "%Y-%m-%d").date()
     total_days = int(df_month["businessDate"].nunique())
+
+    # Live SKU last-sale lookup across current + prior 3 months
+    last_sale_map = get_sku_last_sale_dates(BASE_DATA_DIR, month_key, df_month)
 
     df_sorted = df_month.sort_values("businessDate")
     first_day_df = (
@@ -328,35 +397,7 @@ def build_dashboard_json(month_key, df_month):
         .last()
     )
 
-    # 1. Category-level Warehouse vs Store Closing Qty (Latest Day in Month)
     latest_df = df_sorted[df_sorted["businessDate"] == max_date].copy()
-    wh_cat = (
-        latest_df[latest_df["storeCategory"] == "WAREHOUSE"]
-        .groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]]
-        .sum()
-        .rename(columns={"closingBalance": "whClosingQty", "closingCost": "whClosingCost"})
-    )
-    st_cat = (
-        latest_df[latest_df["storeCategory"] == "COCO"]
-        .groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]]
-        .sum()
-        .rename(columns={"closingBalance": "storeClosingQty", "closingCost": "storeClosingCost"})
-    )
-    cat_so_days = (
-        df_month[df_month["storeCategory"] == "COCO"]
-        .groupby("categoryName", as_index=False)["isStockOut"]
-        .sum()
-        .rename(columns={"isStockOut": "storeStockOutSkuDays"})
-    )
-
-    cat_balance_df = (
-        pd.merge(wh_cat, st_cat, on="categoryName", how="outer")
-        .merge(cat_so_days, on="categoryName", how="left")
-        .fillna(0.0)
-    )
-    for c in ["whClosingQty", "whClosingCost", "storeClosingQty", "storeClosingCost"]:
-        cat_balance_df[c] = cat_balance_df[c].round(2)
-
     wh_sku_latest = (
         latest_df[latest_df["storeCategory"] == "WAREHOUSE"]
         .groupby("skuCode", as_index=False)["closingBalance"]
@@ -364,7 +405,7 @@ def build_dashboard_json(month_key, df_month):
     )
     wh_sku_map = dict(zip(wh_sku_latest["skuCode"], wh_sku_latest["closingBalance"]))
 
-    # 2. Store x SKU Aggregations + Consecutive Stockout Streak
+    # 1. Store x SKU Aggregations + Streak + Live SKU Metadata
     grp_cols = ["storeCategory", "storeCode", "storeName", "categoryName", "skuCode", "itemName", "measuringUnit"]
     agg_df = (
         df_month.groupby(grp_cols, as_index=False)[METRIC_COLS + ["isStockOut"]]
@@ -394,6 +435,10 @@ def build_dashboard_json(month_key, df_month):
         agg_df["medianStockOutTime"] = ""
 
     agg_df["whLatestClosingQty"] = agg_df["skuCode"].map(wh_sku_map).fillna(0.0).round(2)
+    agg_df["lastSaleDate"] = agg_df["skuCode"].map(last_sale_map).fillna("")
+    agg_df["daysSinceLastSale"] = agg_df["lastSaleDate"].apply(
+        lambda d: (max_dt_obj - datetime.strptime(d, "%Y-%m-%d").date()).days if d else 999
+    )
 
     active_mask = (
         (agg_df[METRIC_COLS].abs().sum(axis=1) > 0)
@@ -406,7 +451,7 @@ def build_dashboard_json(month_key, df_month):
     for col in METRIC_COLS + ["openingBalance", "openingCost", "closingBalance", "closingCost"]:
         agg_df[col] = agg_df[col].round(3)
 
-    # 3. Daily Trend (Sales, Transfer Out, Stockouts)
+    # 2. Daily Trend (Sales, Transfer Out, Transfer In, Stockouts)
     daily_df = (
         df_month.groupby(["businessDate", "storeCategory"], as_index=False)[METRIC_COLS + ["isStockOut"]]
         .sum()
@@ -416,7 +461,48 @@ def build_dashboard_json(month_key, df_month):
     for col in METRIC_COLS:
         daily_df[col] = daily_df[col].round(2)
 
-    # 4. Exact Hourly Stockout Timeline (from firstStockOutTime HH:MM)
+    # 3. Daily Transfer-In & Transfer-Out Store/Warehouse Breakup
+    tr_df = df_month[(df_month["Transfer Out Qty"] > 0) | (df_month["Transfer In Qty"] > 0)].copy()
+    if not tr_df.empty:
+        tr_df["trOutSkuFlag"] = (tr_df["Transfer Out Qty"] > 0).astype(int)
+        tr_df["trInSkuFlag"] = (tr_df["Transfer In Qty"] > 0).astype(int)
+        daily_transfers_df = (
+            tr_df.groupby(["businessDate", "storeCategory", "storeCode", "storeName"], as_index=False)
+            .agg(
+                transferOutSkus=("trOutSkuFlag", "sum"),
+                transferOutQty=("Transfer Out Qty", "sum"),
+                transferOutCost=("Transfer Out Cost", "sum"),
+                transferInSkus=("trInSkuFlag", "sum"),
+                transferInQty=("Transfer In Qty", "sum"),
+                transferInCost=("Transfer In Cost", "sum")
+            )
+            .sort_values(["businessDate", "transferOutCost", "transferInCost"], ascending=[False, False, False])
+        )
+        for c in ["transferOutQty", "transferOutCost", "transferInQty", "transferInCost"]:
+            daily_transfers_df[c] = daily_transfers_df[c].round(2)
+    else:
+        daily_transfers_df = pd.DataFrame(columns=[
+            "businessDate", "storeCategory", "storeCode", "storeName",
+            "transferOutSkus", "transferOutQty", "transferOutCost",
+            "transferInSkus", "transferInQty", "transferInCost"
+        ])
+
+    # 4. Latest Day (Yesterday) SKU-level Transfer Breakup for Drilldown
+    latest_tr_df = latest_df[(latest_df["Transfer Out Qty"] > 0) | (latest_df["Transfer In Qty"] > 0)].copy()
+    if not latest_tr_df.empty:
+        latest_sku_tr = latest_tr_df[[
+            "storeCategory", "storeCode", "storeName", "categoryName",
+            "skuCode", "itemName", "measuringUnit",
+            "Transfer Out Qty", "Transfer Out Cost", "Transfer In Qty", "Transfer In Cost"
+        ]].sort_values(["Transfer Out Cost", "Transfer In Cost"], ascending=False)
+    else:
+        latest_sku_tr = pd.DataFrame(columns=[
+            "storeCategory", "storeCode", "storeName", "categoryName",
+            "skuCode", "itemName", "measuringUnit",
+            "Transfer Out Qty", "Transfer Out Cost", "Transfer In Qty", "Transfer In Cost"
+        ])
+
+    # 5. Exact Hourly Stockout Timeline (from firstStockOutTime HH:MM)
     so_time_df = df_month[
         (df_month["storeCategory"] == "COCO") & (df_month["firstStockOutTime"].str.len() >= 2)
     ].copy()
@@ -432,7 +518,7 @@ def build_dashboard_json(month_key, df_month):
     else:
         hourly_df = pd.DataFrame(columns=["businessDate", "hour", "stockOutEvents"])
 
-    # 5. Daily Store Impact Matrix (COCO)
+    # 6. Daily Store Impact Matrix (COCO)
     coco_daily = (
         df_month[df_month["storeCategory"] == "COCO"]
         .groupby(["businessDate", "storeCode", "storeName"], as_index=False)
@@ -447,69 +533,17 @@ def build_dashboard_json(month_key, df_month):
     coco_daily["stockOutPct"] = ((coco_daily["stockOutSkus"] / coco_daily["totalTrackedSkus"].replace(0, 1)) * 100).round(1)
     coco_daily["saleCost"] = coco_daily["saleCost"].round(2)
 
-    # 6. Continuous Stockout RCA Table (COCO Stores)
-    coco_agg = agg_df[agg_df["storeCategory"] == "COCO"].copy()
-    sku_rca = (
-        coco_agg.groupby(["categoryName", "skuCode", "itemName", "measuringUnit"], as_index=False)
-        .agg(
-            affectedStores=("stockOutDays", lambda x: int((x > 0).sum())),
-            totalStoreStockOutDays=("stockOutDays", "sum"),
-            maxStreakDays=("maxConsecutiveSoDays", "max"),
-            avgDailySaleQty=("Sale Qty", lambda x: round(x.sum() / max(total_days, 1), 2)),
-            totalSaleCost=("Sale Cost", "sum"),
-            storeClosingQty=("closingBalance", "sum"),
-            whClosingQty=("whLatestClosingQty", "first")
-        )
-    )
-    sku_rca = sku_rca[(sku_rca["maxStreakDays"] >= 2) | (sku_rca["totalStoreStockOutDays"] >= 5)].copy()
-
-    def classify_rca(r):
-        if r["whClosingQty"] > 0 and r["storeClosingQty"] <= 0:
-            return "Dispatch / Indent Gap (WH Has Stock)"
-        if r["whClosingQty"] <= 0 and r["storeClosingQty"] <= 0:
-            return "Central WH Stockout (Vendor PO Needed)"
-        if r["storeClosingQty"] < 0:
-            return "Negative Stock / Recipe BOM Audit"
-        return "Intermittent Replenishment Delay"
-
-    if not sku_rca.empty:
-        sku_rca["rcaCategory"] = sku_rca.apply(classify_rca, axis=1)
-        sku_rca = sku_rca.sort_values(["totalStoreStockOutDays", "maxStreakDays"], ascending=False).head(250)
-    else:
-        sku_rca["rcaCategory"] = pd.Series(dtype="str")
-
-    # 7. Warehouse Major Stockout Items (Zero/Neg Closing or Logged WH Stockouts)
-    wh_agg = agg_df[agg_df["storeCategory"] == "WAREHOUSE"].copy()
-    wh_so_df = wh_agg[(wh_agg["stockOutDays"] > 0) | (wh_agg["closingBalance"] <= 0)].copy()
-    if not wh_so_df.empty:
-        wh_so_summary = (
-            wh_so_df.groupby(["categoryName", "skuCode", "itemName", "measuringUnit"], as_index=False)
-            .agg(
-                impactedWarehouses=("storeName", lambda x: ", ".join(sorted(set(x)))),
-                whStockOutDays=("stockOutDays", "sum"),
-                whClosingQty=("closingBalance", "sum"),
-                transferOutQty=("Transfer Out Qty", "sum")
-            )
-            .sort_values(["whStockOutDays", "whClosingQty"], ascending=[False, True])
-            .head(150)
-        )
-    else:
-        wh_so_summary = pd.DataFrame(
-            columns=["categoryName", "skuCode", "itemName", "measuringUnit", "impactedWarehouses", "whStockOutDays", "whClosingQty", "transferOutQty"]
-        )
-
     return {
         "month": month_key,
         "dateFrom": min_date,
         "dateTo": max_date,
         "totalDays": total_days,
         "generatedAt": datetime.now(IST).isoformat(),
-        "categoryBalance": cat_balance_df.sort_values("whClosingCost", ascending=False).to_dict(orient="records"),
         "dailyTrend": daily_df.to_dict(orient="records"),
+        "dailyTransfers": daily_transfers_df.to_dict(orient="records"),
+        "latestDaySkuTransfers": latest_sku_tr.to_dict(orient="records"),
         "hourlyStockouts": hourly_df.to_dict(orient="records"),
         "dailyStoreStockouts": coco_daily.to_dict(orient="records"),
-        "continuousStockoutRca": sku_rca.to_dict(orient="records"),
-        "warehouseStockoutItems": wh_so_summary.to_dict(orient="records"),
         "storeSkuRows": agg_df.to_dict(orient="records")
     }
 
@@ -520,7 +554,6 @@ def save_daily_and_update_month(month_key, new_records):
 
     df_new = order_columns(pd.json_normalize(new_records))
 
-    # 1. Save standalone day-level CSV file(s) inside YYYY_MM/daily/
     fetched_dates = sorted(df_new["businessDate"].unique())
     for day_str in fetched_dates:
         day_df = df_new[df_new["businessDate"] == day_str]
@@ -528,7 +561,6 @@ def save_daily_and_update_month(month_key, new_records):
         day_df.to_csv(daily_csv_path, index=False)
         print(f"  [Saved Daily] {daily_csv_path} ({len(day_df):,} rows)", flush=True)
 
-    # 2. Upsert into monthly raw_activity_YYYY_MM.csv.gz & rebuild dashboard JSON
     raw_gz_path = os.path.join(month_dir, f"raw_activity_{month_key}.csv.gz")
     dash_json_path = os.path.join(month_dir, f"dashboard_agg_{month_key}.json")
 
@@ -547,8 +579,7 @@ def save_daily_and_update_month(month_key, new_records):
 
     print(
         f"  [Updated Month {month_key}] Total raw rows: {len(df_combined):,} | "
-        f"Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,} | "
-        f"RCA flagged SKUs: {len(dash_payload['continuousStockoutRca'])}",
+        f"Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,}",
         flush=True
     )
 
