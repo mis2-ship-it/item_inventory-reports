@@ -1,0 +1,52 @@
+name: Fetch Rista Inventory Indents (COCO & Warehouses)
+
+on:
+  schedule:
+    # Runs daily at 09:30 AM IST (04:00 AM UTC) after the 9:00 AM business day cutoff
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-indents:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests PyJWT gspread google-auth pandas
+
+      - name: Run fetch_indents.py
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+        run: python fetch_indents.py
+
+      - name: Commit and push updated indent CSVs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/indents/
+          if git diff --staged --quiet; then
+            echo "No new indent data changes to commit."
+          else
+            IST_DATE=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M')
+            git commit -m "Auto-update Rista inventory indents [${IST_DATE} IST]"
+            git pull --rebase origin main
+            git push origin main
+          fi
