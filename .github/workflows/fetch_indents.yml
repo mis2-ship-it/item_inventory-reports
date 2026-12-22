@@ -1,49 +1,88 @@
-name: Fetch Rista Inventory Indents (COCO & Warehouses)
+name: Sync Inventory Activity Monthly
 
 on:
   workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Start date (YYYY-MM-DD). Use 2026-09-01 for full backfill; leave blank for yesterday."
+        required: false
+        default: "2026-09-01"
+        type: string
+      end_date:
+        description: "End date (YYYY-MM-DD). Leave blank for yesterday."
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
 
 jobs:
-  fetch-indents:
+  fetch-inventory-activity:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repo
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Python 3.11
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
+          python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests PyJWT gspread google-auth pandas
+          pip install requests pyjwt pandas urllib3
 
-      - name: Run fetch_indents.py
+      - name: Fetch Monthly Inventory Activity
         env:
           API_KEY: ${{ secrets.API_KEY }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-        run: python fetch_indents.py
+        run: |
+          YESTERDAY=$(TZ=Asia/Kolkata date -d "yesterday" +%F)
 
-      - name: Commit and push updated indent & activity CSVs
+          if [ "${{ github.event_name }}" = "schedule" ] || [ -z "${{ inputs.start_date }}" ]; then
+            RUN_START="$YESTERDAY"
+            RUN_END="$YESTERDAY"
+            echo "Scheduled daily run for yesterday (IST): $RUN_START"
+          else
+            RUN_START="${{ inputs.start_date }}"
+            RUN_END="${{ inputs.end_date:-$YESTERDAY }}"
+            echo "Manual backfill run: $RUN_START to $RUN_END"
+          fi
+
+          START_DATE="$RUN_START" \
+          END_DATE="$RUN_END" \
+          python fetch_inventory_activity_monthly.py
+
+      - name: Commit and Push Monthly Folders
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/indents/ data/inventory_activity/
-          if git diff --staged --quiet; then
-            echo "No new data changes to commit."
-          else
-            IST_DATE=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M')
-            git commit -m "Auto-update Rista indents & inventory activity [${IST_DATE} IST]"
-            git pull --rebase origin main
-            git push origin main
+
+          git add inventory_activity_data/
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
           fi
+
+          git commit -m "Update inventory activity data ($(TZ=Asia/Kolkata date -d 'yesterday' +%F))"
+
+          git fetch origin main
+          if ! git rebase origin/main; then
+            git rebase --abort || true
+            exit 1
+          fi
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed monthly inventory data successfully."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; exit 1; }
+            sleep 2
+          done
+          exit 1
