@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T16:33:31.592525+05:30",
+  "updated_at": "2026-12-22T18:33:46.471263+05:30",
   "business_date": "2026-12-22",
-  "rows": 1673,
+  "rows": 2335,
   "columns": [
     "Business Date",
     "branchCode",
@@ -67,7 +67,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -79,12 +80,16 @@
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Cake Dessert Jars",
     "Celebration Cakes",
+    "Chocolate & Coffee Latte Bubble Teas",
     "Christmas Specials",
+    "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
+    "Fruity Bubble Teas",
     "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
+    "Guilt Free Desserts",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
     "Ice Creams",
@@ -93,8 +98,10 @@
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
+    "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
