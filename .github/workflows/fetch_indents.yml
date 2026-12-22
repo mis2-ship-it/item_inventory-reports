@@ -1,6 +1,10 @@
 name: Sync Inventory Activity Monthly
 
 on:
+  schedule:
+    # Runs daily at 02:00 UTC (07:30 AM IST) for yesterday's closed business day
+    - cron: "0 2 * * *"
+
   workflow_dispatch:
     inputs:
       start_date:
