@@ -1,0 +1,98 @@
+name: Sync Inventory Activity Daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Start date YYYY-MM-DD (leave blank for yesterday)"
+        required: false
+        default: ""
+        type: string
+      end_date:
+        description: "End date YYYY-MM-DD (leave blank for same as start_date / yesterday)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-inventory-activity-daily
+  cancel-in-progress: false
+
+jobs:
+  fetch-daily-activity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pyjwt pandas urllib3
+
+      - name: Fetch Day-Level Inventory Activity
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          YESTERDAY=$(TZ=Asia/Kolkata date -d "yesterday" +%F)
+
+          if [ "${{ github.event_name }}" = "schedule" ] || [ -z "${{ inputs.start_date }}" ]; then
+            RUN_START="$YESTERDAY"
+            RUN_END="$YESTERDAY"
+          else
+            RUN_START="${{ inputs.start_date }}"
+            RUN_END="${{ inputs.end_date }}"
+            if [ -z "$RUN_END" ]; then
+              RUN_END="$RUN_START"
+            fi
+          fi
+
+          echo "Running day-level sync: $RUN_START to $RUN_END"
+          START_DATE="$RUN_START" END_DATE="$RUN_END" python -u fetch_inventory_activity_daily.py
+
+      - name: Commit and Push Day-Level Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          rm -rf /tmp/inventory_activity_backup
+          cp -r inventory_activity_data /tmp/inventory_activity_backup
+
+          git fetch origin main
+          git reset --hard origin/main
+
+          mkdir -p inventory_activity_data
+          cp -r /tmp/inventory_activity_backup/* inventory_activity_data/
+
+          git add inventory_activity_data/
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "Daily inventory activity update ($(TZ=Asia/Kolkata date -d 'yesterday' +%F))"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed daily inventory activity successfully."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; re-syncing with latest main..."
+            git fetch origin main
+            git reset --hard origin/main
+            cp -r /tmp/inventory_activity_backup/* inventory_activity_data/
+            git add inventory_activity_data/
+            git commit -m "Daily inventory activity update ($(TZ=Asia/Kolkata date -d 'yesterday' +%F))" || true
+            sleep 2
+          done
+          exit 1
