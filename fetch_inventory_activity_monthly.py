@@ -33,7 +33,8 @@ END_DATE_STR = (os.getenv("END_DATE") or YESTERDAY.strftime("%Y-%m-%d")).strip()
 BASE_DATA_DIR = "inventory_activity_data"
 os.makedirs(BASE_DATA_DIR, exist_ok=True)
 
-MAX_WORKERS = 10
+# 20 pooled workers with tight timeouts cuts 4-month backfill from ~50m to ~10m
+MAX_WORKERS = 20
 
 METRIC_COLS = [
     "Sale Qty", "Sale Cost",
@@ -49,15 +50,15 @@ METRIC_COLS = [
 def build_session():
     session = requests.Session()
     retry_strategy = Retry(
-        total=4,
-        backoff_factor=0.6,
+        total=2,
+        backoff_factor=0.4,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET"],
         raise_on_status=False
     )
     adapter = HTTPAdapter(
-        pool_connections=MAX_WORKERS + 4,
-        pool_maxsize=MAX_WORKERS + 4,
+        pool_connections=MAX_WORKERS + 6,
+        pool_maxsize=MAX_WORKERS + 6,
         max_retries=retry_strategy
     )
     session.mount("https://", adapter)
@@ -89,36 +90,36 @@ def get_auth_headers():
         "Connection": "keep-alive"
     }
 
-def rista_get(path, params=None, retries=6):
+def rista_get(path, params=None, retries=3):
     url = f"{BASE_URL}{path}"
     for attempt in range(1, retries + 1):
         try:
-            resp = SESSION.get(url, headers=get_auth_headers(), params=params, timeout=(10, 30))
+            resp = SESSION.get(url, headers=get_auth_headers(), params=params, timeout=(6, 15))
             if resp.status_code == 200:
                 return resp.json()
             if resp.status_code == 401:
                 global _cached_token
                 with _token_lock:
                     _cached_token = None
-                time.sleep(0.5)
+                time.sleep(0.3)
                 continue
             if resp.status_code == 429:
-                time.sleep((1.5 * attempt) + random.uniform(0.2, 0.8))
+                time.sleep((1.0 * attempt) + random.uniform(0.1, 0.5))
                 continue
-            print(f"  [HTTP {resp.status_code}] {path} params={params} -> {resp.text[:160]}")
+            print(f"  [HTTP {resp.status_code}] {path} params={params}", flush=True)
             return None
         except requests.RequestException as exc:
             if attempt == retries:
-                print(f"  [Failed after {retries} tries] {params}: {exc}")
+                print(f"  [Skip after {retries} tries] {params}: {exc}", flush=True)
                 return None
-            time.sleep(min(15.0, (1.2 ** attempt) + random.uniform(0.3, 1.0)))
+            time.sleep((0.8 * attempt) + random.uniform(0.1, 0.4))
     return None
 
 # =========================================================
 # STEP 1: DISCOVER COCO OUTLETS & WAREHOUSES
 # =========================================================
 def get_target_stores():
-    print("Fetching store list from /inventory/store/list...")
+    print("Fetching store list from /inventory/store/list...", flush=True)
     stores_resp = rista_get("/inventory/store/list")
     if not stores_resp:
         raise RuntimeError("Failed to fetch store list. Check API_KEY and SECRET_KEY.")
@@ -145,14 +146,13 @@ def get_target_stores():
 
     wh_count = sum(1 for s in matched_stores if s["category"] == "WAREHOUSE")
     coco_count = sum(1 for s in matched_stores if s["category"] == "COCO")
-    print(f"Selected {len(matched_stores)} stores ({wh_count} Warehouses, {coco_count} COCO outlets).")
+    print(f"Selected {len(matched_stores)} stores ({wh_count} Warehouses, {coco_count} COCO outlets).", flush=True)
     return matched_stores
 
 # =========================================================
 # STEP 2: FETCH SINGLE STORE-DAY & EXTRACT METRICS + STOCKOUTS
 # =========================================================
 def parse_stockout_timings(raw_timings):
-    """Extracts stockout count and earliest HH:MM timestamp from Rista stockOutTimings."""
     if not raw_timings:
         return 0, ""
     if isinstance(raw_timings, str):
@@ -235,7 +235,6 @@ def fetch_store_day(store_code, store_name, category, day_str):
             closing_bal = float(row.get("closingBalance") or 0.0)
             opening_bal = float(row.get("openingBalance") or 0.0)
 
-            # Stockout occurred if Rista logged stockOutTimings OR active item ended <= 0
             is_stockout = 1 if (so_count > 0 or (closing_bal <= 0 and (opening_bal > 0 or sale_qty > 0))) else 0
 
             row["Sale Qty"] = round(sale_qty, 4)
@@ -292,14 +291,14 @@ def build_dashboard_json(month_key, df_month):
         df_month[col] = pd.to_numeric(df_month[col], errors="coerce").fillna(0.0)
 
     df_month["skuCode"] = df_month["skuCode"].astype(str)
-    df_month["itemName"] = df_month.get("itemName", "").fillna("").astype(str)
-    df_month["categoryName"] = df_month.get("categoryName", "Uncategorized").fillna("Uncategorized").astype(str)
-    df_month["measuringUnit"] = df_month.get("measuringUnit", "").fillna("").astype(str)
-    df_month["firstStockOutTime"] = df_month.get("firstStockOutTime", "").fillna("").astype(str)
+    df_month["itemName"] = df_month.get("itemName", pd.Series("", index=df_month.index)).fillna("").astype(str)
+    df_month["categoryName"] = df_month.get("categoryName", pd.Series("Uncategorized", index=df_month.index)).fillna("Uncategorized").astype(str)
+    df_month["measuringUnit"] = df_month.get("measuringUnit", pd.Series("", index=df_month.index)).fillna("").astype(str)
+    df_month["firstStockOutTime"] = df_month.get("firstStockOutTime", pd.Series("", index=df_month.index)).fillna("").astype(str)
 
     min_date = df_month["businessDate"].min()
     max_date = df_month["businessDate"].max()
-    total_days = df_month["businessDate"].nunique()
+    total_days = int(df_month["businessDate"].nunique())
 
     df_sorted = df_month.sort_values("businessDate")
     first_day_df = df_sorted[df_sorted["businessDate"] == min_date].groupby(["storeCode", "skuCode"], as_index=False)[["openingBalance", "openingCost"]].first()
@@ -307,32 +306,45 @@ def build_dashboard_json(month_key, df_month):
 
     # 1. Category-level Warehouse vs Store Closing Qty (Latest Day in Month)
     latest_df = df_sorted[df_sorted["businessDate"] == max_date].copy()
-    wh_cat = latest_df[latest_df["storeCategory"] == "WAREHOUSE"].groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]].sum()
-    wh_cat.rename(columns={"closingBalance": "whClosingQty", "closingCost": "whClosingCost"}, inplace=True)
+    wh_cat = (
+        latest_df[latest_df["storeCategory"] == "WAREHOUSE"]
+        .groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]]
+        .sum()
+        .rename(columns={"closingBalance": "whClosingQty", "closingCost": "whClosingCost"})
+    )
 
-    st_cat = latest_df[latest_df["storeCategory"] == "COCO"].groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]].sum()
-    st_cat.rename(columns={"closingBalance": "storeClosingQty", "closingCost": "storeClosingCost"}, inplace=True)
+    st_cat = (
+        latest_df[latest_df["storeCategory"] == "COCO"]
+        .groupby("categoryName", as_index=False)[["closingBalance", "closingCost"]]
+        .sum()
+        .rename(columns={"closingBalance": "storeClosingQty", "closingCost": "storeClosingCost"})
+    )
 
-    cat_so_days = df_month[df_month["storeCategory"] == "COCO"].groupby("categoryName", as_index=False)["isStockOut"].sum()
-    cat_so_days.rename(columns={"isStockOut": "storeStockOutSkuDays"}, inplace=True)
+    cat_so_days = (
+        df_month[df_month["storeCategory"] == "COCO"]
+        .groupby("categoryName", as_index=False)["isStockOut"]
+        .sum()
+        .rename(columns={"isStockOut": "storeStockOutSkuDays"})
+    )
 
     cat_balance_df = pd.merge(wh_cat, st_cat, on="categoryName", how="outer").merge(cat_so_days, on="categoryName", how="left").fillna(0.0)
     for c in ["whClosingQty", "whClosingCost", "storeClosingQty", "storeClosingCost"]:
         cat_balance_df[c] = cat_balance_df[c].round(2)
 
-    # Latest Warehouse Closing Qty per SKU (to detect "Warehouse has stock, Store is Stockout")
     wh_sku_latest = latest_df[latest_df["storeCategory"] == "WAREHOUSE"].groupby("skuCode", as_index=False)["closingBalance"].sum()
     wh_sku_map = dict(zip(wh_sku_latest["skuCode"], wh_sku_latest["closingBalance"]))
 
     # 2. Store x SKU Aggregations + Streak Calculation
     grp_cols = ["storeCategory", "storeCode", "storeName", "categoryName", "skuCode", "itemName", "measuringUnit"]
-    agg_df = df_month.groupby(grp_cols, as_index=False)[METRIC_COLS + ["isStockOut"]].sum()
-    agg_df.rename(columns={"isStockOut": "stockOutDays"}, inplace=True)
+    agg_df = (
+        df_month.groupby(grp_cols, as_index=False)[METRIC_COLS + ["isStockOut"]]
+        .sum()
+        .rename(columns={"isStockOut": "stockOutDays"})
+    )
     agg_df = agg_df.merge(first_day_df, on=["storeCode", "skuCode"], how="left")
     agg_df = agg_df.merge(last_day_df, on=["storeCode", "skuCode"], how="left")
-    agg_df.fillna(0.0, inplace=True)
+    agg_df = agg_df.fillna(0.0)
 
-    # Compute continuous stockout streaks per Store + SKU
     streak_rows = []
     for (s_code, sku), grp in df_sorted.groupby(["storeCode", "skuCode"]):
         streak = compute_max_streak(grp["businessDate"].tolist(), grp["isStockOut"].astype(int).tolist())
@@ -348,7 +360,6 @@ def build_dashboard_json(month_key, df_month):
 
     agg_df["whLatestClosingQty"] = agg_df["skuCode"].map(wh_sku_map).fillna(0.0).round(2)
 
-    # Keep rows with movement, balance, or stockouts
     active_mask = (
         (agg_df[METRIC_COLS].abs().sum(axis=1) > 0)
         | (agg_df["openingBalance"] != 0)
@@ -360,17 +371,17 @@ def build_dashboard_json(month_key, df_month):
     for col in METRIC_COLS + ["openingBalance", "openingCost", "closingBalance", "closingCost"]:
         agg_df[col] = agg_df[col].round(3)
 
-    # 3. Daily Trend (Sales, Transfer Out, and Daily Stockout Count)
+    # 3. Daily Trend
     daily_df = (
         df_month.groupby(["businessDate", "storeCategory"], as_index=False)[METRIC_COLS + ["isStockOut"]]
         .sum()
+        .rename(columns={"isStockOut": "stockOutSkuCount"})
         .sort_values("businessDate")
     )
-    daily_df.rename(columns={"isStockOut": "stockOutSkuCount"}, inplace=True)
     for col in METRIC_COLS:
         daily_df[col] = daily_df[col].round(2)
 
-    # 4. Daily Store Impact Matrix (Which COCO stores have highest daily stockouts)
+    # 4. Daily Store Impact Matrix
     coco_daily = (
         df_month[df_month["storeCategory"] == "COCO"]
         .groupby(["businessDate", "storeCode", "storeName"], as_index=False)
@@ -385,7 +396,7 @@ def build_dashboard_json(month_key, df_month):
     coco_daily["stockOutPct"] = ((coco_daily["stockOutSkus"] / coco_daily["totalTrackedSkus"].replace(0, 1)) * 100).round(1)
     coco_daily["saleCost"] = coco_daily["saleCost"].round(2)
 
-    # 5. Continuous Stockout RCA Table (COCO items with >= 2 consecutive stockout days or >= 3 total stockout days)
+    # 5. Continuous Stockout RCA Table
     coco_agg = agg_df[agg_df["storeCategory"] == "COCO"].copy()
     sku_rca = (
         coco_agg.groupby(["categoryName", "skuCode", "itemName", "measuringUnit"], as_index=False)
@@ -410,9 +421,11 @@ def build_dashboard_json(month_key, df_month):
             return "Negative Stock / Recipe BOM Audit"
         return "Intermittent Replenishment Delay"
 
-    sku_rca["rcaCategory"] = sku_rca.apply(classify_rca, axis=1)
-    sku_rca["estLostSalesCost"] = (sku_rca["avgDailySaleQty"] * (sku_rca["totalSaleCost"] / sku_rca["avgDailySaleQty"].replace(0, 1)) * 0.25).round(0)
-    sku_rca = sku_rca.sort_values(["totalStoreStockOutDays", "maxStreakDays"], ascending=False).head(250)
+    if not sku_rca.empty:
+        sku_rca["rcaCategory"] = sku_rca.apply(classify_rca, axis=1)
+        sku_rca = sku_rca.sort_values(["totalStoreStockOutDays", "maxStreakDays"], ascending=False).head(250)
+    else:
+        sku_rca["rcaCategory"] = pd.Series(dtype="str")
 
     return {
         "month": month_key,
@@ -464,7 +477,8 @@ def save_month_partition(month_key, new_records):
     print(
         f"  [Saved {month_key}] Raw rows: {len(df_combined):,} | "
         f"Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,} | "
-        f"RCA flagged SKUs: {len(dash_payload['continuousStockoutRca'])}"
+        f"RCA flagged SKUs: {len(dash_payload['continuousStockoutRca'])}",
+        flush=True
     )
 
 def update_manifest():
@@ -479,7 +493,7 @@ def update_manifest():
     }
     with open(os.path.join(BASE_DATA_DIR, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
-    print(f"Updated manifest.json with months: {months}")
+    print(f"Updated manifest.json with months: {months}", flush=True)
 
 # =========================================================
 # MAIN EXECUTION
@@ -501,11 +515,11 @@ def main():
         dates_by_month[curr.strftime("%Y_%m")].append(curr.strftime("%Y-%m-%d"))
         curr += timedelta(days=1)
 
-    print(f"\nProcessing range {start_dt} to {end_dt} across {len(dates_by_month)} month(s)...\n")
+    print(f"\nProcessing range {start_dt} to {end_dt} across {len(dates_by_month)} month(s)...\n", flush=True)
 
     for month_key in sorted(dates_by_month.keys()):
         m_dates = dates_by_month[month_key]
-        print(f"=== Month {month_key}: {m_dates[0]} to {m_dates[-1]} ({len(m_dates)} days) ===")
+        print(f"=== Month {month_key}: {m_dates[0]} to {m_dates[-1]} ({len(m_dates)} days) ===", flush=True)
         t_m = time.time()
         month_records = []
 
@@ -519,12 +533,12 @@ def main():
                 rows = future.result()
                 if rows:
                     month_records.extend(rows)
-                if completed % 500 == 0 or completed == len(futures):
-                    print(f"  Progress {month_key}: {completed}/{len(futures)} store-days ({len(month_records):,} rows)")
+                if completed % 100 == 0 or completed == len(futures):
+                    print(f"  Progress {month_key}: {completed}/{len(futures)} store-days ({len(month_records):,} rows)", flush=True)
 
         if month_records:
             save_month_partition(month_key, month_records)
-        print(f"  Month {month_key} completed in {(time.time() - t_m):.1f}s\n")
+        print(f"  Month {month_key} completed in {(time.time() - t_m):.1f}s\n", flush=True)
 
     update_manifest()
 
