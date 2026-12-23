@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T14:33:20.203759+05:30",
+  "updated_at": "2026-12-23T15:23:46.266670+05:30",
   "business_date": "2026-12-23",
-  "rows": 890,
+  "rows": 1197,
   "columns": [
     "Business Date",
     "branchCode",
@@ -66,6 +66,7 @@
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
+    "Savoury Menu",
     "Thickshakes"
   ],
   "category_names": [
@@ -84,6 +85,7 @@
     "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
+    "Festive Specials",
     "Frozen Bottle X Hersheys Range",
     "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
