@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T15:23:46.266670+05:30",
+  "updated_at": "2026-12-23T16:33:38.846450+05:30",
   "business_date": "2026-12-23",
-  "rows": 1197,
+  "rows": 1644,
   "columns": [
     "Business Date",
     "branchCode",
@@ -67,7 +67,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -94,10 +95,12 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
     "Muffins",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Party Combos",
