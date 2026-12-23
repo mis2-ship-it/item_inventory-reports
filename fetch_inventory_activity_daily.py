@@ -121,7 +121,7 @@ def rista_get(path, params=None, retries=3):
     return None
 
 # =========================================================
-# STEP 1: DISCOVER HELP-SHEET COCO OUTLETS & WAREHOUSES
+# STEP 1: DISCOVER ALL 82 HELP-SHEET COCO OUTLETS & WAREHOUSES
 # =========================================================
 def load_helpsheet_codes():
     try:
