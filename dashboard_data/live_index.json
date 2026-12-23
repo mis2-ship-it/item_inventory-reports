@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T20:33:49.388221+05:30",
+  "updated_at": "2026-12-23T22:34:04.140280+05:30",
   "business_date": "2026-12-23",
-  "rows": 3079,
+  "rows": 4426,
   "columns": [
     "Business Date",
     "branchCode",
@@ -109,6 +109,7 @@
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
+    "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
@@ -118,6 +119,7 @@
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Signature Mousse Cakes",
     "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
