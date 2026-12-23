@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T16:33:38.846450+05:30",
+  "updated_at": "2026-12-23T18:33:46.824402+05:30",
   "business_date": "2026-12-23",
-  "rows": 1644,
+  "rows": 2282,
   "columns": [
     "Business Date",
     "branchCode",
@@ -88,6 +88,7 @@
     "Cold Coffees",
     "Festive Specials",
     "Frozen Bottle X Hersheys Range",
+    "Fruity Bubble Teas",
     "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
