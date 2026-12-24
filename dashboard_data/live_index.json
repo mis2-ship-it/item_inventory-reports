@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T20:34:12.553956+05:30",
+  "updated_at": "2026-12-24T22:34:23.080427+05:30",
   "business_date": "2026-12-24",
-  "rows": 3940,
+  "rows": 5530,
   "columns": [
     "Business Date",
     "branchCode",
@@ -97,6 +97,7 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
