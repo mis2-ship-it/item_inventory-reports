@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T14:33:23.986086+05:30",
+  "updated_at": "2026-12-24T16:33:25.046933+05:30",
   "business_date": "2026-12-24",
-  "rows": 1078,
+  "rows": 2024,
   "columns": [
     "Business Date",
     "branchCode",
@@ -59,6 +59,7 @@
     "Ice Cream Scoops",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
+    "Ice Cream Tubs (100ml)",
     "Monster Sundaes",
     "Others",
     "Party Combos",
@@ -66,7 +67,8 @@
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -96,6 +98,7 @@
     "Mini Cakes",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
@@ -106,6 +109,7 @@
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
   ],
