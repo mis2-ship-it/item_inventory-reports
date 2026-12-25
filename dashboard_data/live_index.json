@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T10:33:08.647260+05:30",
+  "updated_at": "2026-12-25T11:16:49.014610+05:30",
   "business_date": "2026-12-25",
-  "rows": 19,
+  "rows": 92,
   "columns": [
     "Business Date",
     "branchCode",
@@ -31,37 +31,57 @@
     "Net Amount"
   ],
   "brands": [
+    "Boba Bar",
     "Frozen Bottle",
     "Lubov- Patisserie",
     "Madno"
   ],
   "regions": [
     "KA",
+    "Kerela",
+    "MH",
     "TN"
   ],
   "categories": [
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
+    "Boba Teas",
+    "Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae",
     "Hot Chocolate",
+    "Ice Cream Scoops",
     "Ice Cream Sundae Jars",
+    "Monster Sundaes",
     "Others",
+    "Refreshing Coolers",
     "Thickshakes"
   ],
   "category_names": [
     "All Day Food",
+    "All day Foods",
     "Bakery & Desserts",
     "Belgian Hot Chocolates",
+    "Belgian Waffles",
+    "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Chocolate Crack Bubble Tea",
     "Christmas Specials",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae Tubs (Serves 2)",
+    "Ice Cream Sundae Jars",
+    "Ice Creams",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
+    "Monster Sundaes",
+    "Newly Launched Iced Coffees",
+    "Pistachio Specials",
+    "Popping Boba Mocktails",
+    "Refreshing Coolers",
     "Signature Ice cream Sundaes",
+    "Thickshakes",
     "Waffles"
   ],
   "file": "live_item_level.csv"
