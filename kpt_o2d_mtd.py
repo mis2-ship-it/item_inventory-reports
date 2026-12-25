@@ -1729,7 +1729,7 @@ msg = MIMEMultipart()
 
 msg["From"] = EMAIL_USER
 msg["To"] = "ops.all@frozenbottle.in"
-msg["CC"] = "vivek@frozenbottle.in"
+msg["CC"] = "mis2@frozenbottle.in"
 
 
 msg["Subject"] = f"📊 KPT & O2D Dashboard - {fetch_date}"
