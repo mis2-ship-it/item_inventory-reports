@@ -1385,7 +1385,7 @@ msg = MIMEMultipart()
 
 msg["From"] = EMAIL_USER
 msg["To"] = "faraz@frozenbottle.in"
-msg["CC"] = "vivek@frozenbottle.in"
+msg["CC"] = "mis2@frozenbottle.in"
 
 
 msg["Subject"] = f"📊 Item Level KPT & O2D Dashboard - {fetch_date}"
