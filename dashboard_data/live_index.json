@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T12:33:23.337313+05:30",
+  "updated_at": "2026-12-26T14:33:06.863253+05:30",
   "business_date": "2026-12-26",
-  "rows": 355,
+  "rows": 1308,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,6 +43,7 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
@@ -82,6 +83,7 @@
     "Christmas Specials",
     "Classic Bubble Teas",
     "Cold Coffees",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gudbud Sundae Jars (Serves2)",
@@ -101,6 +103,7 @@
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Refreshing Coolers",
+    "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
     "Thickshakes",
     "Waffles"
