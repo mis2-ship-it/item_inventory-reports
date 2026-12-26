@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T14:33:06.863253+05:30",
+  "updated_at": "2026-12-26T16:33:33.156900+05:30",
   "business_date": "2026-12-26",
-  "rows": 1308,
+  "rows": 2456,
   "columns": [
     "Business Date",
     "branchCode",
@@ -78,6 +78,7 @@
     "Belgian Waffles",
     "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cake Dessert Jars",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
     "Christmas Specials",
@@ -86,6 +87,7 @@
     "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
+    "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
     "Ice Cream Sodas",
@@ -93,6 +95,7 @@
     "Ice Creams",
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
