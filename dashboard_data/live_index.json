@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T21:36:01.301679+05:30",
+  "updated_at": "2026-12-27T22:33:49.766332+05:30",
   "business_date": "2026-12-27",
-  "rows": 6307,
+  "rows": 7207,
   "columns": [
     "Business Date",
     "branchCode",
@@ -99,6 +99,7 @@
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
+    "Muffins",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
