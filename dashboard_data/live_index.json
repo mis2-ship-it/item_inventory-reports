@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T12:33:17.959049+05:30",
+  "updated_at": "2026-12-27T14:12:34.255016+05:30",
   "business_date": "2026-12-27",
-  "rows": 450,
+  "rows": 1265,
   "columns": [
     "Business Date",
     "branchCode",
@@ -33,6 +33,7 @@
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
+    "Lubov- Patisserie",
     "Madno"
   ],
   "regions": [
@@ -48,8 +49,10 @@
     "Boba Sundaes",
     "Boba Teas",
     "Bubble Teas",
+    "Celebration Cakes",
     "Cold Coffees",
     "Festival Specials",
+    "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae",
     "Hot Chocolate",
     "Ice Cream Cones",
@@ -61,7 +64,9 @@
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
-    "Thickshakes"
+    "Savoury Menu",
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -71,7 +76,11 @@
     "Belgian Hot Chocolates",
     "Belgian Waffles",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Celebration Cakes",
+    "Cheesecakes",
+    "Chocolate & Coffee Latte Bubble Teas",
     "Christmas Specials",
+    "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
@@ -84,12 +93,14 @@
     "Milkshake and Bubble Teas",
     "Monster Sundaes",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Refreshing Coolers",
+    "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
     "Thickshakes",
     "Waffles"
