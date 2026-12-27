@@ -31,10 +31,15 @@ EXTRA_COCO_CODES = {"610750_FB", "46094"}
 EXCLUDED_CODES = {"a", "..", "tes", "Test", "T3PLW", "DND", "DND1", "ROM"}
 
 IST = timezone(timedelta(hours=5, minutes=30))
-YESTERDAY_STR = (datetime.now(IST).date() - timedelta(days=1)).strftime("%Y-%m-%d")
+YESTERDAY = datetime.now(IST).date() - timedelta(days=1)
 
-START_DATE_STR = (os.getenv("START_DATE") or YESTERDAY_STR).strip()
-END_DATE_STR = (os.getenv("END_DATE") or START_DATE_STR).strip()
+# Date selection:
+#   - Default: fetches YESTERDAY (1 day) and merges it directly into inventory_activity_data/YYYY_MM/
+#   - Optional overrides via env vars:
+#       TARGET_DATE="2026-12-25"  -> fetches that specific single date
+#       LOOKBACK_DAYS="2"         -> fetches last N days ending yesterday (useful if a previous run was missed)
+TARGET_DATE_STR = (os.getenv("TARGET_DATE") or "").strip()
+LOOKBACK_DAYS = max(1, int((os.getenv("LOOKBACK_DAYS") or "1").strip()))
 
 BASE_DATA_DIR = "inventory_activity_data"
 os.makedirs(BASE_DATA_DIR, exist_ok=True)
@@ -137,7 +142,7 @@ def load_helpsheet_codes():
                 print(f"Loaded {len(codes)} active branch codes from Help Sheet.", flush=True)
                 return codes
     except Exception as exc:
-        print(f"Help Sheet CSV fallback to prefix list ({exc})", flush=True)
+        print(f"Help Sheet CSV fallback to prefix/code list ({exc})", flush=True)
     return set()
 
 def get_target_stores():
@@ -162,7 +167,10 @@ def get_target_stores():
         if hs_codes:
             is_coco = code_up in hs_codes
         else:
-            is_coco = any(code_up.startswith(pfx) for pfx in COCO_CODE_PREFIXES) or (code_up in EXTRA_COCO_CODES)
+            is_coco = (
+                any(code_up.startswith(pfx) for pfx in COCO_CODE_PREFIXES)
+                or (code_up in EXTRA_COCO_CODES)
+            )
 
         if is_warehouse or is_coco:
             matched_stores.append({
@@ -291,7 +299,7 @@ def fetch_store_day(store_code, store_name, category, day_str):
     return all_records
 
 # =========================================================
-# STEP 3: BUILD DASHBOARD JSON & SAVE DAILY + MONTHLY FILES
+# STEP 3: MERGE INTO MONTHLY FOLDER & REBUILD DASHBOARD JSON
 # =========================================================
 def compute_max_streak(dates_sorted, so_flags):
     max_s = cur_s = 0
@@ -382,7 +390,6 @@ def build_dashboard_json(month_key, df_month):
     max_dt_obj = datetime.strptime(max_date, "%Y-%m-%d").date()
     total_days = int(df_month["businessDate"].nunique())
 
-    # Live SKU last-sale lookup across current + prior 3 months
     last_sale_map = get_sku_last_sale_dates(BASE_DATA_DIR, month_key, df_month)
 
     df_sorted = df_month.sort_values("businessDate")
@@ -451,7 +458,7 @@ def build_dashboard_json(month_key, df_month):
     for col in METRIC_COLS + ["openingBalance", "openingCost", "closingBalance", "closingCost"]:
         agg_df[col] = agg_df[col].round(3)
 
-    # 2. Daily Trend (Sales, Transfer Out, Transfer In, Stockouts)
+    # 2. Daily Trend
     daily_df = (
         df_month.groupby(["businessDate", "storeCategory"], as_index=False)[METRIC_COLS + ["isStockOut"]]
         .sum()
@@ -487,7 +494,7 @@ def build_dashboard_json(month_key, df_month):
             "transferInSkus", "transferInQty", "transferInCost"
         ])
 
-    # 4. Latest Day (Yesterday) SKU-level Transfer Breakup for Drilldown
+    # 4. Latest Day SKU-level Transfer Breakup
     latest_tr_df = latest_df[(latest_df["Transfer Out Qty"] > 0) | (latest_df["Transfer In Qty"] > 0)].copy()
     if not latest_tr_df.empty:
         latest_sku_tr = latest_tr_df[[
@@ -502,7 +509,7 @@ def build_dashboard_json(month_key, df_month):
             "Transfer Out Qty", "Transfer Out Cost", "Transfer In Qty", "Transfer In Cost"
         ])
 
-    # 5. Exact Hourly Stockout Timeline (from firstStockOutTime HH:MM)
+    # 5. Exact Hourly Stockout Timeline
     so_time_df = df_month[
         (df_month["storeCategory"] == "COCO") & (df_month["firstStockOutTime"].str.len() >= 2)
     ].copy()
@@ -547,26 +554,25 @@ def build_dashboard_json(month_key, df_month):
         "storeSkuRows": agg_df.to_dict(orient="records")
     }
 
-def save_daily_and_update_month(month_key, new_records):
+def merge_into_monthly_partition(month_key, new_records):
+    """Upserts newly fetched day(s) directly into inventory_activity_data/YYYY_MM/ and rebuilds dashboard_agg_YYYY_MM.json."""
     month_dir = os.path.join(BASE_DATA_DIR, month_key)
-    daily_dir = os.path.join(month_dir, "daily")
-    os.makedirs(daily_dir, exist_ok=True)
-
-    df_new = order_columns(pd.json_normalize(new_records))
-
-    fetched_dates = sorted(df_new["businessDate"].unique())
-    for day_str in fetched_dates:
-        day_df = df_new[df_new["businessDate"] == day_str]
-        daily_csv_path = os.path.join(daily_dir, f"activity_{day_str}.csv")
-        day_df.to_csv(daily_csv_path, index=False)
-        print(f"  [Saved Daily] {daily_csv_path} ({len(day_df):,} rows)", flush=True)
+    os.makedirs(month_dir, exist_ok=True)
 
     raw_gz_path = os.path.join(month_dir, f"raw_activity_{month_key}.csv.gz")
     dash_json_path = os.path.join(month_dir, f"dashboard_agg_{month_key}.json")
 
+    if not new_records:
+        print(f"  No new records fetched for {month_key}; skipping merge.", flush=True)
+        return
+
+    df_new = order_columns(pd.json_normalize(new_records))
+    fetched_dates = set(df_new["businessDate"].astype(str).unique())
+
     if os.path.exists(raw_gz_path):
         df_old = pd.read_csv(raw_gz_path, compression="gzip", low_memory=False)
-        df_old = df_old[~df_old["businessDate"].isin(set(fetched_dates))]
+        # Replace only the newly fetched businessDate(s) so all prior days in the month stay intact
+        df_old = df_old[~df_old["businessDate"].astype(str).isin(fetched_dates)]
         df_combined = order_columns(pd.concat([df_old, df_new], ignore_index=True))
     else:
         df_combined = df_new
@@ -577,9 +583,12 @@ def save_daily_and_update_month(month_key, new_records):
     with open(dash_json_path, "w", encoding="utf-8") as jf:
         json.dump(dash_payload, jf, separators=(",", ":"))
 
+    coco_cnt = df_combined[df_combined["storeCategory"] == "COCO"]["storeCode"].nunique()
+    wh_cnt = df_combined[df_combined["storeCategory"] == "WAREHOUSE"]["storeCode"].nunique()
     print(
-        f"  [Updated Month {month_key}] Total raw rows: {len(df_combined):,} | "
-        f"Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,}",
+        f"  [Updated Monthly Folder {month_key}] Dates: {dash_payload['dateFrom']} to {dash_payload['dateTo']} "
+        f"({dash_payload['totalDays']}d) | Stores: {coco_cnt} COCO + {wh_cnt} WH | "
+        f"Raw rows: {len(df_combined):,} | Dashboard SKU rows: {len(dash_payload['storeSkuRows']):,}",
         flush=True
     )
 
@@ -597,6 +606,16 @@ def update_manifest():
         json.dump(manifest, f, indent=2)
     print(f"Updated manifest.json with months: {months}", flush=True)
 
+def refresh_food_cost_if_available(month_keys):
+    """Automatically rebuilds food_cost_YYYY_MM.json for updated months if build_food_cost_json.py is present."""
+    try:
+        import build_food_cost_json as fc_mod
+        hs_meta = fc_mod.load_helpsheet_meta()
+        for mk in sorted(month_keys):
+            fc_mod.build_month_food_cost(mk, hs_meta)
+    except Exception as exc:
+        print(f"Food Cost auto-refresh skipped ({exc})", flush=True)
+
 # =========================================================
 # MAIN EXECUTION
 # =========================================================
@@ -604,28 +623,31 @@ def main():
     if not API_KEY or not SECRET_KEY:
         raise RuntimeError("API_KEY and SECRET_KEY environment variables are required.")
 
-    start_dt = datetime.strptime(START_DATE_STR, "%Y-%m-%d").date()
-    end_dt = datetime.strptime(END_DATE_STR, "%Y-%m-%d").date()
-    if start_dt > end_dt:
-        raise ValueError(f"START_DATE ({start_dt}) cannot be after END_DATE ({end_dt}).")
+    if TARGET_DATE_STR:
+        target_dates = [datetime.strptime(TARGET_DATE_STR, "%Y-%m-%d").date()]
+    else:
+        target_dates = [YESTERDAY - timedelta(days=offset) for offset in range(LOOKBACK_DAYS - 1, -1, -1)]
 
     stores = get_target_stores()
 
     dates_by_month = defaultdict(list)
-    curr = start_dt
-    while curr <= end_dt:
-        dates_by_month[curr.strftime("%Y_%m")].append(curr.strftime("%Y-%m-%d"))
-        curr += timedelta(days=1)
+    for dt in target_dates:
+        dates_by_month[dt.strftime("%Y_%m")].append(dt.strftime("%Y-%m-%d"))
 
-    print(f"\nFetching day-level inventory activity: {start_dt} to {end_dt}\n", flush=True)
+    print(
+        f"\nDaily sync -> Monthly Folder update: "
+        f"{[d.strftime('%Y-%m-%d') for d in target_dates]} across {len(stores)} stores\n",
+        flush=True
+    )
 
+    updated_months = []
     for month_key in sorted(dates_by_month.keys()):
         m_dates = dates_by_month[month_key]
         t_m = time.time()
-        month_records = []
+        print(f"=== Updating Month {month_key} with date(s): {m_dates} ===", flush=True)
 
         tasks = [(s["storeCode"], s["storeName"], s["category"], d) for s in stores for d in m_dates]
-
+        month_records = []
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             futures = [executor.submit(fetch_store_day, *t) for t in tasks]
             completed = 0
@@ -635,16 +657,18 @@ def main():
                 if rows:
                     month_records.extend(rows)
                 if completed % 50 == 0 or completed == len(futures):
-                    print(f"  Progress {month_key}: {completed}/{len(futures)} store-days ({len(month_records):,} rows)", flush=True)
+                    print(
+                        f"  Progress {month_key}: {completed}/{len(futures)} store-days "
+                        f"({len(month_records):,} rows)",
+                        flush=True
+                    )
 
-        if month_records:
-            save_daily_and_update_month(month_key, month_records)
-        else:
-            print(f"  No records returned for {month_key} ({m_dates}).", flush=True)
-
-        print(f"  Completed {month_key} in {(time.time() - t_m):.1f}s\n", flush=True)
+        merge_into_monthly_partition(month_key, month_records)
+        updated_months.append(month_key)
+        print(f"  Month {month_key} updated in {(time.time() - t_m):.1f}s\n", flush=True)
 
     update_manifest()
+    refresh_food_cost_if_available(updated_months)
 
 if __name__ == "__main__":
     main()
