@@ -18090,7 +18090,7 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-22,90003-2218,Warehouse,Warehouse,201719,Final,,,2026-12-22,1.0,0.0,0.0,533.0,533.0,FB - Chennai Warehouse,121,Sugar Free Vanilla Ice-cream,Ice Cream,Gallon,54.6,54.6
 2026-12-22,90003-2218,Warehouse,Warehouse,201719,Final,,,2026-12-22,6.0,0.0,0.0,62.7,376.2,FB - Chennai Warehouse,188,Triple Cheese Sandwich,Munchies,No,96.0,96.0
 2026-12-22,90003-2218,Warehouse,Warehouse,201719,Final,,,2026-12-22,6.0,0.0,0.0,385.0,2310.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,401.1,401.1
-2026-12-22,90003-2218,Warehouse,Warehouse,202160,Final,,,2026-12-22,30.0,3000.0,0.0,17.0,510.0,FB - Chennai Warehouse,124,Tissues,Packing Materials,Pkt,71000.0,68000.0
+2026-12-22,90003-2218,Warehouse,Warehouse,202160,Cancelled,,,2026-12-22,30.0,3000.0,0.0,17.0,510.0,FB - Chennai Warehouse,124,Tissues,Packing Materials,Pkt,71000.0,68000.0
 2026-12-22,90003-2218,Warehouse,Warehouse,202244,Final,,,2026-12-22,2.0,27.0,0.0,929.25,1858.5,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,111.0,84.0
 2026-12-22,90003-2218,Warehouse,Warehouse,202244,Final,,,2026-12-22,100.0,525.0,0.0,8.93,892.5,FB - Chennai Warehouse,25,Bottle Holder,Packing Materials,No,10675.0,10150.0
 2026-12-22,90003-2218,Warehouse,Warehouse,202244,Final,,,2026-12-22,192.0,1008.0,0.0,16.52,3171.84,FB - Chennai Warehouse,26,Bottles 300 ml,Glass Bottle,No,9168.0,8160.0
@@ -20184,7 +20184,7 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,50.0,150.0,0.0,2.0,100.0,FB - MH - Mumbai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,7950.0,7800.0
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,50.0,600.0,0.0,1.0,50.0,FB - MH - Mumbai Warehouse,1,FB 250 ml  PLA Lid,Packing Materials,No,600.0,0.0
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,50.0,600.0,0.0,2.9,145.0,FB - MH - Mumbai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,2575.0,1975.0
-2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,100.0,3500.0,3000.0,6.1,610.0,FB - MH - Mumbai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1300.0,1300.0
+2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,100.0,3550.0,3000.0,6.1,610.0,FB - MH - Mumbai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1300.0,1300.0
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,100.0,350.0,0.0,4.95,495.0,FB - MH - Mumbai Warehouse,130,FB Waffle Box,Packing Materials,No,2300.0,1950.0
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,32.0,368.0,160.0,12.85,411.2,FB - MH - Mumbai Warehouse,53,Fererro Rocher,Chocolate,No,288.0,80.0
 2026-12-24,90003-2215,Warehouse,Warehouse,202515,Final,,,2026-12-26,2.0,8.0,0.0,100.0,200.0,FB - MH - Mumbai Warehouse,138,Garbage Cover,Cleaning Materials,Kg,188.312,180.312
@@ -20246,7 +20246,7 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,100.0,300.0,1000.0,3.83,383.5,FB - MH - Pune Warehouse,45,FB 200 ml cup,Packing Materials,No,1650.0,1350.0
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,100.0,200.0,200.0,2.36,236.0,FB - MH - Pune Warehouse,1,FB 250 ml  PLA Lid,Packing Materials,No,0.0,0.0
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,100.0,150.0,1000.0,4.72,472.0,FB - MH - Pune Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,125.0,25.0
-2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,200.0,350.0,0.0,9.77,1953.0,FB - MH - Pune Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1500.0,1150.0
+2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,200.0,350.0,50.0,9.77,1953.0,FB - MH - Pune Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1500.0,1150.0
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,100.0,100.0,1000.0,6.3,630.0,FB - MH - Pune Warehouse,130,FB Waffle Box,Packing Materials,No,0.0,0.0
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,140.0,210.0,0.0,23.6,3304.0,FB - MH - Pune Warehouse,56,Gudbud Jar,Glass Bottle,No,3715.0,3505.0
 2026-12-24,90003-2216,Warehouse,Warehouse,202484,Final,,,2026-12-26,1.0,2.0,0.0,367.5,367.5,FB - MH - Pune Warehouse,67,Hand gloves,Cleaning Materials,Pkt,16.0,14.0
@@ -20693,6 +20693,39 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,FZBBLR011,COCO Store,KA,202954,Final,,,2026-12-28,4.0,0.0,0.0,4.12,16.48,Lubov Store,F53,Mixed berry Mini cup Cake,FB Cafe,No,0.0,0.0
 2026-12-26,FZBBLR011,COCO Store,KA,202954,Final,,,2026-12-28,2.0,2.0,0.0,47.65,95.3,Lubov Store,F8,Tiramisu,FB Cafe,No,2.0,0.0
 2026-12-26,FZBBLR011,COCO Store,KA,202954,Final,,,2026-12-28,1.0,0.0,0.0,58.4,58.4,Lubov Store,F55,Triple Chocolate Mousse Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,1.0,0.0,0.0,170.1,170.1,Lubov Store,F1,Assorted Macaron box of 6,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,99.75,199.5,Lubov Store,F56,Black forest Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,26.25,52.5,Lubov Store,F5,Blueberry Crumble Muffin,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,4.0,5.0,0.0,10.5,42.0,Lubov Store,F50,Chocolate Mini cup Cake,FB Cafe,No,5.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,115.5,231.0,Lubov Store,F57,Chocolate Strawberry Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,137.55,275.1,Lubov Store,F9,Dark Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,30.45,60.9,Lubov Store,F4,Double Choco Chip Muffin,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,138.6,277.2,Lubov Store,F10,Double Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,28.0,140.0,0.0,24.15,676.2,Lubov Store,F19,FB DBC cake,FB Cafe,No,1022.0,882.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,4.0,5.0,0.0,12.6,50.4,Lubov Store,F51,Hazelnut Mini cup Cake,FB Cafe,No,5.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,99.75,199.5,Lubov Store,F54,Mango & Berry Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,9.45,18.9,Lubov Store,F53,Mixed berry Mini cup Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,4.0,0.0,0.0,9.45,37.8,Lubov Store,F52,Salted Caramel Mni cup Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,2.0,0.0,69.3,138.6,Lubov Store,F8,Tiramisu,FB Cafe,No,2.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202990,Final,,,2026-12-26,2.0,0.0,0.0,99.75,199.5,Lubov Store,F55,Triple Chocolate Mousse Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,2.0,0.0,0.0,104.3,208.6,Lubov Store,F1,Assorted Macaron box of 6,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,3.0,0.0,0.0,102.89,308.67,Lubov Store,F9,Dark Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,4.0,0.0,0.0,21.61,86.44,Lubov Store,F4,Double Choco Chip Muffin,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,2.0,0.0,0.0,102.52,205.04,Lubov Store,F10,Double Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,20.0,5.0,0.0,6.26,125.2,Lubov Store,F51,Hazelnut Mini cup Cake,FB Cafe,No,5.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,6.0,0.0,0.0,4.01,24.06,Lubov Store,F52,Salted Caramel Mni cup Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,202992,Final,,,2026-12-28,4.0,2.0,0.0,47.65,190.6,Lubov Store,F8,Tiramisu,FB Cafe,No,2.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,1.0,0.0,0.0,99.76,99.76,Lubov Store,F56,Black forest Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,12.0,5.0,0.0,10.5,126.0,Lubov Store,F50,Chocolate Mini cup Cake,FB Cafe,No,5.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,2.0,0.0,0.0,115.5,231.0,Lubov Store,F57,Chocolate Strawberry Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,2.0,0.0,0.0,137.55,275.1,Lubov Store,F9,Dark Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,1.0,0.0,0.0,138.6,138.6,Lubov Store,F10,Double Chocolate Pudding,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,12.0,5.0,0.0,12.6,151.2,Lubov Store,F51,Hazelnut Mini cup Cake,FB Cafe,No,5.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,1.0,0.0,0.0,99.76,99.76,Lubov Store,F54,Mango & Berry Bento Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,6.0,0.0,0.0,9.45,56.7,Lubov Store,F53,Mixed berry Mini cup Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,8.0,0.0,0.0,9.45,75.6,Lubov Store,F52,Salted Caramel Mni cup Cake,FB Cafe,No,0.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,6.0,2.0,0.0,69.3,415.8,Lubov Store,F8,Tiramisu,FB Cafe,No,2.0,0.0
+2026-12-26,FZBBLR011,COCO Store,KA,203018,Final,,,2026-12-28,1.0,0.0,0.0,99.76,99.76,Lubov Store,F55,Triple Chocolate Mousse Bento Cake,FB Cafe,No,0.0,0.0
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,1.0,0.0,0.0,460.0,460.0,FB - Chennai Warehouse,12,FB Mango +,Ice Cream,Gallon,10.5,10.5
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,10.0,0.0,0.0,677.0,6770.0,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,2.0,0.0,0.0,475.0,950.0,FB - Chennai Warehouse,21,Black Currant +,Ice Cream,Gallon,4.2,4.2
@@ -20706,6 +20739,30 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,1.0,0.0,0.0,533.0,533.0,FB - Chennai Warehouse,121,Sugar Free Vanilla Ice-cream,Ice Cream,Gallon,29.4,29.4
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,6.0,0.0,0.0,385.0,2310.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
 2026-12-26,90003-2218,Warehouse,Warehouse,202945,Final,,,2026-12-26,56.0,0.0,0.0,5.08,284.48,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,1.0,0.0,0.0,460.0,460.0,FB - Chennai Warehouse,12,FB Mango +,Ice Cream,Gallon,10.5,10.5
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,5.0,0.0,0.0,677.0,3385.0,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,1.0,0.0,0.0,475.0,475.0,FB - Chennai Warehouse,21,Black Currant +,Ice Cream,Gallon,4.2,4.2
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,12.0,0.0,0.0,52.57,630.84,FB - Chennai Warehouse,50,Cajun Paneer S/Wich,Munchies,No,12.0,12.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,112.0,0.0,0.0,7.56,846.72,FB - Chennai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,4.0,0.0,0.0,395.0,1580.0,FB - Chennai Warehouse,250,Cold Coffee Ice Cream,Ice Cream,Gallon,81.9,81.9
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,70.0,0.0,0.0,12.69,888.3,FB - Chennai Warehouse,F19,FB DBC cake,FB Cafe,No,14.0,14.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,56.0,0.0,0.0,5.63,315.28,FB - Chennai Warehouse,F23,FB Red velvet brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,8.0,0.0,0.0,375.0,3000.0,FB - Chennai Warehouse,91,Milky Special+,Ice Cream,Gallon,630.0,630.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,1.0,0.0,0.0,455.0,455.0,FB - Chennai Warehouse,112,Salted Carmel+,Ice Cream,Gallon,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,2.0,0.0,0.0,385.0,770.0,FB - Chennai Warehouse,118,Strawberry +,Ice Cream,Gallon,29.4,29.4
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,1.0,0.0,0.0,533.0,533.0,FB - Chennai Warehouse,121,Sugar Free Vanilla Ice-cream,Ice Cream,Gallon,29.4,29.4
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,4.0,0.0,0.0,385.0,1540.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
+2026-12-26,90003-2218,Warehouse,Warehouse,202974,Final,,,2026-12-29,56.0,0.0,0.0,5.08,284.48,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,5.0,0.0,0.0,677.0,3385.0,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,1.0,0.0,0.0,475.0,475.0,FB - Chennai Warehouse,21,Black Currant +,Ice Cream,Gallon,4.2,4.2
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,112.0,0.0,0.0,7.56,846.72,FB - Chennai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,3.0,0.0,0.0,395.0,1185.0,FB - Chennai Warehouse,250,Cold Coffee Ice Cream,Ice Cream,Gallon,81.9,81.9
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,70.0,0.0,0.0,5.63,394.1,FB - Chennai Warehouse,F23,FB Red velvet brownie,FB Cafe,No,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,6.0,0.0,0.0,375.0,2250.0,FB - Chennai Warehouse,91,Milky Special+,Ice Cream,Gallon,630.0,630.0
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,2.0,0.0,0.0,455.0,910.0,FB - Chennai Warehouse,112,Salted Carmel+,Ice Cream,Gallon,0.0,0.0
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,1.0,0.0,0.0,385.0,385.0,FB - Chennai Warehouse,118,Strawberry +,Ice Cream,Gallon,29.4,29.4
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,2.0,0.0,0.0,385.0,770.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
+2026-12-26,90003-2218,Warehouse,Warehouse,203019,Final,,,2026-12-29,70.0,0.0,0.0,5.08,355.6,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
 2026-12-26,90003-2214,Warehouse,Warehouse,202831,Final,,,2026-12-25,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
 2026-12-26,90003-2214,Warehouse,Warehouse,202831,Final,,,2026-12-25,200.0,0.0,0.0,3.7,740.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
 2026-12-26,90003-2214,Warehouse,Warehouse,202831,Final,,,2026-12-25,1.0,3.0,0.0,750.0,750.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,183.0,180.0
@@ -20911,6 +20968,228 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,90003-2214,Warehouse,Warehouse,202959,Final,,,2026-12-26,2.0,0.0,0.0,385.0,770.0,FB - KA- Central Warehouse E-City,118,FB Strawberry +,Ice Cream,Gallon,256.2,256.2
 2026-12-26,90003-2214,Warehouse,Warehouse,202959,Final,,,2026-12-26,12.0,0.0,0.0,385.0,4620.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
 2026-12-26,90003-2214,Warehouse,Warehouse,202959,Final,,,2026-12-26,20.0,0.0,0.0,33.69,673.8,FB - KA- Central Warehouse E-City,260,Oatmeal Base 200 gm,Munchies,Pkt,39000.0,39000.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,4.0,0.0,0.0,395.0,1580.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,1.0,0.0,0.0,477.0,477.0,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,12.0,0.0,0.0,677.0,8124.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,1.0,0.0,0.0,475.0,475.0,FB - KA- Central Warehouse E-City,21,FB Black Currant +,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,10.0,0.0,0.0,375.0,3750.0,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,2.0,0.0,0.0,455.0,910.0,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,3.0,0.0,0.0,385.0,1155.0,FB - KA- Central Warehouse E-City,118,FB Strawberry +,Ice Cream,Gallon,256.2,256.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,8.0,0.0,0.0,385.0,3080.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202960,Final,,,2026-12-29,10.0,0.0,0.0,33.69,336.9,FB - KA- Central Warehouse E-City,260,Oatmeal Base 200 gm,Munchies,Pkt,39000.0,39000.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,314.0,628.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,100.0,0.0,0.0,3.7,370.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,3.0,0.0,0.0,78.0,234.0,FB - KA- Central Warehouse E-City,11,All Purpose Glass Cleaner,Cleaning Materials,Bottle,11.0,11.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,320.0,640.0,FB - KA- Central Warehouse E-City,158,Boba Bubble Tea,Syrups,Kg,63.0,63.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,200.0,0.0,0.0,6.48,1296.0,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,240.0,192.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2592.0,2400.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,72.0,72.0,0.0,8.3,597.6,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,432.0,360.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,35.0,35.0,0.0,10.1,353.5,FB - KA- Central Warehouse E-City,27,Bottles 500 ml,Glass Bottle,No,1280.0,1245.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,300.0,200.0,0.0,1.5,450.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,123060.0,122860.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,72.0,72.0,0.0,7.8,561.6,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10476.0,10404.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,96.0,0.0,0.0,13.11,1258.56,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,568.75,1137.5,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,50.0,0.0,0.0,2.0,100.0,FB - KA- Central Warehouse E-City,46,FB 200 ML Lid,Packing Materials,No,10500.0,10500.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,50.0,0.0,0.0,2.0,100.0,FB - KA- Central Warehouse E-City,45,FB 200 ml cup,Packing Materials,No,15125.0,15125.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,50.0,0.0,0.0,2.9,145.0,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,100.0,100.0,0.0,5.3,530.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1950.0,1850.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,270.0,270.0,FB - KA- Central Warehouse E-City,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,7.0,7.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,70.0,0.0,0.0,12.95,906.5,FB - KA- Central Warehouse E-City,56,Gudbud Jar,Glass Bottle,No,665.0,665.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,190.0,190.0,FB - KA- Central Warehouse E-City,57,Gulkand,Candies,Kg,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,60.0,60.0,FB - KA- Central Warehouse E-City,66,Hair cap,Cleaning Materials,Pkt,24.0,24.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,230.0,460.0,FB - KA- Central Warehouse E-City,67,Hand gloves,Cleaning Materials,Pkt,4.0,4.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,50.0,0.0,0.0,1.9,95.0,FB - KA- Central Warehouse E-City,233,Holder Inserter,Packing Materials,No,6922.0,6922.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,4.0,0.0,0.0,19.05,76.2,FB - KA- Central Warehouse E-City,74,Jujubi,Candies,Pkt,468.0,468.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,5.0,0.0,0.0,120.0,600.0,FB - KA- Central Warehouse E-City,77,Kitchen Roll,Cleaning Materials,No,29.0,29.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,100.0,100.0,0.0,2.2,220.0,FB - KA- Central Warehouse E-City,78,Lid - Cake Jar,Packing Materials,No,59490.0,59390.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,330.0,330.0,FB - KA- Central Warehouse E-City,81,Mojito Menta Cubano,Syrups,Bottle,29.25,29.25
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,20.0,0.0,0.0,6.43,128.6,FB - KA- Central Warehouse E-City,238,Nata De coco Reg 20g Pack,Syrups,No,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,10.0,1.5,0.0,438.75,4387.5,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,90.0,88.5
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,24.0,60.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6540.0,6480.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,5.0,500.0,0.0,33.0,165.0,FB - KA- Central Warehouse E-City,166,PLA 12MM Straws,Packing Materials,Pkt,43100.0,42600.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,330.0,330.0,FB - KA- Central Warehouse E-City,97,Peach Syrup,Syrups,Bottle,24.0,24.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,10.0,100.0,0.0,25.0,250.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,150.0,50.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,1.0,0.0,0.0,755.0,755.0,FB - KA- Central Warehouse E-City,217,Pistachio Sauce,Sauce,Bottle,17.0,17.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.91,0.0,417.0,834.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,11.83,10.92
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,76.0,152.0,FB - KA- Central Warehouse E-City,122,Sumabrite Dishwash Liquid Gel,Cleaning Materials,No,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,2.0,0.0,0.0,305.0,610.0,FB - KA- Central Warehouse E-City,149,T-Shirt XL,Uniforms,No,1.0,1.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,241,Taro Mix 20 G satchet,Powder,Pkt,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202962,Final,,,2026-12-29,24.0,0.0,0.0,10.0,240.0,FB - KA- Central Warehouse E-City,132,Water Bottle,Beverages,Bottle,576.0,576.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,24.0,0.0,0.0,23.81,571.44,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,3.0,0.0,750.0,1500.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,183.0,180.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,320.0,320.0,FB - KA- Central Warehouse E-City,158,Boba Bubble Tea,Syrups,Kg,63.0,63.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,100.0,0.0,0.0,6.48,648.0,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,35.0,35.0,0.0,10.1,353.5,FB - KA- Central Warehouse E-City,27,Bottles 500 ml,Glass Bottle,No,1280.0,1245.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,2.0,0.0,265.5,531.0,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,430.0,428.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,0.0,0.0,72.0,144.0,FB - KA- Central Warehouse E-City,37,Chocolate sticks,Candies,Tin,12540.0,12540.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,30.0,0.0,0.0,13.11,393.3,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,568.75,568.75,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,238.1,238.1,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,3.0,0.0,0.0,285.71,857.13,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,150.0,100.0,0.0,5.3,795.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1950.0,1850.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,100.0,100.0,0.0,3.5,350.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8466.0,8366.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,70.0,0.0,0.0,12.95,906.5,FB - KA- Central Warehouse E-City,56,Gudbud Jar,Glass Bottle,No,665.0,665.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,445.0,445.0,FB - KA- Central Warehouse E-City,68,Hazelnut Chocolate Filling,Fillings,Kg,32.0,32.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.75,0.0,330.0,330.0,FB - KA- Central Warehouse E-City,58,Hazelnut Syrups,Syrups,Bottle,42.0,41.25
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,5.0,0.0,0.0,107.14,535.7,FB - KA- Central Warehouse E-City,249,Hershey's Creamy Milk Bar 90gm,Chocolate,No,14.0,14.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,140.0,140.0,FB - KA- Central Warehouse E-City,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,1.0,0.0,154.62,309.24,FB - KA- Central Warehouse E-City,76,Kit Kat Flakes,Chocolate,Pkt,45.25,44.25
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,82,Madno 200 ml Cup,Madno Packaging,No,4500.0,4500.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,83,Madno 200 ml Lid,Madno Packaging,No,3700.0,3700.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,50.0,0.0,0.0,7.0,350.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,4.0,1.5,0.0,438.75,1755.0,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,90.0,88.5
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,24.0,60.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6540.0,6480.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,100.0,0.0,25.0,50.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,150.0,50.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,2.0,0.0,0.0,284.0,568.0,FB - KA- Central Warehouse E-City,98,Pista Plain,Dry fruits,Pkt,0.2,0.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,50.0,50.0,FB - KA- Central Warehouse E-City,113,Softcare Handwash,Cleaning Materials,No,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,3.0,1000.0,0.0,50.0,150.0,FB - KA- Central Warehouse E-City,111,Spoon 160mm Big,Packing Materials,Pkt,17200.0,16200.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202964,Final,,,2026-12-26,1.0,0.0,0.0,72.0,72.0,FB - KA- Central Warehouse E-City,120,Strawberry sticks,Candies,Tin,6600.0,6600.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,3.0,0.0,0.0,314.0,942.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,78.0,78.0,FB - KA- Central Warehouse E-City,11,All Purpose Glass Cleaner,Cleaning Materials,Bottle,11.0,11.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,3.0,0.0,750.0,750.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,183.0,180.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,3.0,0.0,0.0,320.0,960.0,FB - KA- Central Warehouse E-City,158,Boba Bubble Tea,Syrups,Kg,63.0,63.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,300.0,0.0,0.0,6.48,1944.0,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,480.0,192.0,0.0,7.3,3504.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2592.0,2400.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,72.0,72.0,0.0,8.3,597.6,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,432.0,360.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,70.0,35.0,0.0,10.1,707.0,FB - KA- Central Warehouse E-City,27,Bottles 500 ml,Glass Bottle,No,1280.0,1245.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,500.0,200.0,0.0,1.5,750.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,123060.0,122860.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,72.0,72.0,0.0,7.8,561.6,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10476.0,10404.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,616.35,616.35,FB - KA- Central Warehouse E-City,30,Caramel sauce,Sauce,Bottle,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,4.0,2.0,0.0,265.5,1062.0,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,430.0,428.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,95.0,0.0,0.0,13.11,1245.45,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,5.0,0.0,0.0,568.75,2843.75,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,122.0,122.0,FB - KA- Central Warehouse E-City,41,Crew Floor Cleaner -Floral 1 ltr,Cleaning Materials,Bottle,8.0,8.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,238.1,238.1,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,285.71,285.71,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,46,FB 200 ML Lid,Packing Materials,No,10500.0,10500.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,150.0,0.0,0.0,2.0,300.0,FB - KA- Central Warehouse E-City,45,FB 200 ml cup,Packing Materials,No,15125.0,15125.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,100.0,0.0,0.0,1.0,100.0,FB - KA- Central Warehouse E-City,1,FB 250 ml  PLA Lid,Packing Materials,No,6400.0,6400.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,100.0,0.0,0.0,2.9,290.0,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,250.0,100.0,0.0,5.3,1325.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1950.0,1850.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,100.0,100.0,0.0,3.5,350.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8466.0,8366.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,64.0,0.0,0.0,13.0,832.0,FB - KA- Central Warehouse E-City,53,Fererro Rocher,Chocolate,No,784.0,784.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,270.0,270.0,FB - KA- Central Warehouse E-City,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,7.0,7.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,105.0,0.0,0.0,12.95,1359.75,FB - KA- Central Warehouse E-City,56,Gudbud Jar,Glass Bottle,No,665.0,665.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,190.0,190.0,FB - KA- Central Warehouse E-City,57,Gulkand,Candies,Kg,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,2.0,0.0,0.0,230.0,460.0,FB - KA- Central Warehouse E-City,67,Hand gloves,Cleaning Materials,Pkt,4.0,4.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,445.0,445.0,FB - KA- Central Warehouse E-City,68,Hazelnut Chocolate Filling,Fillings,Kg,32.0,32.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,140.0,140.0,FB - KA- Central Warehouse E-City,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,47.43,47.43,FB - KA- Central Warehouse E-City,75,Kismiss Golden,Dry fruits,Pkt,0.4,0.4
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,5.0,1.0,0.0,154.62,773.1,FB - KA- Central Warehouse E-City,76,Kit Kat Flakes,Chocolate,Pkt,45.25,44.25
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,3.0,0.0,0.0,120.0,360.0,FB - KA- Central Warehouse E-City,77,Kitchen Roll,Cleaning Materials,No,29.0,29.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,200.0,100.0,0.0,2.2,440.0,FB - KA- Central Warehouse E-City,78,Lid - Cake Jar,Packing Materials,No,59490.0,59390.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,150.0,0.0,0.0,2.0,300.0,FB - KA- Central Warehouse E-City,82,Madno 200 ml Cup,Madno Packaging,No,4500.0,4500.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,150.0,0.0,0.0,2.0,300.0,FB - KA- Central Warehouse E-City,83,Madno 200 ml Lid,Madno Packaging,No,3700.0,3700.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,100.0,0.0,0.0,5.2,520.0,FB - KA- Central Warehouse E-City,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,1800.0,1800.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,160.0,0.0,0.0,9.75,1560.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,250.0,0.0,0.0,7.0,1750.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,495.0,495.0,FB - KA- Central Warehouse E-City,90,Manager Shirt,Uniforms,No,77.0,77.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,2.0,0.91,0.0,402.0,804.0,FB - KA- Central Warehouse E-City,80,Mixed Berry,Puree,Bottle,79.17,78.26
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,5.0,1.5,0.0,438.75,2193.75,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,90.0,88.5
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,24.0,60.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6540.0,6480.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,4.0,500.0,0.0,33.0,132.0,FB - KA- Central Warehouse E-City,166,PLA 12MM Straws,Packing Materials,Pkt,43100.0,42600.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,3.0,100.0,0.0,25.0,75.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,150.0,50.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,60.0,20.0,0.0,7.0,420.0,FB - KA- Central Warehouse E-City,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1560.0,1540.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,60.0,20.0,0.0,7.0,420.0,FB - KA- Central Warehouse E-City,235,Popping Boba (Mango ) 20g Pack,Syrups,No,2760.0,2740.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,10.0,5.0,0.0,32.0,320.0,FB - KA- Central Warehouse E-City,106,Printer rolls,Accessories,No,257.0,252.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,55.0,55.0,FB - KA- Central Warehouse E-City,109,Room Freshner,Cleaning Materials,No,43.0,43.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,4.0,1000.0,0.0,50.0,200.0,FB - KA- Central Warehouse E-City,111,Spoon 160mm Big,Packing Materials,Pkt,17200.0,16200.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,3.0,0.91,0.0,417.0,1251.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,11.83,10.92
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,76.0,76.0,FB - KA- Central Warehouse E-City,122,Sumabrite Dishwash Liquid Gel,Cleaning Materials,No,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,241,Taro Mix 20 G satchet,Powder,Pkt,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,20.0,400.0,0.0,13.5,270.0,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,81360.0,80960.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,1.0,0.0,0.0,285.71,285.71,FB - KA- Central Warehouse E-City,133,White Chocolate Filling,Fillings,Kg,1.0,1.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202966,Final,,,2026-12-30,2.0,0.0,0.0,188.1,376.2,FB - KA- Central Warehouse E-City,134,White chocolate chips,Chocolate,Pkt,1.5,1.5
+2026-12-26,90003-2214,Warehouse,Warehouse,202975,Final,,,2026-12-26,3.0,0.0,0.0,519.75,1559.26,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,202975,Final,,,2026-12-26,15.0,0.0,0.0,845.25,12678.76,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202975,Final,,,2026-12-26,15.0,0.0,0.0,532.35,7985.26,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-26,90003-2214,Warehouse,Warehouse,202977,Final,,,2026-12-26,5.0,0.0,0.0,652.05,3260.26,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202982,Final,,,2026-12-26,2.0,0.0,0.0,519.75,1039.5,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,202982,Final,,,2026-12-26,5.0,0.0,0.0,639.45,3197.26,FB - KA- Central Warehouse E-City,21,FB Black Currant +,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202982,Final,,,2026-12-26,5.0,0.0,0.0,532.35,2661.76,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,4.0,0.0,0.0,637.35,2549.4,FB - KA- Central Warehouse E-City,12,FB Mango +,Ice Cream,Gallon,144.9,144.9
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,30.0,0.0,0.0,519.75,15592.5,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,2.0,0.0,0.0,740.25,1480.5,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,26.0,0.0,0.0,845.25,21976.5,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,5.0,0.0,0.0,639.45,3197.26,FB - KA- Central Warehouse E-City,21,FB Black Currant +,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,1.0,0.0,0.0,782.26,782.26,FB - KA- Central Warehouse E-City,121,FB Low-N-Lite Vanilla+,Ice Cream,Gallon,149.1,149.1
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,13.0,0.0,0.0,532.35,6920.56,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,5.0,0.0,0.0,804.3,4021.5,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,5.0,0.0,0.0,509.25,2546.26,FB - KA- Central Warehouse E-City,118,FB Strawberry +,Ice Cream,Gallon,256.2,256.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,15.0,0.0,0.0,652.05,9780.76,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202997,Final,,,2026-12-29,20.0,0.0,0.0,39.25,784.98,FB - KA- Central Warehouse E-City,215,Strawberry Pulp,Frozen,Pkt,31200.0,31200.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,1.0,0.0,0.0,460.0,460.0,FB - KA- Central Warehouse E-City,12,FB Mango +,Ice Cream,Gallon,144.9,144.9
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,2.0,0.0,0.0,395.0,790.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,1.0,0.0,0.0,477.0,477.0,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,9.0,0.0,0.0,677.0,6093.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,1.0,0.0,0.0,475.0,475.0,FB - KA- Central Warehouse E-City,21,FB Black Currant +,Ice Cream,Gallon,119.7,119.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,2.0,0.0,0.0,533.0,1066.0,FB - KA- Central Warehouse E-City,121,FB Low-N-Lite Vanilla+,Ice Cream,Gallon,149.1,149.1
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,1.0,0.0,0.0,455.0,455.0,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-26,90003-2214,Warehouse,Warehouse,202998,Final,,,2026-12-29,5.0,0.0,0.0,385.0,1925.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,150.0,0.0,0.0,8.93,1338.76,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,200.0,200.0,0.0,2.95,590.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,123060.0,122860.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,4.0,2.0,0.0,351.75,1407.0,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,430.0,428.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,4.0,0.0,0.0,698.25,2793.0,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,200.0,0.0,0.0,2.36,472.0,FB - KA- Central Warehouse E-City,1,FB 250 ml  PLA Lid,Packing Materials,No,6400.0,6400.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,300.0,0.0,0.0,4.72,1416.0,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,200.0,100.0,0.0,9.77,1953.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1950.0,1850.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,200.0,100.0,0.0,6.3,1260.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8466.0,8366.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,366.46,366.46,FB - KA- Central Warehouse E-City,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,7.0,7.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.75,0.0,420.0,420.0,FB - KA- Central Warehouse E-City,58,Hazelnut Syrups,Syrups,Bottle,42.0,41.25
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,250.0,0.0,0.0,7.08,1770.0,FB - KA- Central Warehouse E-City,152,Ice Gel Pack,Packing Materials,No,1000.0,1000.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,189.0,189.0,FB - KA- Central Warehouse E-City,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,20.0,0.0,0.0,9.45,189.0,FB - KA- Central Warehouse E-City,243,Nata D coco 20g Strawberry,Syrups,No,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,420.0,420.0,FB - KA- Central Warehouse E-City,97,Peach Syrup,Syrups,Bottle,24.0,24.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,951.3,951.3,FB - KA- Central Warehouse E-City,217,Pistachio Sauce,Sauce,Bottle,17.0,17.0
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,178.5,178.5,FB - KA- Central Warehouse E-City,110,Rose,Syrups,Bottle,37.5,37.5
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,2.0,0.91,0.0,523.95,1047.9,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,11.83,10.92
+2026-12-26,90003-2214,Warehouse,Warehouse,202999,Final,,,2026-12-28,1.0,0.0,0.0,420.0,420.0,FB - KA- Central Warehouse E-City,129,Watermelon,Syrups,Bottle,19.5,19.5
+2026-12-26,90003-2214,Warehouse,Warehouse,203008,Final,,,2026-12-28,15.0,0.0,0.0,52.7,790.5,FB - KA- Central Warehouse E-City,50,Cajun Paneer S/Wich,Munchies,No,165.0,165.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203008,Final,,,2026-12-28,5.0,0.0,0.0,395.0,1975.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-26,90003-2214,Warehouse,Warehouse,203008,Final,,,2026-12-28,5.0,0.0,0.0,677.0,3385.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-26,90003-2214,Warehouse,Warehouse,203008,Final,,,2026-12-28,5.0,0.0,0.0,385.0,1925.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-26,90003-2214,Warehouse,Warehouse,203008,Final,,,2026-12-28,15.0,0.0,0.0,62.7,940.5,FB - KA- Central Warehouse E-City,188,Triple Cheese Sandwich,Munchies,No,120.0,120.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,3.0,0.0,0.0,314.0,942.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,100.0,0.0,0.0,3.7,370.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,3.0,3.0,0.0,750.0,2250.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,183.0,180.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,240.0,192.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2592.0,2400.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,72.0,72.0,0.0,8.3,597.6,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,432.0,360.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,500.0,200.0,0.0,1.5,750.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,123060.0,122860.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,385.0,770.0,FB - KA- Central Warehouse E-City,16,Butterscotch Sauce,Syrups,Bottle,44.0,44.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,1.0,0.0,0.0,223.81,223.81,FB - KA- Central Warehouse E-City,29,Butterscotch crunchies,Cookies,Kg,2.0,2.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,72.0,144.0,FB - KA- Central Warehouse E-City,37,Chocolate sticks,Candies,Tin,12540.0,12540.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,100.0,0.0,0.0,13.11,1311.0,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,568.75,1137.5,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,1.0,0.0,0.0,238.1,238.1,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,4.0,0.0,0.0,285.71,1142.84,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,50.0,0.0,0.0,2.9,145.0,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,200.0,100.0,0.0,5.3,1060.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1950.0,1850.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,100.0,100.0,0.0,3.5,350.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8466.0,8366.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,5.0,0.0,0.0,230.0,1150.0,FB - KA- Central Warehouse E-City,67,Hand gloves,Cleaning Materials,Pkt,4.0,4.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,1.0,0.0,0.0,140.0,140.0,FB - KA- Central Warehouse E-City,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,47.43,94.86,FB - KA- Central Warehouse E-City,75,Kismiss Golden,Dry fruits,Pkt,0.4,0.4
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,4.0,1.0,0.0,154.62,618.48,FB - KA- Central Warehouse E-City,76,Kit Kat Flakes,Chocolate,Pkt,45.25,44.25
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,200.0,100.0,0.0,2.2,440.0,FB - KA- Central Warehouse E-City,78,Lid - Cake Jar,Packing Materials,No,59490.0,59390.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,100.0,0.0,0.0,5.2,520.0,FB - KA- Central Warehouse E-City,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,1800.0,1800.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,300.0,0.0,0.0,7.0,2100.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,242,Matcha Mix 20 G Satchet,Powder,No,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,10.0,1.5,0.0,438.75,4387.5,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,90.0,88.5
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,24.0,60.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6540.0,6480.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,5.0,100.0,0.0,25.0,125.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,150.0,50.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,4.0,0.0,0.0,284.0,1136.0,FB - KA- Central Warehouse E-City,98,Pista Plain,Dry fruits,Pkt,0.2,0.2
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,1.0,0.0,0.0,755.0,755.0,FB - KA- Central Warehouse E-City,217,Pistachio Sauce,Sauce,Bottle,17.0,17.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,10.0,1000.0,0.0,50.0,500.0,FB - KA- Central Warehouse E-City,111,Spoon 160mm Big,Packing Materials,Pkt,17200.0,16200.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,72.0,144.0,FB - KA- Central Warehouse E-City,120,Strawberry sticks,Candies,Tin,6600.0,6600.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,76.0,152.0,FB - KA- Central Warehouse E-City,122,Sumabrite Dishwash Liquid Gel,Cleaning Materials,No,5.0,5.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,305.0,610.0,FB - KA- Central Warehouse E-City,147,T-Shirt Medium,Uniforms,No,0.0,0.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,25.0,400.0,0.0,13.5,337.5,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,81360.0,80960.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,24.0,0.0,0.0,10.0,240.0,FB - KA- Central Warehouse E-City,132,Water Bottle,Beverages,Bottle,576.0,576.0
+2026-12-26,90003-2214,Warehouse,Warehouse,203011,Final,,,2026-12-29,2.0,0.0,0.0,188.1,376.2,FB - KA- Central Warehouse E-City,134,White chocolate chips,Chocolate,Pkt,1.5,1.5
 2026-12-26,90003-2215,Warehouse,Warehouse,202858,Final,,,2026-12-28,6.0,14.7,0.0,570.0,3420.0,FB - MH - Mumbai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,464.1,449.4
 2026-12-26,90003-2215,Warehouse,Warehouse,202858,Final,,,2026-12-28,2.0,2.1,2.1,440.0,880.0,FB - MH - Mumbai Warehouse,21,Black Currant +,Ice Cream,Gallon,0.0,0.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202858,Final,,,2026-12-28,140.0,98.0,5600.0,7.56,1058.4,FB - MH - Mumbai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,10.0,5512.0
@@ -20961,7 +21240,7 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,0.0,0.0,2.0,100.0,FB - MH - Mumbai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,7800.0,7800.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,0.0,0.0,1.0,50.0,FB - MH - Mumbai Warehouse,1,FB 250 ml  PLA Lid,Packing Materials,No,0.0,0.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,1000.0,0.0,2.9,145.0,FB - MH - Mumbai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,1975.0,975.0
-2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,400.0,3500.0,3000.0,6.1,2440.0,FB - MH - Mumbai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1300.0,800.0
+2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,400.0,3550.0,3000.0,6.1,2440.0,FB - MH - Mumbai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,1300.0,750.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,80.0,0.0,0.0,12.85,1028.0,FB - MH - Mumbai Warehouse,53,Fererro Rocher,Chocolate,No,80.0,80.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,1.0,0.0,0.0,75.0,75.0,FB - MH - Mumbai Warehouse,66,Hair cap,Cleaning Materials,Pkt,37.0,37.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,2.0,0.0,0.0,235.6,471.2,FB - MH - Mumbai Warehouse,247,Hershey's Cocoa Spread 350gm,Fillings,Bottle,0.0,0.0
@@ -20970,8 +21249,8 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,6.0,42.0,70.0,154.87,929.22,FB - MH - Mumbai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,22.5,50.5
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,2.0,0.0,0.0,136.0,272.0,FB - MH - Mumbai Warehouse,77,Kitchen Roll,Cleaning Materials,No,0.0,0.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,1200.0,0.0,2.0,100.0,FB - MH - Mumbai Warehouse,83,Madno 200 ml  Lid,Madno Packaging,No,2525.0,1325.0
-2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,1200.0,0.0,2.0,100.0,FB - MH - Mumbai Warehouse,82,Madno 200 ml Cup,Madno Packaging,No,1775.0,575.0
-2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,0.0,0.0,5.2,260.0,FB - MH - Mumbai Warehouse,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,3000.0,3000.0
+2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,1250.0,0.0,2.0,100.0,FB - MH - Mumbai Warehouse,82,Madno 200 ml Cup,Madno Packaging,No,1775.0,525.0
+2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,50.0,200.0,0.0,5.2,260.0,FB - MH - Mumbai Warehouse,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,3000.0,2800.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,80.0,0.0,0.0,9.75,780.0,FB - MH - Mumbai Warehouse,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,3132.0,3132.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,400.0,3000.0,5900.0,7.0,2800.0,FB - MH - Mumbai Warehouse,88,Madno Holder,Madno Packaging,No,2370.0,5270.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,1.0,0.0,0.0,402.0,402.0,FB - MH - Mumbai Warehouse,80,Mixed Berry,Puree,Bottle,26.39,26.39
@@ -20982,3 +21261,510 @@ Date,Branch Code,Location Type,Region,Indent Number,Status,From Branch,To Branch
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,40.0,0.0,0.0,7.0,280.0,FB - MH - Mumbai Warehouse,236,Popping Boba (Strawberry ) 20g Pack,Syrups,No,50.0,50.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,5.0,0.0,0.0,50.0,250.0,FB - MH - Mumbai Warehouse,111,Spoon 160mm Big,Packing Materials,Pkt,32400.0,32400.0
 2026-12-26,90003-2215,Warehouse,Warehouse,202918,Final,,,2026-12-26,1.0,0.0,0.0,417.0,417.0,FB - MH - Mumbai Warehouse,119,Strawberry Puree,Puree,Bottle,0.0,0.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,2.0,0.0,10.0,58.4,116.8,Lubov Store,F56,Black forest Bento Cake,FB Cafe,No,0.0,10.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,6.0,12.0,25.0,18.14,108.84,Lubov Store,F5,Blueberry Crumble Muffin,FB Cafe,No,0.0,13.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,1.0,0.0,9.0,70.57,70.57,Lubov Store,F57,Chocolate Strawberry Bento Cake,FB Cafe,No,0.0,9.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,6.0,12.0,33.0,21.61,129.66,Lubov Store,F4,Double Choco Chip Muffin,FB Cafe,No,0.0,21.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,2.0,0.0,12.0,102.52,205.04,Lubov Store,F10,Double Chocolate Pudding,FB Cafe,No,0.0,12.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,50.0,0.0,70.0,1.75,87.5,Lubov Store,D154,Lubov Tray,Packing Materials,No,0.0,70.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,2.0,0.0,9.0,52.09,104.18,Lubov Store,F54,Mango & Berry Bento Cake,FB Cafe,No,0.0,9.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,6.0,0.0,31.0,47.65,285.9,Lubov Store,F8,Tiramisu,FB Cafe,No,0.0,31.0
+2026-12-27,FZBBLR011,COCO Store,KA,203028,Final,,,2026-12-30,2.0,0.0,10.0,58.4,116.8,Lubov Store,F55,Triple Chocolate Mousse Bento Cake,FB Cafe,No,0.0,10.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,4.0,0.0,0.0,677.0,2708.0,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,42.0,0.0,0.0,7.56,317.52,FB - Chennai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,1.0,0.0,0.0,395.0,395.0,FB - Chennai Warehouse,250,Cold Coffee Ice Cream,Ice Cream,Gallon,81.9,81.9
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,42.0,0.0,0.0,12.69,532.98,FB - Chennai Warehouse,F19,FB DBC cake,FB Cafe,No,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,56.0,0.0,0.0,5.63,315.28,FB - Chennai Warehouse,F23,FB Red velvet brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,4.0,0.0,0.0,375.0,1500.0,FB - Chennai Warehouse,91,Milky Special+,Ice Cream,Gallon,630.0,630.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,1.0,0.0,0.0,455.0,455.0,FB - Chennai Warehouse,112,Salted Carmel+,Ice Cream,Gallon,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,1.0,0.0,0.0,385.0,385.0,FB - Chennai Warehouse,118,Strawberry +,Ice Cream,Gallon,29.4,29.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,1.0,0.0,0.0,533.0,533.0,FB - Chennai Warehouse,121,Sugar Free Vanilla Ice-cream,Ice Cream,Gallon,29.4,29.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,2.0,0.0,0.0,385.0,770.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203089,Final,,,2026-12-27,56.0,0.0,0.0,5.08,284.48,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,2.0,0.0,0.0,314.0,628.0,FB - Chennai Warehouse,2,2M Dark Confection,Chocolate,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,3.0,0.0,0.0,750.0,2250.0,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,186.0,186.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,2.0,0.0,0.0,320.0,640.0,FB - Chennai Warehouse,158,Boba Bubble Tea,Syrups,Kg,92.0,92.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,50.0,0.0,0.0,6.05,302.5,FB - Chennai Warehouse,25,Bottle Holder,Packing Materials,No,3850.0,3850.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,72.0,0.0,0.0,8.3,597.6,FB - Chennai Warehouse,15,Bottles 350 ml,Glass Bottle,No,8496.0,8496.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,35.0,0.0,0.0,10.1,353.5,FB - Chennai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3290.0,3290.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,300.0,0.0,0.0,1.5,450.0,FB - Chennai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,11550.0,11550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,1.0,0.0,0.0,385.0,385.0,FB - Chennai Warehouse,16,Butterscotch Sauce,Syrups,Bottle,22.0,22.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,50.0,0.0,0.0,13.11,655.5,FB - Chennai Warehouse,39,Classic Maggi Masala,Munchies,Pkt,766.0,766.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,4.0,0.0,0.0,285.71,1142.84,FB - Chennai Warehouse,44,Dark Chocolate Filling,Fillings,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,200.0,0.0,0.0,2.0,400.0,FB - Chennai Warehouse,45,FB 200 ml cup,Packing Materials,No,2900.0,2900.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,2.0,200.0,FB - Chennai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,1600.0,1600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,25.0,0.0,0.0,2.9,72.5,FB - Chennai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,2050.0,2050.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,5.3,530.0,FB - Chennai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,3550.0,3550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,32.0,0.0,0.0,13.0,416.0,FB - Chennai Warehouse,53,Fererro Rocher,Chocolate,No,336.0,336.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,35.0,0.0,0.0,12.95,453.25,FB - Chennai Warehouse,56,Gudbud Jar,Glass Bottle,No,6335.0,6335.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,4.0,0.0,0.0,154.87,619.48,FB - Chennai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,80.25,80.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,2.0,200.0,FB - Chennai Warehouse,83,Madno 200 ml  Lid,Madno Packaging,No,50.0,50.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,2.0,200.0,FB - Chennai Warehouse,82,Madno 200 ml Cup,Madno Packaging,No,1475.0,1475.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,50.0,0.0,0.0,7.0,350.0,FB - Chennai Warehouse,88,Madno Holder,Madno Packaging,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,3.5,350.0,FB - Chennai Warehouse,89,Madno Waffle Box,Madno Packaging,No,1025.0,1025.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,4.0,0.0,0.0,438.75,1755.0,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,5.0,0.0,0.0,54.0,270.0,FB - Chennai Warehouse,111,Spoon 160mm Big,Packing Materials,Pkt,19600.0,19600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,20.0,0.0,0.0,17.0,340.0,FB - Chennai Warehouse,124,Tissues,Packing Materials,Pkt,58100.0,58100.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,100.0,0.0,0.0,3.5,350.0,FB - Chennai Warehouse,130,Waffle Box,Packing Materials,No,950.0,950.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203098,Final,,,2026-12-27,1.0,0.0,0.0,285.71,285.71,FB - Chennai Warehouse,133,White Chocolate Filling,Fillings,Kg,29.0,29.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,5.0,0.0,0.0,314.0,1570.0,FB - Chennai Warehouse,2,2M Dark Confection,Chocolate,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,2.0,0.0,0.0,750.0,1500.0,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,186.0,186.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,72.0,0.0,0.0,8.3,597.6,FB - Chennai Warehouse,15,Bottles 350 ml,Glass Bottle,No,8496.0,8496.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,35.0,0.0,0.0,10.1,353.5,FB - Chennai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3290.0,3290.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,5.0,0.0,0.0,265.5,1327.5,FB - Chennai Warehouse,31,Chocolate sauce,Sauce,Pkt,264.0,264.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,40.0,0.0,0.0,13.11,524.4,FB - Chennai Warehouse,39,Classic Maggi Masala,Munchies,Pkt,766.0,766.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,2.0,0.0,0.0,212.0,424.0,FB - Chennai Warehouse,43,Dark Choco chips,Cookies,Pkt,17.0,17.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,2.0,0.0,0.0,125.0,250.0,FB - Chennai Warehouse,138,Garbage Cover,Cleaning Materials,Kg,6.0,6.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,2.0,0.0,0.0,240.0,480.0,FB - Chennai Warehouse,67,Hand gloves,Cleaning Materials,Pkt,48.0,48.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,3.0,0.0,0.0,330.0,990.0,FB - Chennai Warehouse,58,Hazelnut Syrups,Syrups,Bottle,61.5,61.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,525.0,0.0,0.0,1.81,950.25,FB - Chennai Warehouse,72,Ice cream Cone,Others,No,240.0,240.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,2.0,0.0,0.0,19.05,38.1,FB - Chennai Warehouse,74,Jujubi,Candies,Pkt,756.0,756.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,1.0,0.0,0.0,140.0,140.0,FB - Chennai Warehouse,77,Kitchen Roll,Cleaning Materials,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,300.0,0.0,0.0,2.6,780.0,FB - Chennai Warehouse,78,Lid - Cake Jar,Packing Materials,No,8700.0,8700.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,200.0,0.0,0.0,2.0,400.0,FB - Chennai Warehouse,82,Madno 200 ml Cup,Madno Packaging,No,1475.0,1475.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,50.0,0.0,0.0,9.75,487.5,FB - Chennai Warehouse,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,3090.0,3090.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,1.0,0.0,0.0,352.0,352.0,FB - Chennai Warehouse,142,Mango Syrups,Syrups,Ltr,41.0,41.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,8.0,0.0,0.0,438.75,3510.0,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,1.0,0.0,0.0,755.0,755.0,FB - Chennai Warehouse,217,Pistachio Sauce,Sauce,Bottle,17.0,17.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,5.0,0.0,0.0,43.0,215.0,FB - Chennai Warehouse,106,Printer rolls,Accessories,No,57.0,57.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,3.0,0.0,0.0,192.0,576.0,FB - Chennai Warehouse,107,Pump Black Sauce 30ml,Accessories,No,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,10.0,0.0,0.0,54.0,540.0,FB - Chennai Warehouse,111,Spoon 160mm Big,Packing Materials,Pkt,19600.0,19600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,20.0,0.0,0.0,17.0,340.0,FB - Chennai Warehouse,124,Tissues,Packing Materials,Pkt,58100.0,58100.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203105,Final,,,2026-12-28,200.0,0.0,0.0,3.5,700.0,FB - Chennai Warehouse,130,Waffle Box,Packing Materials,No,950.0,950.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,6.0,0.0,0.0,378.0,2268.0,FB - Chennai Warehouse,2,2M Dark Confection,Chocolate,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,100.0,0.0,0.0,5.07,507.4,FB - Chennai Warehouse,10,82 MM Lugs Cap,Packing Materials,No,6600.0,6600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,929.25,3717.0,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,186.0,186.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,5.0,0.0,0.0,393.75,1968.75,FB - Chennai Warehouse,158,Boba Bubble Tea,Syrups,Kg,92.0,92.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,400.0,0.0,0.0,8.93,3570.0,FB - Chennai Warehouse,25,Bottle Holder,Packing Materials,No,3850.0,3850.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,720.0,0.0,0.0,16.52,11894.4,FB - Chennai Warehouse,26,Bottles 300 ml,Glass Bottle,No,26208.0,26208.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,360.0,0.0,0.0,16.52,5947.2,FB - Chennai Warehouse,15,Bottles 350 ml,Glass Bottle,No,8496.0,8496.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,175.0,0.0,0.0,16.52,2891.0,FB - Chennai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3290.0,3290.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,800.0,0.0,0.0,2.95,2360.0,FB - Chennai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,11550.0,11550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,5.0,0.0,0.0,120.75,603.75,FB - Chennai Warehouse,D166,Brown Sugar,Powder,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,3.0,0.0,0.0,462.0,1386.0,FB - Chennai Warehouse,16,Butterscotch Sauce,Syrups,Bottle,22.0,22.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,235.0,470.0,FB - Chennai Warehouse,29,Butterscotch crunchies,Cookies,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,432.0,0.0,0.0,14.16,6117.12,FB - Chennai Warehouse,33,Cake Jar,Glass Bottle,No,8838.0,8838.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,12.0,0.0,0.0,351.75,4221.0,FB - Chennai Warehouse,31,Chocolate sauce,Sauce,Pkt,264.0,264.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,78.75,787.5,FB - Chennai Warehouse,37,Chocolate sticks,Candies,Tin,600.0,600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,3.0,0.0,0.0,682.5,2047.5,FB - Chennai Warehouse,40,Coco powder Prm,Powder,Pkt,1.25,1.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,352.8,3528.0,FB - Chennai Warehouse,43,Dark Choco chips,Cookies,Pkt,17.0,17.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,509.0,2035.99,FB - Chennai Warehouse,44,Dark Chocolate Filling,Fillings,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,500.0,0.0,0.0,3.83,1917.5,FB - Chennai Warehouse,45,FB 200 ml cup,Packing Materials,No,2900.0,2900.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,200.0,0.0,0.0,3.83,767.0,FB - Chennai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,1600.0,1600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,300.0,0.0,0.0,4.72,1416.0,FB - Chennai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,2050.0,2050.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,240.0,0.0,0.0,14.7,3528.0,FB - Chennai Warehouse,53,Fererro Rocher,Chocolate,No,336.0,336.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,366.45,732.9,FB - Chennai Warehouse,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,91.0,91.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,188.8,1888.0,FB - Chennai Warehouse,138,Garbage Cover,Cleaning Materials,Kg,6.0,6.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,210.0,0.0,0.0,23.6,4956.0,FB - Chennai Warehouse,56,Gudbud Jar,Glass Bottle,No,6335.0,6335.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,229.95,459.9,FB - Chennai Warehouse,57,Gulkand,Candies,Kg,18.0,18.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,413.0,1652.0,FB - Chennai Warehouse,67,Hand gloves,Cleaning Materials,Pkt,48.0,48.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,577.5,2310.0,FB - Chennai Warehouse,68,Hazelnut Chocolate Filling,Fillings,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,420.0,1680.0,FB - Chennai Warehouse,58,Hazelnut Syrups,Syrups,Bottle,61.5,61.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,189.0,378.0,FB - Chennai Warehouse,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,24.15,241.5,FB - Chennai Warehouse,74,Jujubi,Candies,Pkt,756.0,756.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,15.0,0.0,0.0,183.75,2756.25,FB - Chennai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,80.25,80.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,342.2,684.4,FB - Chennai Warehouse,77,Kitchen Roll,Cleaning Materials,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,700.0,0.0,0.0,3.72,2601.9,FB - Chennai Warehouse,78,Lid - Cake Jar,Packing Materials,No,8700.0,8700.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,1.0,0.0,0.0,488.25,488.25,FB - Chennai Warehouse,142,Mango Syrups,Syrups,Ltr,41.0,41.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,30.0,0.0,0.0,24.28,728.28,FB - Chennai Warehouse,242,Matcha Mix 20 G Satchet,Powder,No,450.0,450.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,6.0,0.0,0.0,630.0,3780.0,FB - Chennai Warehouse,80,Mixed Berry,Puree,Bottle,47.0,47.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,40.0,0.0,0.0,603.75,24150.0,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,47.25,472.5,FB - Chennai Warehouse,102,Peri Peri Masala (Maggi),Spices,Pkt,11000.0,11000.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,5.0,0.0,0.0,346.5,1732.5,FB - Chennai Warehouse,98,Pista Flakes,Dry fruits,Pkt,7.8,7.8
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,60.0,0.0,0.0,11.55,693.0,FB - Chennai Warehouse,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1460.0,1460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,60.0,0.0,0.0,11.55,693.0,FB - Chennai Warehouse,235,Popping Boba (Mango ) 20g Pack,Syrups,No,1200.0,1200.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,73.16,731.6,FB - Chennai Warehouse,106,Printer rolls,Accessories,No,57.0,57.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,488.25,976.5,FB - Chennai Warehouse,143,Saffron cream,Syrups,Ltr,32.0,32.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,6.0,0.0,0.0,630.0,3780.0,FB - Chennai Warehouse,119,Strawberry Puree,Puree,Bottle,30.0,30.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,78.75,787.5,FB - Chennai Warehouse,120,Strawberry sticks,Candies,Tin,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,400.0,0.0,0.0,9.77,3906.0,FB - Chennai Warehouse,123,Sundae Cup Holder,Packing Materials,No,3550.0,3550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,4.0,0.0,0.0,576.45,2305.8,FB - Chennai Warehouse,149,T-Shirt XL,Uniforms,No,5.0,5.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,30.0,0.0,0.0,24.28,728.28,FB - Chennai Warehouse,241,Taro Mix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,20.0,0.0,0.0,24.28,485.52,FB - Chennai Warehouse,240,Thai Tea Premix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,200.0,0.0,0.0,6.3,1260.0,FB - Chennai Warehouse,130,Waffle Box,Packing Materials,No,950.0,950.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,2.0,0.0,0.0,400.0,800.0,FB - Chennai Warehouse,133,White Chocolate Filling,Fillings,Kg,29.0,29.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203140,Final,,,2026-12-27,10.0,0.0,0.0,241.5,2415.0,FB - Chennai Warehouse,134,White chocolate chips,Chocolate,Pkt,14.5,14.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,314.0,314.0,FB - Chennai Warehouse,2,2M Dark Confection,Chocolate,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,48.0,0.0,0.0,23.21,1114.08,FB - Chennai Warehouse,141,7Up Soft Drink,Beverages,Bottle,630.0,630.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,3.0,0.0,0.0,750.0,2250.0,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,186.0,186.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,2.0,0.0,0.0,320.0,640.0,FB - Chennai Warehouse,158,Boba Bubble Tea,Syrups,Kg,92.0,92.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,480.0,0.0,0.0,7.3,3504.0,FB - Chennai Warehouse,26,Bottles 300 ml,Glass Bottle,No,26208.0,26208.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,35.0,0.0,0.0,10.1,353.5,FB - Chennai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3290.0,3290.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,600.0,0.0,0.0,1.5,900.0,FB - Chennai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,11550.0,11550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,95.0,95.0,FB - Chennai Warehouse,D166,Brown Sugar,Powder,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,385.0,385.0,FB - Chennai Warehouse,16,Butterscotch Sauce,Syrups,Bottle,22.0,22.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,72.0,0.0,0.0,7.8,561.6,FB - Chennai Warehouse,33,Cake Jar,Glass Bottle,No,8838.0,8838.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,2.0,0.0,0.0,285.71,571.42,FB - Chennai Warehouse,44,Dark Chocolate Filling,Fillings,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,100.0,0.0,0.0,5.3,530.0,FB - Chennai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,3550.0,3550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,32.0,0.0,0.0,13.0,416.0,FB - Chennai Warehouse,53,Fererro Rocher,Chocolate,No,336.0,336.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,443.0,443.0,FB - Chennai Warehouse,68,Hazelnut Chocolate Filling,Fillings,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,4.0,0.0,0.0,330.0,1320.0,FB - Chennai Warehouse,58,Hazelnut Syrups,Syrups,Bottle,61.5,61.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,3.0,0.0,0.0,154.87,464.61,FB - Chennai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,80.25,80.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,140.0,140.0,FB - Chennai Warehouse,77,Kitchen Roll,Cleaning Materials,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,100.0,0.0,0.0,2.0,200.0,FB - Chennai Warehouse,82,Madno 200 ml Cup,Madno Packaging,No,1475.0,1475.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,100.0,0.0,0.0,5.2,520.0,FB - Chennai Warehouse,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,1200.0,1200.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,50.0,0.0,0.0,9.75,487.5,FB - Chennai Warehouse,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,3090.0,3090.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,50.0,0.0,0.0,7.0,350.0,FB - Chennai Warehouse,88,Madno Holder,Madno Packaging,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,100.0,0.0,0.0,3.5,350.0,FB - Chennai Warehouse,89,Madno Waffle Box,Madno Packaging,No,1025.0,1025.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,20.0,0.0,0.0,19.12,382.4,FB - Chennai Warehouse,242,Matcha Mix 20 G Satchet,Powder,No,450.0,450.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,1052.0,1052.0,FB - Chennai Warehouse,93,Nescafe Gold Coffee powder,Powder,Bottle,2.2,2.2
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,6.0,0.0,0.0,438.75,2632.5,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,284.0,284.0,FB - Chennai Warehouse,98,Pista Flakes,Dry fruits,Pkt,7.8,7.8
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,60.0,0.0,0.0,7.0,420.0,FB - Chennai Warehouse,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1460.0,1460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,40.0,0.0,0.0,7.0,280.0,FB - Chennai Warehouse,235,Popping Boba (Mango ) 20g Pack,Syrups,No,1200.0,1200.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,4.0,0.0,0.0,43.0,172.0,FB - Chennai Warehouse,106,Printer rolls,Accessories,No,57.0,57.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,3.0,0.0,0.0,480.0,1440.0,FB - Chennai Warehouse,119,Strawberry Puree,Puree,Bottle,30.0,30.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,20.0,0.0,0.0,19.12,382.4,FB - Chennai Warehouse,241,Taro Mix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,10.0,0.0,0.0,19.12,191.2,FB - Chennai Warehouse,240,Thai Tea Premix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203141,Final,,,2026-12-29,1.0,0.0,0.0,140.0,140.0,FB - Chennai Warehouse,134,White chocolate chips,Chocolate,Pkt,14.5,14.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,6.0,0.0,0.0,378.0,2268.0,FB - Chennai Warehouse,2,2M Dark Confection,Chocolate,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,100.0,0.0,0.0,5.07,507.4,FB - Chennai Warehouse,10,82 MM Lugs Cap,Packing Materials,No,6600.0,6600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,4.0,0.0,0.0,929.25,3717.0,FB - Chennai Warehouse,20,Belgium Waffle Mix Powder,Powder,Pkt,186.0,186.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,393.75,3937.5,FB - Chennai Warehouse,158,Boba Bubble Tea,Syrups,Kg,92.0,92.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,400.0,0.0,0.0,8.93,3570.0,FB - Chennai Warehouse,25,Bottle Holder,Packing Materials,No,3850.0,3850.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,480.0,0.0,0.0,16.52,7929.6,FB - Chennai Warehouse,26,Bottles 300 ml,Glass Bottle,No,26208.0,26208.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,360.0,0.0,0.0,16.52,5947.2,FB - Chennai Warehouse,15,Bottles 350 ml,Glass Bottle,No,8496.0,8496.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,175.0,0.0,0.0,16.52,2891.0,FB - Chennai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3290.0,3290.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,800.0,0.0,0.0,2.95,2360.0,FB - Chennai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,11550.0,11550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,5.0,0.0,0.0,120.75,603.75,FB - Chennai Warehouse,D166,Brown Sugar,Powder,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,3.0,0.0,0.0,462.0,1386.0,FB - Chennai Warehouse,16,Butterscotch Sauce,Syrups,Bottle,22.0,22.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,235.0,470.0,FB - Chennai Warehouse,29,Butterscotch crunchies,Cookies,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,432.0,0.0,0.0,14.16,6117.12,FB - Chennai Warehouse,33,Cake Jar,Glass Bottle,No,8838.0,8838.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,12.0,0.0,0.0,351.75,4221.0,FB - Chennai Warehouse,31,Chocolate sauce,Sauce,Pkt,264.0,264.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,78.75,787.5,FB - Chennai Warehouse,37,Chocolate sticks,Candies,Tin,600.0,600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,3.0,0.0,0.0,682.5,2047.5,FB - Chennai Warehouse,40,Coco powder Prm,Powder,Pkt,1.25,1.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,352.8,3528.0,FB - Chennai Warehouse,43,Dark Choco chips,Cookies,Pkt,17.0,17.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,4.0,0.0,0.0,509.0,2035.99,FB - Chennai Warehouse,44,Dark Chocolate Filling,Fillings,Kg,16.0,16.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,700.0,0.0,0.0,3.83,2684.5,FB - Chennai Warehouse,45,FB 200 ml cup,Packing Materials,No,2900.0,2900.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,300.0,0.0,0.0,3.83,1150.5,FB - Chennai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,1600.0,1600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,200.0,0.0,0.0,4.72,944.0,FB - Chennai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,2050.0,2050.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,240.0,0.0,0.0,14.7,3528.0,FB - Chennai Warehouse,53,Fererro Rocher,Chocolate,No,336.0,336.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,366.45,732.9,FB - Chennai Warehouse,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,91.0,91.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,188.8,1888.0,FB - Chennai Warehouse,138,Garbage Cover,Cleaning Materials,Kg,6.0,6.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,210.0,0.0,0.0,23.6,4956.0,FB - Chennai Warehouse,56,Gudbud Jar,Glass Bottle,No,6335.0,6335.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,229.95,459.9,FB - Chennai Warehouse,57,Gulkand,Candies,Kg,18.0,18.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,413.0,826.0,FB - Chennai Warehouse,67,Hand gloves,Cleaning Materials,Pkt,48.0,48.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,4.0,0.0,0.0,577.5,2310.0,FB - Chennai Warehouse,68,Hazelnut Chocolate Filling,Fillings,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,3.0,0.0,0.0,420.0,1260.0,FB - Chennai Warehouse,58,Hazelnut Syrups,Syrups,Bottle,61.5,61.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,4.0,0.0,0.0,189.0,756.0,FB - Chennai Warehouse,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,24.15,241.5,FB - Chennai Warehouse,74,Jujubi,Candies,Pkt,756.0,756.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,15.0,0.0,0.0,183.75,2756.25,FB - Chennai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,80.25,80.25
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,342.2,684.4,FB - Chennai Warehouse,77,Kitchen Roll,Cleaning Materials,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,700.0,0.0,0.0,3.72,2601.9,FB - Chennai Warehouse,78,Lid - Cake Jar,Packing Materials,No,8700.0,8700.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,30.0,0.0,0.0,24.28,728.28,FB - Chennai Warehouse,242,Matcha Mix 20 G Satchet,Powder,No,450.0,450.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,6.0,0.0,0.0,630.0,3780.0,FB - Chennai Warehouse,80,Mixed Berry,Puree,Bottle,47.0,47.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,6.0,0.0,0.0,420.0,2520.0,FB - Chennai Warehouse,81,Mojito Menta Cubano,Syrups,Bottle,9.75,9.75
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,40.0,0.0,0.0,603.75,24150.0,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,47.25,472.5,FB - Chennai Warehouse,102,Peri Peri Masala (Maggi),Spices,Pkt,11000.0,11000.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,5.0,0.0,0.0,346.5,1732.5,FB - Chennai Warehouse,98,Pista Flakes,Dry fruits,Pkt,7.8,7.8
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,60.0,0.0,0.0,11.55,693.0,FB - Chennai Warehouse,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1460.0,1460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,60.0,0.0,0.0,11.55,693.0,FB - Chennai Warehouse,235,Popping Boba (Mango ) 20g Pack,Syrups,No,1200.0,1200.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,10.0,0.0,0.0,73.16,731.6,FB - Chennai Warehouse,106,Printer rolls,Accessories,No,57.0,57.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,1.0,0.0,0.0,488.25,488.25,FB - Chennai Warehouse,143,Saffron cream,Syrups,Ltr,32.0,32.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,6.0,0.0,0.0,630.0,3780.0,FB - Chennai Warehouse,119,Strawberry Puree,Puree,Bottle,30.0,30.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,5.0,0.0,0.0,78.75,393.75,FB - Chennai Warehouse,120,Strawberry sticks,Candies,Tin,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,400.0,0.0,0.0,9.77,3906.0,FB - Chennai Warehouse,123,Sundae Cup Holder,Packing Materials,No,3550.0,3550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,4.0,0.0,0.0,576.45,2305.8,FB - Chennai Warehouse,149,T-Shirt XL,Uniforms,No,5.0,5.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,30.0,0.0,0.0,24.28,728.28,FB - Chennai Warehouse,241,Taro Mix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,30.0,0.0,0.0,24.28,728.28,FB - Chennai Warehouse,240,Thai Tea Premix 20 G satchet,Powder,Pkt,460.0,460.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,200.0,0.0,0.0,6.3,1260.0,FB - Chennai Warehouse,130,Waffle Box,Packing Materials,No,950.0,950.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,2.0,0.0,0.0,400.0,800.0,FB - Chennai Warehouse,133,White Chocolate Filling,Fillings,Kg,29.0,29.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203142,Final,,,2026-12-27,5.0,0.0,0.0,241.5,1207.5,FB - Chennai Warehouse,134,White chocolate chips,Chocolate,Pkt,14.5,14.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,2.0,0.0,0.0,637.35,1274.7,FB - Chennai Warehouse,12,FB Mango +,Ice Cream,Gallon,10.5,10.5
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,2.0,0.0,0.0,740.25,1480.5,FB - Chennai Warehouse,13,Anjeer (Dry Fruit)+,Ice Cream,Gallon,27.3,27.3
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,5.0,0.0,0.0,845.25,4226.26,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,1.0,0.0,0.0,639.46,639.46,FB - Chennai Warehouse,21,Black Currant +,Ice Cream,Gallon,4.2,4.2
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,70.0,0.0,0.0,15.23,1065.76,FB - Chennai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,2.0,0.0,0.0,519.75,1039.5,FB - Chennai Warehouse,250,Cold Coffee Ice Cream,Ice Cream,Gallon,81.9,81.9
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,70.0,0.0,0.0,17.85,1249.5,FB - Chennai Warehouse,F23,FB Red velvet brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,10.0,0.0,0.0,532.35,5323.5,FB - Chennai Warehouse,91,Milky Special+,Ice Cream,Gallon,630.0,630.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,2.0,0.0,0.0,804.3,1608.6,FB - Chennai Warehouse,112,Salted Carmel+,Ice Cream,Gallon,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,1.0,0.0,0.0,509.26,509.26,FB - Chennai Warehouse,118,Strawberry +,Ice Cream,Gallon,29.4,29.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,3.0,0.0,0.0,652.05,1956.16,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203143,Final,,,2026-12-27,70.0,0.0,0.0,15.23,1065.76,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,2.0,0.0,0.0,477.0,954.0,FB - Chennai Warehouse,13,Anjeer (Dry Fruit)+,Ice Cream,Gallon,27.3,27.3
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,10.0,0.0,0.0,677.0,6770.0,FB - Chennai Warehouse,19,Belgium Chocolate+,Ice Cream,Gallon,8.4,8.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,112.0,0.0,0.0,7.56,846.72,FB - Chennai Warehouse,F18,Choco Nut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,10.0,0.0,0.0,395.0,3950.0,FB - Chennai Warehouse,250,Cold Coffee Ice Cream,Ice Cream,Gallon,81.9,81.9
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,42.0,0.0,0.0,12.69,532.98,FB - Chennai Warehouse,F19,FB DBC cake,FB Cafe,No,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,28.0,0.0,0.0,5.63,157.64,FB - Chennai Warehouse,F23,FB Red velvet brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,10.0,0.0,0.0,385.0,3850.0,FB - Chennai Warehouse,128,Vanilla+,Ice Cream,Gallon,197.4,197.4
+2026-12-27,90003-2218,Warehouse,Warehouse,203146,Final,,,2026-12-30,42.0,0.0,0.0,5.08,213.36,FB - Chennai Warehouse,F24,Walnut Brownie,FB Cafe,No,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,100.0,0.0,0.0,5.07,507.4,FB - Chennai Warehouse,10,82 MM Lugs Cap,Packing Materials,No,6600.0,6600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,100.0,0.0,0.0,2.95,295.0,FB - Chennai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,11550.0,11550.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,1.0,0.0,0.0,235.01,235.01,FB - Chennai Warehouse,29,Butterscotch crunchies,Cookies,Kg,14.0,14.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,1.0,0.0,0.0,78.76,78.76,FB - Chennai Warehouse,37,Chocolate sticks,Candies,Tin,600.0,600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,50.0,0.0,0.0,3.84,191.76,FB - Chennai Warehouse,46,FB 200ml Cup Lid,Packing Materials,No,1600.0,1600.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,200.0,0.0,0.0,2.36,472.0,FB - Chennai Warehouse,1,FB 250 ml  PLA Lid,Packing Materials,No,3100.0,3100.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,100.0,0.0,0.0,3.72,371.7,FB - Chennai Warehouse,78,Lid - Cake Jar,Packing Materials,No,8700.0,8700.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,5.0,0.0,0.0,603.75,3018.76,FB - Chennai Warehouse,95,Nutts,Dry fruits,Pkt,0.0,0.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,2.0,0.0,0.0,88.5,177.0,FB - Chennai Warehouse,166,PLA 12MM Straws,Packing Materials,Pkt,16200.0,16200.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,5.0,0.0,0.0,47.25,236.26,FB - Chennai Warehouse,102,Peri Peri Masala (Maggi),Spices,Pkt,11000.0,11000.0
+2026-12-27,90003-2218,Warehouse,Warehouse,203148,Final,,,2026-12-27,50.0,0.0,0.0,9.77,488.26,FB - Chennai Warehouse,123,Sundae Cup Holder,Packing Materials,No,3550.0,3550.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,314.0,314.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,24.0,0.0,0.0,23.81,571.44,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,3.7,370.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,78.0,78.0,FB - KA- Central Warehouse E-City,11,All Purpose Glass Cleaner,Cleaning Materials,Bottle,11.0,11.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,750.0,750.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,180.0,180.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,320.0,320.0,FB - KA- Central Warehouse E-City,158,Boba Bubble Tea,Syrups,Kg,63.0,63.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,6.48,648.0,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,240.0,0.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2400.0,2400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,72.0,0.0,0.0,8.3,597.6,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,360.0,360.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,35.0,0.0,0.0,10.1,353.5,FB - KA- Central Warehouse E-City,27,Bottles 500 ml,Glass Bottle,No,1245.0,1245.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,200.0,0.0,0.0,1.5,300.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,122860.0,122860.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,95.0,95.0,FB - KA- Central Warehouse E-City,D166,Brown Sugar,Powder,Kg,66.0,66.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,385.0,385.0,FB - KA- Central Warehouse E-City,16,Butterscotch Sauce,Syrups,Bottle,44.0,44.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,223.81,223.81,FB - KA- Central Warehouse E-City,29,Butterscotch crunchies,Cookies,Kg,2.0,2.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,72.0,0.0,0.0,7.8,561.6,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10404.0,10404.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,616.35,616.35,FB - KA- Central Warehouse E-City,30,Caramel sauce,Sauce,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,2.0,0.0,0.0,265.5,531.0,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,428.0,428.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,122.0,122.0,FB - KA- Central Warehouse E-City,41,Crew Floor Cleaner -Floral 1 ltr,Cleaning Materials,Bottle,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,238.1,238.1,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,285.71,285.71,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,45,FB 200 ml cup,Packing Materials,No,15125.0,15125.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,1.0,100.0,FB - KA- Central Warehouse E-City,1,FB 250 ml  PLA Lid,Packing Materials,No,6400.0,6400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,50.0,0.0,0.0,2.9,145.0,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,150.0,0.0,0.0,5.3,795.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1850.0,1850.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8366.0,8366.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,16.0,0.0,0.0,13.0,208.0,FB - KA- Central Warehouse E-City,53,Fererro Rocher,Chocolate,No,784.0,784.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,35.0,0.0,0.0,12.95,453.25,FB - KA- Central Warehouse E-City,56,Gudbud Jar,Glass Bottle,No,665.0,665.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,60.0,60.0,FB - KA- Central Warehouse E-City,66,Hair cap,Cleaning Materials,Pkt,24.0,24.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,230.0,230.0,FB - KA- Central Warehouse E-City,67,Hand gloves,Cleaning Materials,Pkt,4.0,4.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,330.0,330.0,FB - KA- Central Warehouse E-City,58,Hazelnut Syrups,Syrups,Bottle,41.25,41.25
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,140.0,140.0,FB - KA- Central Warehouse E-City,73,Jelly,Candies,Kg,2.0,2.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,47.43,47.43,FB - KA- Central Warehouse E-City,75,Kismiss Golden,Dry fruits,Pkt,0.4,0.4
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,2.2,220.0,FB - KA- Central Warehouse E-City,78,Lid - Cake Jar,Packing Materials,No,59390.0,59390.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,80.0,0.0,0.0,9.75,780.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,100.0,0.0,0.0,7.0,700.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,5.0,0.0,0.0,19.12,95.6,FB - KA- Central Warehouse E-City,242,Matcha Mix 20 G Satchet,Powder,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,1.0,0.0,0.0,402.0,402.0,FB - KA- Central Warehouse E-City,80,Mixed Berry,Puree,Bottle,78.26,78.26
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,3.0,0.0,0.0,438.75,1316.25,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,88.5,88.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,24.0,0.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6480.0,6480.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,4.0,0.0,0.0,33.0,132.0,FB - KA- Central Warehouse E-City,166,PLA 12MM Straws,Packing Materials,Pkt,42600.0,42600.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,20.0,0.0,0.0,7.0,140.0,FB - KA- Central Warehouse E-City,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1540.0,1540.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,20.0,0.0,0.0,7.0,140.0,FB - KA- Central Warehouse E-City,235,Popping Boba (Mango ) 20g Pack,Syrups,No,2740.0,2740.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,4.0,0.0,0.0,50.0,200.0,FB - KA- Central Warehouse E-City,111,Spoon 160mm Big,Packing Materials,Pkt,16200.0,16200.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,2.0,0.0,0.0,417.0,834.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,10.92,10.92
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,5.0,0.0,0.0,19.12,95.6,FB - KA- Central Warehouse E-City,241,Taro Mix 20 G satchet,Powder,Pkt,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203032,Final,,,2026-12-29,20.0,0.0,0.0,13.5,270.0,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,80960.0,80960.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,4.0,0.0,0.0,460.0,1840.0,FB - KA- Central Warehouse E-City,12,FB Mango +,Ice Cream,Gallon,144.9,144.9
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,5.0,0.0,0.0,395.0,1975.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,4.0,0.0,0.0,477.0,1908.0,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,15.0,0.0,0.0,677.0,10155.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,2.0,0.0,0.0,475.0,950.0,FB - KA- Central Warehouse E-City,21,FB Black Currant +,Ice Cream,Gallon,119.7,119.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,4.0,0.0,0.0,533.0,2132.0,FB - KA- Central Warehouse E-City,121,FB Low-N-Lite Vanilla+,Ice Cream,Gallon,149.1,149.1
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,15.0,0.0,0.0,375.0,5625.0,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,4.0,0.0,0.0,455.0,1820.0,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,2.0,0.0,0.0,385.0,770.0,FB - KA- Central Warehouse E-City,118,FB Strawberry +,Ice Cream,Gallon,256.2,256.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203048,Final,,,2026-12-30,10.0,0.0,0.0,385.0,3850.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,314.0,314.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,100.0,0.0,0.0,3.7,370.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,78.0,78.0,FB - KA- Central Warehouse E-City,11,All Purpose Glass Cleaner,Cleaning Materials,Bottle,11.0,11.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,750.0,750.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,180.0,180.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,240.0,0.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2400.0,2400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,144.0,0.0,0.0,8.3,1195.2,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,360.0,360.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,70.0,0.0,0.0,10.1,707.0,FB - KA- Central Warehouse E-City,27,Bottles 500 ml,Glass Bottle,No,1245.0,1245.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,300.0,0.0,0.0,1.5,450.0,FB - KA- Central Warehouse E-City,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,122860.0,122860.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,385.0,385.0,FB - KA- Central Warehouse E-City,16,Butterscotch Sauce,Syrups,Bottle,44.0,44.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,144.0,0.0,0.0,7.8,1123.2,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10404.0,10404.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,285.71,285.71,FB - KA- Central Warehouse E-City,253,Choco Filling (Milk),Fillings,Kg,1.0,1.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,5.0,0.0,0.0,265.5,1327.5,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,428.0,428.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,72.0,72.0,FB - KA- Central Warehouse E-City,37,Chocolate sticks,Candies,Tin,12540.0,12540.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,96.0,0.0,0.0,13.11,1258.56,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,568.75,568.75,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,238.1,476.2,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,285.71,285.71,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,50.0,0.0,0.0,2.0,100.0,FB - KA- Central Warehouse E-City,46,FB 200 ML Lid,Packing Materials,No,10500.0,10500.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,50.0,0.0,0.0,2.0,100.0,FB - KA- Central Warehouse E-City,45,FB 200 ml cup,Packing Materials,No,15125.0,15125.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,200.0,0.0,0.0,5.3,1060.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1850.0,1850.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8366.0,8366.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,32.0,0.0,0.0,13.0,416.0,FB - KA- Central Warehouse E-City,53,Fererro Rocher,Chocolate,No,784.0,784.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,35.0,0.0,0.0,12.95,453.25,FB - KA- Central Warehouse E-City,56,Gudbud Jar,Glass Bottle,No,665.0,665.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,230.0,230.0,FB - KA- Central Warehouse E-City,67,Hand gloves,Cleaning Materials,Pkt,4.0,4.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,445.0,445.0,FB - KA- Central Warehouse E-City,68,Hazelnut Chocolate Filling,Fillings,Kg,32.0,32.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,330.0,660.0,FB - KA- Central Warehouse E-City,58,Hazelnut Syrups,Syrups,Bottle,41.25,41.25
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,120.0,240.0,FB - KA- Central Warehouse E-City,77,Kitchen Roll,Cleaning Materials,No,29.0,29.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,82,Madno 200 ml Cup,Madno Packaging,No,4500.0,4500.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,83,Madno 200 ml Lid,Madno Packaging,No,3700.0,3700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,50.0,0.0,0.0,5.2,260.0,FB - KA- Central Warehouse E-City,86,Madno 350ml  Pl:Glass & Lid,Madno Packaging,No,1800.0,1800.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,160.0,0.0,0.0,9.75,1560.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,200.0,0.0,0.0,7.0,1400.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,402.0,402.0,FB - KA- Central Warehouse E-City,80,Mixed Berry,Puree,Bottle,78.26,78.26
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,10.0,0.0,0.0,438.75,4387.5,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,88.5,88.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,28.0,0.0,0.0,33.69,943.32,FB - KA- Central Warehouse E-City,260,Oatmeal Base 200 gm,Munchies,Pkt,39000.0,39000.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,12.0,0.0,0.0,8.1,97.14,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6480.0,6480.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,10.0,0.0,0.0,33.0,330.0,FB - KA- Central Warehouse E-City,166,PLA 12MM Straws,Packing Materials,Pkt,42600.0,42600.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,25.0,50.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,50.0,50.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,10.0,0.0,0.0,32.0,320.0,FB - KA- Central Warehouse E-City,106,Printer rolls,Accessories,No,252.0,252.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,1.0,0.0,0.0,417.0,417.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,10.92,10.92
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,305.0,610.0,FB - KA- Central Warehouse E-City,147,T-Shirt Medium,Uniforms,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,30.0,0.0,0.0,13.5,405.0,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,80960.0,80960.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203049,Final,,,2026-12-30,2.0,0.0,0.0,188.1,376.2,FB - KA- Central Warehouse E-City,134,White chocolate chips,Chocolate,Pkt,1.5,1.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,1.0,0.0,0.0,314.0,314.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,3.7,740.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,3.0,0.0,0.0,750.0,2250.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,180.0,180.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,6.48,1296.0,FB - KA- Central Warehouse E-City,25,Bottle Holder,Packing Materials,No,5625.0,5625.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,240.0,0.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2400.0,2400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,144.0,0.0,0.0,8.3,1195.2,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,360.0,360.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,144.0,0.0,0.0,7.8,1123.2,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10404.0,10404.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,5.0,0.0,0.0,265.5,1327.5,FB - KA- Central Warehouse E-City,31,Chocolate sauce,Sauce,Pkt,428.0,428.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,96.0,0.0,0.0,13.11,1258.56,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,4.0,0.0,0.0,238.1,952.4,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,8.0,0.0,0.0,285.71,2285.68,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,5.3,1060.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1850.0,1850.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,150.0,0.0,0.0,3.5,525.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8366.0,8366.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,1.0,0.0,0.0,276.19,276.19,FB - KA- Central Warehouse E-City,156,Fancy Strands,Chocolate,Kg,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,64.0,0.0,0.0,13.0,832.0,FB - KA- Central Warehouse E-City,53,Fererro Rocher,Chocolate,No,784.0,784.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,10.0,0.0,0.0,107.14,1071.4,FB - KA- Central Warehouse E-City,249,Hershey's Creamy Milk Bar 90gm,Chocolate,No,14.0,14.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,4.0,0.0,0.0,19.05,76.2,FB - KA- Central Warehouse E-City,74,Jujubi,Candies,Pkt,468.0,468.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,4.0,0.0,0.0,47.43,189.72,FB - KA- Central Warehouse E-City,75,Kismiss Golden,Dry fruits,Pkt,0.4,0.4
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,6.0,0.0,0.0,154.62,927.72,FB - KA- Central Warehouse E-City,76,Kit Kat Flakes,Chocolate,Pkt,44.25,44.25
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,120.0,240.0,FB - KA- Central Warehouse E-City,77,Kitchen Roll,Cleaning Materials,No,29.0,29.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,2.2,440.0,FB - KA- Central Warehouse E-City,78,Lid - Cake Jar,Packing Materials,No,59390.0,59390.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,83,Madno 200 ml Lid,Madno Packaging,No,3700.0,3700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,160.0,0.0,0.0,9.75,1560.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,7.0,1400.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,200.0,0.0,0.0,3.5,700.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,402.0,804.0,FB - KA- Central Warehouse E-City,80,Mixed Berry,Puree,Bottle,78.26,78.26
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,20.0,0.0,0.0,6.43,128.6,FB - KA- Central Warehouse E-City,243,Nata D coco 20g Strawberry,Syrups,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,60.0,0.0,0.0,6.43,385.8,FB - KA- Central Warehouse E-City,238,Nata De coco Reg 20g Pack,Syrups,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,12.0,0.0,0.0,438.75,5265.0,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,88.5,88.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,24.0,0.0,0.0,8.1,194.28,FB - KA- Central Warehouse E-City,96,Oreo cookie,Cookies,Pkt,6480.0,6480.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,5.0,0.0,0.0,25.0,125.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,50.0,50.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,5.0,0.0,0.0,284.0,1420.0,FB - KA- Central Warehouse E-City,98,Pista Plain,Dry fruits,Pkt,0.2,0.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,10.0,0.0,0.0,32.0,320.0,FB - KA- Central Warehouse E-City,106,Printer rolls,Accessories,No,252.0,252.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,55.0,110.0,FB - KA- Central Warehouse E-City,109,Room Freshner,Cleaning Materials,No,43.0,43.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,417.0,834.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,10.92,10.92
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,76.0,152.0,FB - KA- Central Warehouse E-City,122,Sumabrite Dishwash Liquid Gel,Cleaning Materials,No,5.0,5.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,241,Taro Mix 20 G satchet,Powder,Pkt,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,24.0,0.0,0.0,13.5,324.0,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,80960.0,80960.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203075,Final,,,2026-12-30,2.0,0.0,0.0,188.1,376.2,FB - KA- Central Warehouse E-City,134,White chocolate chips,Chocolate,Pkt,1.5,1.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,20.0,0.0,0.0,32.57,651.4,FB - KA- Central Warehouse E-City,214,Alphonso Mango Pulp,Frozen,Pkt,43200.0,43200.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,15.0,0.0,0.0,52.7,790.5,FB - KA- Central Warehouse E-City,50,Cajun Paneer S/Wich,Munchies,No,165.0,165.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,15.0,0.0,0.0,395.0,5925.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,4.0,0.0,0.0,477.0,1908.0,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,12.0,0.0,0.0,677.0,8124.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,4.0,0.0,0.0,533.0,2132.0,FB - KA- Central Warehouse E-City,121,FB Low-N-Lite Vanilla+,Ice Cream,Gallon,149.1,149.1
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,4.0,0.0,0.0,455.0,1820.0,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,12.0,0.0,0.0,385.0,4620.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,10.0,0.0,0.0,33.69,336.9,FB - KA- Central Warehouse E-City,260,Oatmeal Base 200 gm,Munchies,Pkt,39000.0,39000.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203080,Final,,,2026-12-30,15.0,0.0,0.0,62.7,940.5,FB - KA- Central Warehouse E-City,188,Triple Cheese Sandwich,Munchies,No,120.0,120.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,200.0,0.0,0.0,3.7,740.0,FB - KA- Central Warehouse E-City,10,82 MM Lugs Cap,Packing Materials,No,33700.0,33700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,144.0,0.0,0.0,8.3,1195.2,FB - KA- Central Warehouse E-City,15,Bottles 350 ml,Glass Bottle,No,360.0,360.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,96.0,0.0,0.0,13.11,1258.56,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,1.0,0.0,0.0,568.75,568.75,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,2.0,0.0,0.0,238.1,476.2,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,4.0,0.0,0.0,285.71,1142.84,FB - KA- Central Warehouse E-City,44,Dark Chocolate Filling,Fillings,Kg,5.0,5.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,400.0,0.0,0.0,5.3,2120.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1850.0,1850.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,1.0,0.0,0.0,276.19,276.19,FB - KA- Central Warehouse E-City,156,Fancy Strands,Chocolate,Kg,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,2.0,0.0,0.0,270.0,540.0,FB - KA- Central Warehouse E-City,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,7.0,7.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,4.0,0.0,0.0,47.43,189.72,FB - KA- Central Warehouse E-City,75,Kismiss Golden,Dry fruits,Pkt,0.4,0.4
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,200.0,0.0,0.0,2.0,400.0,FB - KA- Central Warehouse E-City,82,Madno 200 ml Cup,Madno Packaging,No,4500.0,4500.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,160.0,0.0,0.0,9.75,1560.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,200.0,0.0,0.0,3.25,650.0,FB - KA- Central Warehouse E-City,211,Madno Paper Box,Packing Materials,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,100.0,0.0,0.0,3.5,350.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,242,Matcha Mix 20 G Satchet,Powder,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,60.0,0.0,0.0,6.43,385.8,FB - KA- Central Warehouse E-City,238,Nata De coco Reg 20g Pack,Syrups,No,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,8.0,0.0,0.0,438.75,3510.0,FB - KA- Central Warehouse E-City,95,Nutts,Dry fruits,Pkt,88.5,88.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,4.0,0.0,0.0,284.0,1136.0,FB - KA- Central Warehouse E-City,98,Pista Plain,Dry fruits,Pkt,0.2,0.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,2.0,0.0,0.0,417.0,834.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,10.92,10.92
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,20.0,0.0,0.0,19.12,382.4,FB - KA- Central Warehouse E-City,241,Taro Mix 20 G satchet,Powder,Pkt,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203086,Final,,,2026-12-30,2.0,0.0,0.0,188.1,376.2,FB - KA- Central Warehouse E-City,134,White chocolate chips,Chocolate,Pkt,1.5,1.5
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,15.0,0.0,0.0,52.7,790.5,FB - KA- Central Warehouse E-City,50,Cajun Paneer S/Wich,Munchies,No,165.0,165.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,8.0,0.0,0.0,395.0,3160.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,4.0,0.0,0.0,677.0,2708.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,4.0,0.0,0.0,375.0,1500.0,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,10.0,0.0,0.0,385.0,3850.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,20.0,0.0,0.0,29.9,598.0,FB - KA- Central Warehouse E-City,215,Strawberry Pulp,Frozen,Pkt,31200.0,31200.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203087,Final,,,2026-12-30,15.0,0.0,0.0,62.7,940.5,FB - KA- Central Warehouse E-City,188,Triple Cheese Sandwich,Munchies,No,120.0,120.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,7.0,0.0,0.0,395.0,2765.0,FB - KA- Central Warehouse E-City,250,Cold Coffee Ice Cream,Ice Cream,Gallon,6.3,6.3
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,2.0,0.0,0.0,477.0,954.0,FB - KA- Central Warehouse E-City,13,FB Anjeer (Dry Fruit)+,Ice Cream,Gallon,119.7,119.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,10.0,0.0,0.0,677.0,6770.0,FB - KA- Central Warehouse E-City,19,FB Belgium Chocolate+,Ice Cream,Gallon,707.7,707.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,10.0,0.0,0.0,375.0,3750.0,FB - KA- Central Warehouse E-City,91,FB Milky Special+,Ice Cream,Gallon,936.6,936.6
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,2.0,0.0,0.0,455.0,910.0,FB - KA- Central Warehouse E-City,112,FB Salted Carmel+,Ice Cream,Gallon,182.7,182.7
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,2.0,0.0,0.0,385.0,770.0,FB - KA- Central Warehouse E-City,118,FB Strawberry +,Ice Cream,Gallon,256.2,256.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203137,Final,,,2026-12-29,5.0,0.0,0.0,385.0,1925.0,FB - KA- Central Warehouse E-City,128,FB Vanilla+,Ice Cream,Gallon,298.2,298.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,2.0,0.0,0.0,314.0,628.0,FB - KA- Central Warehouse E-City,2,2M Dark Confection,Chocolate,Kg,67.0,67.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,48.0,0.0,0.0,23.81,1142.88,FB - KA- Central Warehouse E-City,141,7Up Soft Drink,Beverages,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,5.0,0.0,0.0,750.0,3750.0,FB - KA- Central Warehouse E-City,20,Belgium Waffle Mix Powder,Powder,Pkt,180.0,180.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,320.0,320.0,FB - KA- Central Warehouse E-City,158,Boba Bubble Tea,Syrups,Kg,63.0,63.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,240.0,0.0,0.0,7.3,1752.0,FB - KA- Central Warehouse E-City,26,Bottles 300 ml,Glass Bottle,No,2400.0,2400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,95.0,95.0,FB - KA- Central Warehouse E-City,D166,Brown Sugar,Powder,Kg,66.0,66.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,223.81,223.81,FB - KA- Central Warehouse E-City,29,Butterscotch crunchies,Cookies,Kg,2.0,2.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,72.0,0.0,0.0,7.8,561.6,FB - KA- Central Warehouse E-City,33,Cake Jar,Glass Bottle,No,10404.0,10404.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,96.0,0.0,0.0,13.11,1258.56,FB - KA- Central Warehouse E-City,39,Classic Maggi Masala,Munchies,Pkt,91.0,91.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,2.0,0.0,0.0,568.75,1137.5,FB - KA- Central Warehouse E-City,40,Coco powder Prm,Powder,Pkt,4.75,4.75
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,238.1,238.1,FB - KA- Central Warehouse E-City,43,Dark Choco chips,Cookies,Pkt,8.0,8.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,50.0,0.0,0.0,2.0,100.0,FB - KA- Central Warehouse E-City,45,FB 200 ml cup,Packing Materials,No,15125.0,15125.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,200.0,0.0,0.0,1.0,200.0,FB - KA- Central Warehouse E-City,1,FB 250 ml  PLA Lid,Packing Materials,No,6400.0,6400.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,75.0,0.0,0.0,2.9,217.5,FB - KA- Central Warehouse E-City,48,FB 250 ml Double Wall Glass,Packing Materials,No,6225.0,6225.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,150.0,0.0,0.0,5.3,795.0,FB - KA- Central Warehouse E-City,123,FB Sundae Cup Holder,Packing Materials,No,1850.0,1850.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,100.0,0.0,0.0,3.5,350.0,FB - KA- Central Warehouse E-City,130,FB Waffle Box,Packing Materials,No,8366.0,8366.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,32.0,0.0,0.0,13.0,416.0,FB - KA- Central Warehouse E-City,53,Fererro Rocher,Chocolate,No,784.0,784.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,270.0,270.0,FB - KA- Central Warehouse E-City,258,Filter Coffee Concentrate 80:20 Chicory Blend,Syrups,Pkt,7.0,7.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,2.0,0.0,0.0,330.0,660.0,FB - KA- Central Warehouse E-City,58,Hazelnut Syrups,Syrups,Bottle,41.25,41.25
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,3.0,0.0,0.0,235.6,706.8,FB - KA- Central Warehouse E-City,247,Hershey's Cocoa Spread 350gm,Fillings,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,3.0,0.0,0.0,235.6,706.8,FB - KA- Central Warehouse E-City,248,Hershey's Cocoa with Almond Spread 350gm,Fillings,Bottle,0.0,0.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,100.0,0.0,0.0,1.9,190.0,FB - KA- Central Warehouse E-City,233,Holder Inserter,Packing Materials,No,6922.0,6922.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,5.0,0.0,0.0,154.62,773.1,FB - KA- Central Warehouse E-City,76,Kit Kat Flakes,Chocolate,Pkt,44.25,44.25
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,82,Madno 200 ml Cup,Madno Packaging,No,4500.0,4500.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,100.0,0.0,0.0,2.0,200.0,FB - KA- Central Warehouse E-City,83,Madno 200 ml Lid,Madno Packaging,No,3700.0,3700.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,80.0,0.0,0.0,9.75,780.0,FB - KA- Central Warehouse E-City,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,6348.0,6348.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,250.0,0.0,0.0,7.0,1750.0,FB - KA- Central Warehouse E-City,88,Madno Holder,Madno Packaging,No,3725.0,3725.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,50.0,0.0,0.0,3.5,175.0,FB - KA- Central Warehouse E-City,89,Madno Waffle Box,Madno Packaging,No,1420.0,1420.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,3.0,0.0,0.0,33.0,99.0,FB - KA- Central Warehouse E-City,166,PLA 12MM Straws,Packing Materials,Pkt,42600.0,42600.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,2.0,0.0,0.0,25.0,50.0,FB - KA- Central Warehouse E-City,102,Peri Peri Masala (Maggi),Spices,Pkt,50.0,50.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,3.0,0.0,0.0,284.0,852.0,FB - KA- Central Warehouse E-City,98,Pista Plain,Dry fruits,Pkt,0.2,0.2
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,40.0,0.0,0.0,7.0,280.0,FB - KA- Central Warehouse E-City,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,1540.0,1540.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,20.0,0.0,0.0,7.0,140.0,FB - KA- Central Warehouse E-City,235,Popping Boba (Mango ) 20g Pack,Syrups,No,2740.0,2740.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,5.0,0.0,0.0,32.0,160.0,FB - KA- Central Warehouse E-City,106,Printer rolls,Accessories,No,252.0,252.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,192.0,192.0,FB - KA- Central Warehouse E-City,107,Pump Black Sauce 30ml,Accessories,No,59.0,59.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,2.0,0.0,0.0,50.0,100.0,FB - KA- Central Warehouse E-City,111,Spoon 160mm Big,Packing Materials,Pkt,16200.0,16200.0
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,1.0,0.0,0.0,417.0,417.0,FB - KA- Central Warehouse E-City,119,Strawberry Puree,Puree,Bottle,10.92,10.92
+2026-12-27,90003-2214,Warehouse,Warehouse,203139,Final,,,2026-12-30,30.0,0.0,0.0,13.5,405.0,FB - KA- Central Warehouse E-City,124,Tissues,Packing Materials,Pkt,80960.0,80960.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,30.0,0.0,0.0,12.73,381.9,FB - MH - Mumbai Warehouse,141,7Up Soft Drink,Beverages,Bottle,1260.0,1260.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,100.0,0.0,0.0,3.8,380.0,FB - MH - Mumbai Warehouse,10,82 MM Lugs Cap,Packing Materials,No,2745.0,2745.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,25.0,0.0,0.0,4.32,108.0,FB - MH - Mumbai Warehouse,172,Boba Bar 350 ml Pl: Glass & Lid,Packing Materials,Bottle,0.0,0.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,50.0,0.0,0.0,7.15,357.5,FB - MH - Mumbai Warehouse,173,Boba Bar Holder,Packing Materials,No,0.0,0.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,250.0,0.0,0.0,6.9,1725.0,FB - MH - Mumbai Warehouse,25,Bottle Holder,Packing Materials,No,7800.0,7800.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,288.0,0.0,0.0,7.3,2102.4,FB - MH - Mumbai Warehouse,26,Bottles 300 ml,Glass Bottle,No,14832.0,14832.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,35.0,0.0,0.0,10.1,353.5,FB - MH - Mumbai Warehouse,27,Bottles 500 ml,Glass Bottle,No,3045.0,3045.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,300.0,0.0,0.0,1.55,465.0,FB - MH - Mumbai Warehouse,28,Bottles Lid/ Lug Caps 43 mm,Packing Materials,No,6465.0,6465.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,63.0,63.0,FB - MH - Mumbai Warehouse,D166,Brown Sugar,Powder,Kg,198.0,198.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,223.81,223.81,FB - MH - Mumbai Warehouse,29,Butterscotch crunchies,Cookies,Kg,18.0,18.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,3.0,0.0,0.0,531.0,1593.0,FB - MH - Mumbai Warehouse,31,Chocolate sauce,Sauce,Bottle,208.0,208.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,20.0,0.0,0.0,12.33,246.6,FB - MH - Mumbai Warehouse,39,Classic Maggi Masala,Munchies,Pkt,897.0,897.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,553.75,553.75,FB - MH - Mumbai Warehouse,40,Coco powder Prm,Powder,Pkt,0.75,0.75
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,5.0,0.0,0.0,152.38,761.9,FB - MH - Mumbai Warehouse,43,Dark Choco chips,Cookies,Pkt,16.0,16.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,50.0,0.0,0.0,2.9,145.0,FB - MH - Mumbai Warehouse,48,FB 250 ml Double Wall Glass,Packing Materials,No,975.0,975.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,150.0,0.0,0.0,6.1,915.0,FB - MH - Mumbai Warehouse,123,FB Sundae Cup Holder,Packing Materials,No,750.0,750.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,35.0,0.0,0.0,12.5,437.5,FB - MH - Mumbai Warehouse,56,Gudbud Jar,Glass Bottle,No,945.0,945.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,440.0,440.0,FB - MH - Mumbai Warehouse,68,Hazelnut Chocolate Filling,Fillings,Kg,17.0,17.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,330.0,330.0,FB - MH - Mumbai Warehouse,58,Hazelnut Syrups,Syrups,Bottle,66.0,66.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,4.0,0.0,0.0,154.87,619.48,FB - MH - Mumbai Warehouse,76,Kit Kat Flakes,Chocolate,Pkt,50.5,50.5
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,100.0,0.0,0.0,2.55,255.0,FB - MH - Mumbai Warehouse,78,Lid - Cake Jar,Packing Materials,No,9095.0,9095.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,45.0,0.0,0.0,9.75,438.75,FB - MH - Mumbai Warehouse,171,Madno 380 ml Twist Container+ LID,Madno Packaging,No,3132.0,3132.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,100.0,0.0,0.0,7.0,700.0,FB - MH - Mumbai Warehouse,88,Madno Holder,Madno Packaging,No,5270.0,5270.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,352.0,352.0,FB - MH - Mumbai Warehouse,142,Mango Syrups,Syrups,Ltr,18.0,18.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,36.0,0.0,0.0,76.0,2736.0,FB - MH - Mumbai Warehouse,L12,Milk,Dairy,Ltr,468.0,468.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,330.0,330.0,FB - MH - Mumbai Warehouse,81,Mojito Menta Cubano,Syrups,Bottle,44.25,44.25
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,20.0,0.0,0.0,6.43,128.6,FB - MH - Mumbai Warehouse,238,Nata De coco Reg 20g Pack,Syrups,No,345.0,345.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,2.0,0.0,0.0,1014.99,2029.98,FB - MH - Mumbai Warehouse,93,Nescafe Gold Coffee powder,Powder,Bottle,1.0,1.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,3.0,0.0,0.0,438.75,1316.25,FB - MH - Mumbai Warehouse,95,Nutts,Dry fruits,Pkt,10.5,10.5
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,10.0,0.0,0.0,22.29,222.9,FB - MH - Mumbai Warehouse,96,Oreo cookie,Cookies,Pkt,168.0,168.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,10.0,0.0,0.0,66.0,660.0,FB - MH - Mumbai Warehouse,166,PLA 12MM Straws,Packing Materials,Pkt,25795.0,25795.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,330.0,330.0,FB - MH - Mumbai Warehouse,97,Peach Syrup,Syrups,Bottle,32.25,32.25
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,2.0,0.0,0.0,275.0,550.0,FB - MH - Mumbai Warehouse,98,Pista Flakes,Dry fruits,Pkt,4.6,4.6
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,755.0,755.0,FB - MH - Mumbai Warehouse,217,Pistachio Sauce,Sauce,Bottle,16.0,16.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,60.0,0.0,0.0,7.0,420.0,FB - MH - Mumbai Warehouse,234,Popping Boba (Blueberry) 20g Pack,Syrups,No,650.0,650.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,40.0,0.0,0.0,7.0,280.0,FB - MH - Mumbai Warehouse,235,Popping Boba (Mango ) 20g Pack,Syrups,No,260.0,260.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,5.0,0.0,0.0,50.0,250.0,FB - MH - Mumbai Warehouse,111,Spoon 160mm Big,Packing Materials,Pkt,32400.0,32400.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,20.0,0.0,0.0,29.9,598.0,FB - MH - Mumbai Warehouse,215,Strawberry Pulp,Frozen,Pkt,6000.0,6000.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,2.0,0.0,0.0,417.0,834.0,FB - MH - Mumbai Warehouse,119,Strawberry Puree,Puree,Bottle,0.0,0.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,10.0,0.0,0.0,19.75,197.5,FB - MH - Mumbai Warehouse,124,Tissues,Packing Materials,Pkt,0.0,0.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203074,Final,,,2026-12-27,1.0,0.0,0.0,188.1,188.1,FB - MH - Mumbai Warehouse,134,White chocolate chips,Chocolate,Pkt,50.0,50.0
+2026-12-27,90003-2215,Warehouse,Warehouse,203134,Final,,,2026-12-27,4.0,0.0,0.0,305.0,1220.0,FB - MH - Mumbai Warehouse,147,T-Shirt Medium,Uniforms,No,0.0,0.0
