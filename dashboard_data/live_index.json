@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T12:33:09.188541+05:30",
+  "updated_at": "2026-12-28T13:32:19.500778+05:30",
   "business_date": "2026-12-28",
-  "rows": 354,
+  "rows": 650,
   "columns": [
     "Business Date",
     "branchCode",
@@ -33,6 +33,7 @@
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
+    "Lubov- Patisserie",
     "Madno"
   ],
   "regions": [
@@ -62,6 +63,7 @@
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
+    "Savoury Menu",
     "Thickshakes"
   ],
   "category_names": [
@@ -71,11 +73,15 @@
     "Belgian Hot Chocolate by Frozen Bottle",
     "Belgian Hot Chocolates",
     "Belgian Waffles",
+    "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
     "Chocolate & Coffee Latte Bubble Teas",
+    "Chocolate Crack Bubble Tea",
     "Christmas Specials",
+    "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
+    "Gifting Hampers",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
     "Ice Cream Sodas",
@@ -83,9 +89,12 @@
     "Ice Creams",
     "Ice cream Cones",
     "Milkshake and Bubble Teas",
+    "Mini Cakes",
     "Monster Sundaes",
+    "New Year Specials",
     "Newly Launched Iced Coffees",
     "Oatmeals - All Day Breakfast",
+    "Others",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
