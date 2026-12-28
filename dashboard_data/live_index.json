@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T18:33:28.723634+05:30",
+  "updated_at": "2026-12-28T20:33:39.696791+05:30",
   "business_date": "2026-12-28",
-  "rows": 2723,
+  "rows": 3644,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,12 +43,14 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
     "Boba Sundaes",
     "Boba Teas",
     "Bubble Teas",
+    "Celebration Cakes",
     "Cold Coffees",
     "Festival Specials",
     "Frozen Bottle X Hersheys Range",
@@ -78,6 +80,7 @@
     "Belgian Waffles",
     "Boba Ice cream Sundaes",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Celebration Cakes",
     "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Chocolate Crack Bubble Tea",
@@ -85,6 +88,7 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gifting Hampers",
@@ -102,6 +106,7 @@
     "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
+    "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
