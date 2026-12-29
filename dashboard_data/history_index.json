@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T07:46:12.610190+05:30",
+  "updated_at": "2026-12-29T07:45:43.812418+05:30",
   "brands": [
     "Boba Bar",
     "Frozen Bottle",
@@ -116,6 +116,7 @@
     "Muffins",
     "Munchies",
     "New Year Cakes",
+    "New Year Specials",
     "Newly Launched Iced Coffees",
     "Newly Launched Waffle Sundaes",
     "Oatmeal - All Day Breakfast",
@@ -560,6 +561,14 @@
       "end_date": "2026-12-27",
       "rows": 52480,
       "size_bytes": 16894692
+    },
+    {
+      "file": "item_level_week_2026-12-28.csv",
+      "path": "history/item_level_week_2026-12-28.csv",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-28",
+      "rows": 7020,
+      "size_bytes": 2270760
     }
   ]
 }
