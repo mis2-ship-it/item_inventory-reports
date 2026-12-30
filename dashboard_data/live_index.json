@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T12:33:13.071657+05:30",
+  "updated_at": "2026-12-30T13:23:57.486051+05:30",
   "business_date": "2026-12-30",
-  "rows": 398,
+  "rows": 667,
   "columns": [
     "Business Date",
     "branchCode",
@@ -62,6 +62,7 @@
     "Monster Sundaes",
     "Others",
     "Party Combos",
+    "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
@@ -70,6 +71,7 @@
   "category_names": [
     "All Day Food",
     "All day Foods",
+    "Bakery & Desserts",
     "Belgian Hot Chocolate by Frozen Bottle",
     "Belgian Hot Chocolates",
     "Belgian Waffles",
@@ -79,6 +81,7 @@
     "Cheesecakes",
     "Cold Coffees",
     "Frozen Bottle X Hersheys Range",
+    "Fruity Bubble Teas",
     "Gudbud Sundae Jars (Serves2)",
     "Gudbud Sundae Tubs (Serves 2)",
     "Ice Cream Sodas",
@@ -91,6 +94,7 @@
     "New Year Specials",
     "Newly Launched Iced Coffees",
     "Oatmeals - All Day Breakfast",
+    "Others",
     "Others-Lubov",
     "Party Combos",
     "Pistachio Specials",
