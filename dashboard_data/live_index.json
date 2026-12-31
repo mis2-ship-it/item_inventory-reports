@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T16:06:54.138423+05:30",
+  "updated_at": "2026-12-31T16:33:50.493477+05:30",
   "business_date": "2026-12-31",
-  "rows": 3629,
+  "rows": 4207,
   "columns": [
     "Business Date",
     "branchCode",
@@ -85,6 +85,7 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
+    "Frozen Bottle Sundae Ice Cream Tubs (100 ML)",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gifting Hampers",
