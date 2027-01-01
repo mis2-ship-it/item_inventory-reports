@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T12:33:33.950437+05:30",
+  "updated_at": "2027-01-01T13:36:57.462130+05:30",
   "business_date": "2027-01-01",
-  "rows": 545,
+  "rows": 1055,
   "columns": [
     "Business Date",
     "branchCode",
@@ -61,6 +61,7 @@
     "Ice Cream Sundae Jars",
     "Monster Sundaes",
     "Others",
+    "Party Combos",
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
@@ -76,6 +77,7 @@
     "Belgian Hot Chocolates",
     "Belgian Waffles",
     "Bubble Teas, Boba Mocktails & Boba Sundaes",
+    "Cheesecakes",
     "Chocolate & Coffee Latte Bubble Teas",
     "Classic Bubble Teas",
     "Cold Coffees",
