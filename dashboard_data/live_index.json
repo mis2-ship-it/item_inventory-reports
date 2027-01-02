@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02T18:33:29.037657+05:30",
+  "updated_at": "2027-01-02T20:33:47.058756+05:30",
   "business_date": "2027-01-02",
-  "rows": 3993,
+  "rows": 5401,
   "columns": [
     "Business Date",
     "branchCode",
@@ -43,6 +43,7 @@
     "TN"
   ],
   "categories": [
+    "ActivHippy",
     "All day Foods",
     "Bakery & Desserts",
     "Belgian Waffles",
@@ -59,6 +60,7 @@
     "Ice Cream Scoops",
     "Ice Cream Sodas",
     "Ice Cream Sundae Jars",
+    "Ice Cream Tubs (100ml)",
     "Monster Sundaes",
     "Others",
     "Party Combos",
@@ -83,6 +85,7 @@
     "Classic Bubble Teas",
     "Cold Coffees",
     "Cupcakes",
+    "Frozen Bottle X Activ Hippy Energy Coolers",
     "Frozen Bottle X Hersheys Range",
     "Fruity Bubble Teas",
     "Gifting Hampers",
@@ -93,6 +96,7 @@
     "Ice Cream Sundae Jars",
     "Ice Creams",
     "Ice cream Cones",
+    "Matcha Latte Bubble Teas",
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
@@ -110,6 +114,8 @@
     "Refreshing Coolers",
     "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
+    "Signature Mousse Cakes",
+    "Sundae Ice Cream Tubs (100 ML)",
     "Thickshakes",
     "Waffles"
   ],
