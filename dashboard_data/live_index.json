@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02T12:33:09.726365+05:30",
+  "updated_at": "2027-01-02T14:33:12.436115+05:30",
   "business_date": "2027-01-02",
-  "rows": 388,
+  "rows": 1370,
   "columns": [
     "Business Date",
     "branchCode",
@@ -52,6 +52,7 @@
     "Celebration Cakes",
     "Cold Coffees",
     "Festival Specials",
+    "Frozen Bottle X Hersheys Range",
     "Gudbud Sundae",
     "Hot Chocolate",
     "Ice Cream Cones",
@@ -60,11 +61,13 @@
     "Ice Cream Sundae Jars",
     "Monster Sundaes",
     "Others",
+    "Party Combos",
     "Popping Boba Sundae",
     "Popping Boba Tea",
     "Refreshing Coolers",
     "Savoury Menu",
-    "Thickshakes"
+    "Thickshakes",
+    "Waffle Sundaes"
   ],
   "category_names": [
     "All Day Food",
@@ -90,15 +93,19 @@
     "Milkshake and Bubble Teas",
     "Mini Cakes",
     "Monster Sundaes",
+    "Muffins",
     "New Year Specials",
     "Newly Launched Iced Coffees",
+    "Newly Launched Waffle Sundaes",
     "Oatmeals - All Day Breakfast",
     "Others",
     "Others-Lubov",
+    "Party Combos",
     "Pistachio Specials",
     "Popping Boba Mocktail",
     "Popping Boba Mocktails",
     "Refreshing Coolers",
+    "Signature Boba Sundaes",
     "Signature Ice cream Sundaes",
     "Thickshakes",
     "Waffles"
